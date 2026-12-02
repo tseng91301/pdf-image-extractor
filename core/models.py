@@ -79,6 +79,18 @@ class SearchQuery(BaseModel):
     context_weight: float = Field(default=1.0, ge=0.0, description="Weight of context embedding similarity in dense scoring")
     rrf_k: int = Field(default=60, ge=1, description="RRF constant k (Reciprocal Rank Fusion)")
     enable_rerank: bool = Field(default=True, description="Whether to apply Cross-Encoder reranking on recall candidates")
+    score_threshold: Optional[float] = Field(
+        default=0.25,
+        ge=0.0,
+        le=1.0,
+        description="Minimum Cross-Encoder sigmoid probability (0.0~1.0) to keep a result; set 0.0 or null to disable"
+    )
+    dense_threshold: Optional[float] = Field(
+        default=0.45,
+        ge=0.0,
+        le=1.0,
+        description="Fallback minimum semantic cosine similarity (0.0~1.0) when reranking is disabled; set 0.0 or null to disable"
+    )
 
 
 class ScoreBreakdown(BaseModel):
@@ -92,6 +104,7 @@ class ScoreBreakdown(BaseModel):
     rrf_score: float = 0.0
     rrf_rank: Optional[int] = None
     rerank_score: Optional[float] = None
+    rerank_prob: Optional[float] = None
     final_score: float = 0.0
 
 
@@ -116,6 +129,7 @@ class SearchResponse(BaseModel):
     query: str
     total_recalled: int
     returned_count: int
+    filtered_out_count: int = 0
     latency_ms: float
     breakdown_latency_ms: Dict[str, float] = Field(default_factory=dict)
     results: List[SearchResultItem]

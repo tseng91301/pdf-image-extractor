@@ -586,6 +586,13 @@ body {
   color: var(--text-muted);
 }
 
+.latency-badge.filtered {
+  background: rgba(244, 63, 94, 0.14);
+  border: 1px solid rgba(244, 63, 94, 0.35);
+  color: #fda4af;
+  font-weight: 600;
+}
+
 /* Results Grid */
 .results-grid {
   display: grid;
@@ -800,6 +807,13 @@ body {
 .score-pill.rerank {
   background: rgba(139, 92, 246, 0.15);
   color: #c084fc;
+}
+
+.score-pill.prob {
+  background: rgba(52, 211, 153, 0.18);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  color: #6ee7b7;
+  font-weight: 700;
 }
 
 /* Modal / Lightbox */

@@ -1,0 +1,1696 @@
+{
+  "version": "1.0-rag-realistic",
+  "created_at": "2026-12-02T15:15:00+08:00",
+  "scenario": "NotebookLM-style Text-RAG Visual Extension Benchmark on test_pdfs (agriculture research bulletins & IPM guides). Evaluates whether the image retrieval engine can pair text-RAG claims/questions with the right illustrations, overcome magazine multi-article collisions & missing captions, and abstain on text/table-only queries.",
+  "dataset_summary": {
+    "total_queries": 80,
+    "distribution": {
+      "level1_exact_keyword": 20,
+      "level2_semantic_qa": 25,
+      "level3_visual_description": 20,
+      "level4_hard_negative": 15
+    }
+  },
+  "queries": [
+    {
+      "query_id": "RAG_0001",
+      "query": "茶園綠盲椿象成蟲若蟲 淡綠色體色 紅褐色條紋 刺吸嫩芽葉",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "source_doc": "茶園綠盲椿象有機整合管理技術.pdf",
+      "target_image_id": "WwoQOhKKy7_image_0000",
+      "ground_truth": [
+        {
+          "image_id": "WwoQOhKKy7_image_0000",
+          "relevance_score": 3,
+          "reason": "展示茶園綠盲椿象成蟲與若蟲外觀特徵，符合文字 RAG 對蟲體型態之說明。"
+        }
+      ],
+      "user_question": "中高海拔有機茶園出現的新害蟲綠盲椿象成蟲跟若蟲長什麼樣子？",
+      "rag_context_summary": "綠盲椿象體色呈淡綠至鮮綠色且具紅褐色條紋，善於藏匿茶欉間，春秋芽期危害最重。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["no_caption_leakage", "single_topic_doc"]
+    },
+    {
+      "query_id": "RAG_0002",
+      "query": "茶園綠盲椿象 有機整合管理 防治建議窗 植物油混方 矽藻土",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "source_doc": "茶園綠盲椿象有機整合管理技術.pdf",
+      "target_image_id": "WwoQOhKKy7_image_0002",
+      "ground_truth": [
+        {
+          "image_id": "WwoQOhKKy7_image_0002",
+          "relevance_score": 3,
+          "reason": "整合管理防治建議窗時序圖，直接對應各月分資材與田間管理介入時機。"
+        }
+      ],
+      "user_question": "綠盲椿象的有機整合管理防治建議時程與建議窗是什麼？",
+      "rag_context_summary": "茶芽一心二葉期可施用植物油混方加矽藻土每 7 天一次，採收前一週停用，搭配雜草與肥培管理。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": ["no_caption_leakage", "single_topic_doc"]
+    },
+    {
+      "query_id": "RAG_0003",
+      "query": "萬代蘭切花 塑膠纖維繩植床架 固定植株 行株距 栽培方式",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "source_doc": "萬代蘭切花生產栽培管理.pdf",
+      "target_image_id": "hlyqtWITFT_image_0004",
+      "ground_truth": [
+        {
+          "image_id": "hlyqtWITFT_image_0004",
+          "relevance_score": 3,
+          "reason": "呈現以塑膠纖維繩植床架固定萬代蘭裸根植株之實務栽培配置。"
+        }
+      ],
+      "user_question": "萬代蘭切花如果不用鐵絲吊掛，改用植床架固定要怎麼架設？",
+      "rag_context_summary": "萬代蘭採裸根栽培，以 4 尺寬植床架拉塑膠纖維繩種植 4 行較不易傷花，採收效率高於鐵絲吊掛。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": ["no_caption_leakage", "single_topic_doc"]
+    },
+    {
+      "query_id": "RAG_0004",
+      "query": "萬代蘭 自動噴灌設備 根群噴灑灌溉 葉片乾燥 減少病害",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "source_doc": "萬代蘭切花生產栽培管理.pdf",
+      "target_image_id": "hlyqtWITFT_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "hlyqtWITFT_image_0003",
+          "relevance_score": 3,
+          "reason": "展示針對萬代蘭根群噴灑之定時自動噴灌系統。"
+        }
+      ],
+      "user_question": "萬代蘭切花灌溉為什麼強調要對著根群自動噴灌而不要弄濕花朵？",
+      "rag_context_summary": "以根群噴灑灌溉可讓根系吸飽水並減少葉片與花瓣積水，降低病害與藻類滋生。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": ["no_caption_leakage", "single_topic_doc"]
+    },
+    {
+      "query_id": "RAG_0005",
+      "query": "大果油茶 優良接穗選取 3至6年生母樹 腋芽飽滿 當年枝條",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "source_doc": "大果油茶嫁接技術與生產體系建立 (王瑞章、張錦興)105-3.pdf",
+      "target_image_id": "Rhs7HVWbxm_image_0000",
+      "ground_truth": [
+        {
+          "image_id": "Rhs7HVWbxm_image_0000",
+          "relevance_score": 3,
+          "reason": "對應大果油茶嫁接流程第一階段之優良接穗選取圖。"
+        }
+      ],
+      "user_question": "大果油茶嫁接前要挑選什麼條件的接穗枝條？",
+      "rag_context_summary": "應由 3～6 年生豐產健壯母樹選取無病蟲害、腋芽飽滿且葉片完整之當年生枝條作接穗。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": ["no_caption_leakage", "single_topic_doc"]
+    },
+    {
+      "query_id": "RAG_0006",
+      "query": "橘色萬代蝶蘭 帶生長點莖頂培植體 誘導擬原球體 PLB 組織培養",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "source_doc": "橘色萬代蝶蘭種苗繁殖技術之建立 (楊颺、郭亮足、張元聰)101-3.pdf",
+      "target_image_id": "o3JnM3zHlZ_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "o3JnM3zHlZ_image_0001",
+          "relevance_score": 3,
+          "reason": "明確展示橘色萬代蝶蘭帶生長點莖頂培植體(A)與誘導之擬原球體 PLB(B)。"
+        }
+      ],
+      "user_question": "橘色萬代蝶蘭用莖頂培植體進行組培誘導擬原球體（PLB）會長什麼樣子？",
+      "rag_context_summary": "萬代蝶蘭花梗芽難取樣且易褐化，改取莖頂生長點切塊進行組織培養以誘導 PLB 增殖。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": ["no_caption_leakage", "single_topic_doc"]
+    },
+    {
+      "query_id": "RAG_0007",
+      "query": "百合嵌紋病毒 LMoV 葉片嵌紋斑駁 花瓣著色不均 植株矮化",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "source_doc": "2016_108-百合重要病毒病簡介與診斷鑑定.pdf",
+      "target_image_id": "C2WihLfga2_image_0000",
+      "ground_truth": [
+        {
+          "image_id": "C2WihLfga2_image_0000",
+          "relevance_score": 3,
+          "reason": "圖一完整呈現 LMoV 在百合葉片、矮化株與花瓣造成的六類典型病徵(A~F)。"
+        }
+      ],
+      "user_question": "百合感染 LMoV 嵌紋病毒在葉片跟花瓣上分別有哪幾種常見病徵？",
+      "rag_context_summary": "LMoV 會造成葉片嵌紋與斑駁、幼株嚴重矮化，甚至葉片無病徵但花苞或花瓣著色不均。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["no_caption_leakage", "zero_surrounding_text"]
+    },
+    {
+      "query_id": "RAG_0008",
+      "query": "百香果 黃金 滿天星 台農1號 成熟果實外觀 果皮轉色比較",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "source_doc": "109_6_第112期_臺東區農業專訊/112-04.pdf",
+      "target_image_id": "TwsTy0dVAm_image_0005",
+      "ground_truth": [
+        {
+          "image_id": "TwsTy0dVAm_image_0005",
+          "relevance_score": 3,
+          "reason": "並列呈現黃金、滿天星與台農1號百香果成熟後之外觀差異。"
+        },
+        {
+          "image_id": "TwsTy0dVAm_image_0004",
+          "relevance_score": 2,
+          "reason": "發育期之三品種果實外觀對照。"
+        }
+      ],
+      "user_question": "百香果「黃金」、「滿天星」和「台農1號」成熟後的果實外觀怎麼分辨？",
+      "rag_context_summary": "臺東栽培的三個經濟品種在果實大小、果皮斑點與轉色特徵上各具差異。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": ["no_caption_leakage", "single_topic_doc"]
+    },
+    {
+      "query_id": "RAG_0009",
+      "query": "鳳梨釋迦 馬來西亞 吉隆坡 超市單果包裝 塑膠盒 紙盒 避免碰傷",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "source_doc": "109_6_第112期_臺東區農業專訊/112-06.pdf",
+      "target_image_id": "q9mgq9W3Xf_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "q9mgq9W3Xf_image_0003",
+          "relevance_score": 3,
+          "reason": "顯示鳳梨釋迦於吉隆坡 NSK 及 Aeon 超市以塑膠盒/紙盒單果包裝販售情形。"
+        }
+      ],
+      "user_question": "鳳梨釋迦海運外銷馬來西亞超市時，通路商是用什麼單果包裝陳列販售的？",
+      "rag_context_summary": "因消費者好奇拿起觀看易造成碰傷且高溫中濕易失水，建議以透氣塑膠盒或紙盒進行單果包裝。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": ["no_caption_leakage", "single_topic_doc"]
+    },
+    {
+      "query_id": "RAG_0010",
+      "query": "小型稻草打包機 曳引機PTO驅動 拾起撿拾 迴旋草卷 捆綁",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "source_doc": "109_6_第112期_臺東區農業專訊/112-07.pdf",
+      "target_image_id": "H1eRgnyhDV_image_0000",
+      "ground_truth": [
+        {
+          "image_id": "H1eRgnyhDV_image_0000",
+          "relevance_score": 3,
+          "reason": "展示附掛於曳引機後方由 PTO 驅動之小型稻草打包機田間實作。"
+        }
+      ],
+      "user_question": "不焚燒稻草改用小型稻草打包機收集草卷，田裡實際作業長什麼樣子？",
+      "rag_context_summary": "聯合收穫不切碎稻稈日晒 2-3 天後，利用曳引機 PTO 帶動打包機撿拾並擠壓束緊為 20 公斤草卷。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": ["no_caption_leakage", "single_topic_doc"]
+    },
+    {
+      "query_id": "RAG_0011",
+      "query": "稻草分解菌 液態資材 進水口滴灌 機械灑布 加速稻稈腐化",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "source_doc": "109_6_第112期_臺東區農業專訊/112-08.pdf",
+      "target_image_id": "M0jnQNDP1u_image_0004",
+      "ground_truth": [
+        {
+          "image_id": "M0jnQNDP1u_image_0004",
+          "relevance_score": 3,
+          "reason": "展示稻草分解菌於進水口隨水流滴灌進入水稻田區之方法。"
+        },
+        {
+          "image_id": "M0jnQNDP1u_image_0005",
+          "relevance_score": 3,
+          "reason": "展示使用機械直接於稻田灑布稻草分解菌之另一施用方法。"
+        }
+      ],
+      "user_question": "水田施用液態稻草分解菌預防窒息病，實際進場撒佈跟進水口滴灌怎麼操作？",
+      "rag_context_summary": "整地灌水期間可直接在入水口將液態高濃度稻草分解菌滴灌流布全區，或開機器入田灑布。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": ["no_caption_leakage", "multi_image_series"]
+    },
+    {
+      "query_id": "RAG_0012",
+      "query": "農作物災害預警平台 強風害 雨害 低溫害 高溫害 燈號與風級時序圖",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "source_doc": "109_6_第112期_臺東區農業專訊/112-09.pdf",
+      "target_image_id": "RrozXFFqpu_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "RrozXFFqpu_image_0003",
+          "relevance_score": 3,
+          "reason": "呈現農作物災害預警平台查詢蘭嶼鄉災害燈號與未來風級預報時序圖之操作介面。"
+        }
+      ],
+      "user_question": "農試所的「農作物災害預警平台」網站介面要怎麼看作物警戒燈號跟未來預報？",
+      "rag_context_summary": "選擇縣市鄉鎮後地圖顯示綠黃紅燈號，點入可查看該鄉前 5 大作物與四類災害燈號及時序圖。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": ["no_caption_leakage", "single_topic_doc"]
+    },
+    {
+      "query_id": "RAG_0013",
+      "query": "黃荊 聚繖花序 圓錐花序 淡紫色小花 蜜源植物 掌狀複葉",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "source_doc": "109_6_第112期_臺東區農業專訊/112-05.pdf",
+      "target_image_id": "iReb5n4eDE_image_0000",
+      "ground_truth": [
+        {
+          "image_id": "iReb5n4eDE_image_0000",
+          "relevance_score": 3,
+          "reason": "近距離展示黃荊淡紫色小花排成圓錐狀之聚繖花序特徵。"
+        }
+      ],
+      "user_question": "台灣低海拔常見的保健植物「黃荊」（埔薑仔）開花時花序是什麼顏色和形狀？",
+      "rag_context_summary": "黃荊四季開花，小花淡紫色、屬聚繖花序排成圓錐花序狀，是優良的本土蜜源植物。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["no_caption_leakage", "single_topic_doc"]
+    },
+    {
+      "query_id": "RAG_0014",
+      "query": "山藥莖枯病 長橢圓形凹陷 黑色外圍 中央灰白內布黑點",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "source_doc": "109年3月桃園區農業專訊第111期.pdf",
+      "target_image_id": "0v8HBmAT3P_image_0002",
+      "ground_truth": [
+        {
+          "image_id": "0v8HBmAT3P_image_0002",
+          "relevance_score": 3,
+          "reason": "展示山藥近地面藤蔓莖枯病典型病斑，與跨文章誤引之桑椹無關。"
+        },
+        {
+          "image_id": "0v8HBmAT3P_image_0003",
+          "relevance_score": 2,
+          "reason": "呈現多個莖枯病斑聚合後導致病部縊縮。"
+        }
+      ],
+      "user_question": "山藥靠近地面的藤蔓出現長橢圓凹陷黑邊白心病斑且枯死，這是不是莖枯病？",
+      "rag_context_summary": "山藥莖枯病在近地藤蔓產生長橢圓凹陷、外圍黑且中央灰白含小黑點之病斑，葉片通常不黃化。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["no_caption_leakage", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0015",
+      "query": "原核生物 CRISPR-Cas 作用路徑 轉錄 crRNA 靶標核酸切割",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "source_doc": "種苗科技專訊第106期.pdf",
+      "target_image_id": "JFi3KSga4l_image_0017",
+      "ground_truth": [
+        {
+          "image_id": "JFi3KSga4l_image_0017",
+          "relevance_score": 3,
+          "reason": "原核生物 CRISPR-Cas 作用機制路徑示意圖。"
+        },
+        {
+          "image_id": "JFi3KSga4l_image_0018",
+          "relevance_score": 2,
+          "reason": "Mitchell R. O'Connell (2018) 之 CRISPR/Cas 兩大系統分類圖。"
+        }
+      ],
+      "user_question": "抗病毒育種文獻提到的原核生物 CRISPR-Cas 作用路徑示意圖怎麼呈現？",
+      "rag_context_summary": "CRISPR 基因座啟動轉譯並經由 crRNA 引導 Cas 蛋白（如切割 RNA 的 Cas13a）專一性干擾病毒核酸。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": ["no_caption_leakage", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0016",
+      "query": "種傳 Pseudomonas 屬細菌 檢測流程圖 培養基篩選 PCR專一性引子",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "source_doc": "種苗科技專訊第117期.pdf",
+      "target_image_id": "Tw6IDeggrM_image_0021",
+      "ground_truth": [
+        {
+          "image_id": "Tw6IDeggrM_image_0021",
+          "relevance_score": 3,
+          "reason": "種苗場建立之種傳 Pseudomonas spp. 病原細菌整合檢測流程示意圖。"
+        }
+      ],
+      "user_question": "出口蔬菜種子要檢查 Pseudomonas 屬病原細菌活菌的整合檢測流程是什麼？",
+      "rag_context_summary": "結合半選擇性培養基（如 KBZ、mSTPsjA）分離活菌與專一性 PCR 引子對檢測，適用十字花科與茄科種子。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": ["no_caption_leakage", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0017",
+      "query": "赤眼卵蜂 寄生 黃螟卵 條螟卵塊 甘蔗螟蛾 生物防治",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "source_doc": "苗栗區農業專訊第88期(10812).pdf",
+      "target_image_id": "XUQgHg4Ybb_image_0021",
+      "ground_truth": [
+        {
+          "image_id": "XUQgHg4Ybb_image_0021",
+          "relevance_score": 3,
+          "reason": "顯示被赤眼卵蜂寄生後變黑的黃螟卵。"
+        },
+        {
+          "image_id": "XUQgHg4Ybb_image_0022",
+          "relevance_score": 3,
+          "reason": "顯示被赤眼卵蜂寄生的條螟卵塊。"
+        }
+      ],
+      "user_question": "甘蔗田放螟黃赤眼卵蜂防治條螟跟黃螟時，被寄生的害蟲卵塊看起來有什麼特徵？",
+      "rag_context_summary": "螟黃赤眼卵蜂成蜂會產卵寄生於甘蔗條螟與黃螟卵中，用於長效降低螟蛾族群。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["no_caption_leakage", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0018",
+      "query": "大花蕙蘭 炭疽病 葉片末端 葉尖灰褐色壞疽 同心輪紋 黑色斑點",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "source_doc": "臺中區農業專訊第102期(107年09月)-發行版.pdf",
+      "target_image_id": "HkjqHmYxQm_image_0017",
+      "ground_truth": [
+        {
+          "image_id": "HkjqHmYxQm_image_0017",
+          "relevance_score": 3,
+          "reason": "呈現炭疽病菌由蘭葉末端與葉尖朝葉基發展之灰褐色壞疽大病斑。"
+        },
+        {
+          "image_id": "HkjqHmYxQm_image_0018",
+          "relevance_score": 3,
+          "reason": "呈現炭疽病菌在蘭葉表面引起之小型深色不規則斑點。"
+        }
+      ],
+      "user_question": "大花蕙蘭葉尖往葉基部出現灰褐色同心輪紋枯斑或小黑點，炭疽病典型症狀長怎樣？",
+      "rag_context_summary": "大花蕙蘭炭疽病多在高濕通風不良時好發，從葉尖向基部擴展壞疽斑或產生深色斑點，潮濕時溢橘紅色孢子堆。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["no_caption_leakage", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0019",
+      "query": "洛神葵 菌質體病害 葉片黃化 植株矮化 二點小綠葉蟬媒介",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "source_doc": "107_6_第104期_臺東區農業專訊/merged_output.pdf",
+      "target_image_id": "N8kxCgpjWj_image_0024",
+      "ground_truth": [
+        {
+          "image_id": "N8kxCgpjWj_image_0024",
+          "relevance_score": 3,
+          "reason": "單株近照顯示洛神葵感染菌質體後葉片黃化變小與植株矮化之典型病徵。"
+        },
+        {
+          "image_id": "N8kxCgpjWj_image_0023",
+          "relevance_score": 3,
+          "reason": "田間空照顯示洛神葵菌質體病害造成大面積黃化區塊。"
+        }
+      ],
+      "user_question": "臺東洛神葵感染植物菌質體後，整株跟田區會出現什麼樣的黃化矮化症狀？",
+      "rag_context_summary": "由二點小綠葉蟬傳播之洛神葵菌質體寄生於韌皮部篩管，引起葉片黃化皺縮、植株矮小及花器綠化。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["no_caption_leakage", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0020",
+      "query": "綠竹粉碎機 綠竹板栽培 鹿角蕨 取代蛇木板 筆筒樹保育",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "source_doc": "112年9月125期.pdf",
+      "target_image_id": "Mw3dQp8i6f_image_0008",
+      "ground_truth": [
+        {
+          "image_id": "Mw3dQp8i6f_image_0008",
+          "relevance_score": 3,
+          "reason": "展示綠竹粉碎機及鹿角蕨附生於綠竹板與傳統蛇木板的對比表現。"
+        }
+      ],
+      "user_question": "農業循環利用把廢棄綠竹桿壓製成綠竹板拿來種鹿角蕨，效果跟傳統蛇木板比起來怎麼樣？",
+      "rag_context_summary": "利用粉碎廢棄綠竹壓製成的綠竹板栽培蝴蝶蘭與鹿角蕨生長良好，可減少砍採保育類筆筒樹蛇木。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": ["no_caption_leakage", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0021",
+      "query": "茶樹嫩葉一開始出現紅褐色小點，後來葉面扭曲破損出現不規則破洞，這害蟲咬出來的樣子怎麼辨認？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "茶園綠盲椿象有機整合管理技術.pdf",
+      "target_image_id": "WwoQOhKKy7_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "WwoQOhKKy7_image_0001",
+          "relevance_score": 3,
+          "reason": "圖二(A)~(D)精準呈現綠盲椿象刺吸茶芽從紅褐斑點到深褐、穿孔破洞扭曲的四階段演變。"
+        }
+      ],
+      "user_question": "我的高山茶新芽葉上有很多紅褐色小點，長大後葉子變畸形破洞，是綠盲椿象咬的嗎？想看被害葉片照片對照",
+      "rag_context_summary": "綠盲椿象成若蟲以刺吸式口器吸食茶芽汁液並注入毒液，造成早期紅褐點、中期深褐斑與後期穿孔缺口。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["symptom_to_image", "semantic_paraphrase"]
+    },
+    {
+      "query_id": "RAG_0022",
+      "query": "想要在桃園或北部容易遇上颱風梅雨的氣候穩定切花，建議搭什麼樣的防雨保溫塑膠布溫室比較合適？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "萬代蘭切花生產栽培管理.pdf",
+      "target_image_id": "hlyqtWITFT_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "hlyqtWITFT_image_0001",
+          "relevance_score": 3,
+          "reason": "顯示捲揚式塑膠布防雨網室栽培萬代蘭外觀。"
+        },
+        {
+          "image_id": "hlyqtWITFT_image_0000",
+          "relevance_score": 3,
+          "reason": "顯示自然通風型塑膠布捲揚溫室栽培萬代蘭外觀。"
+        }
+      ],
+      "user_question": "在台灣遇到梅雨跟冬天的寒流要種高品質萬代蘭切花，書裡推薦的那兩種防雨通風溫室設施長怎樣？",
+      "rag_context_summary": "萬代蘭低於 10 度易受寒、雨季花易受損，建議採用捲揚式塑膠布防雨網室或自然通風塑膠布捲揚溫室。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": ["implicit_crop_from_context", "multi_image_series"]
+    },
+    {
+      "query_id": "RAG_0023",
+      "query": "用實生苗當根腳來嫁接改良大果油茶，為什麼不能全部用扦插的？實際斷砧、定植跟高接在老樹上怎麼操作？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "大果油茶嫁接技術與生產體系建立 (王瑞章、張錦興)105-3.pdf",
+      "target_image_id": "Rhs7HVWbxm_image_0004",
+      "ground_truth": [
+        {
+          "image_id": "Rhs7HVWbxm_image_0004",
+          "relevance_score": 3,
+          "reason": "顯示油茶嫁接後定植情形。"
+        },
+        {
+          "image_id": "Rhs7HVWbxm_image_0009",
+          "relevance_score": 3,
+          "reason": "顯示田間油茶高位嫁接技術。"
+        },
+        {
+          "image_id": "Rhs7HVWbxm_image_0006",
+          "relevance_score": 2,
+          "reason": "油茶嫁接苗培育。"
+        }
+      ],
+      "user_question": "大果油茶嫁接後種到園子裡以及在老樹上高位換種的操作樣子可以給我看嗎？",
+      "rag_context_summary": "實生苗主根深耐旱適作砧木，嫁接優良品系可提早 2~3 年結果，也可對現有植株採用高位嫁接更新。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": ["semantic_paraphrase", "multi_image_series"]
+    },
+    {
+      "query_id": "RAG_0024",
+      "query": "如果不想切嬌嫩容易發霉白化的蘭花芽心，改用嫩葉切片或根段也能誘發擬原球體大量繁殖嗎？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "橘色萬代蝶蘭種苗繁殖技術之建立 (楊颺、郭亮足、張元聰)101-3.pdf",
+      "target_image_id": "o3JnM3zHlZ_image_0004",
+      "ground_truth": [
+        {
+          "image_id": "o3JnM3zHlZ_image_0004",
+          "relevance_score": 3,
+          "reason": "呈現以橘色萬代蝶蘭幼嫩葉片(A)與根段(B)成功誘導 PLB 之實際培養狀態。"
+        }
+      ],
+      "user_question": "萬代蝶蘭組織培養除了切生長點，用小葉子或根段消毒後真的也能長出擬原球體嗎？",
+      "rag_context_summary": "莖頂組織柔嫩在漂白水消毒時易白化，改採幼嫩新生葉片(帶葉鞘基部)與根段較易消毒且能誘導出 PLB。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": ["semantic_paraphrase", "reasoning_to_visual"]
+    },
+    {
+      "query_id": "RAG_0025",
+      "query": "百香果的枝條每個葉腋都長一個花苞，為什麼有些花苞苞片會變黃萎縮開不了花，健康跟發育不良怎麼分？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "109_6_第112期_臺東區農業專訊/112-04.pdf",
+      "target_image_id": "TwsTy0dVAm_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "TwsTy0dVAm_image_0001",
+          "relevance_score": 3,
+          "reason": "展示百香果不良發育、苞片黃化的花芽。"
+        },
+        {
+          "image_id": "TwsTy0dVAm_image_0002",
+          "relevance_score": 3,
+          "reason": "對比展示發育良好準備開花的健康百香果花芽。"
+        }
+      ],
+      "user_question": "怎麼從外觀判斷百香果子蔓上的花芽健不健康、會不會消蕾黃掉？",
+      "rag_context_summary": "百香果子蔓第 4-9 節後每節會分化花芽，但受氣候與養分影響並非全部都能開放，不良者可見苞片黃化。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": ["semantic_paraphrase", "multi_image_series"]
+    },
+    {
+      "query_id": "RAG_0026",
+      "query": "外銷馬來西亞的鳳梨釋迦如果直接放進超市零度到兩度冷藏倉庫再搬出來陳列，包裝盒為什麼會起霧水傷賣相？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "109_6_第112期_臺東區農業專訊/112-06.pdf",
+      "target_image_id": "q9mgq9W3Xf_image_0005",
+      "ground_truth": [
+        {
+          "image_id": "q9mgq9W3Xf_image_0005",
+          "relevance_score": 3,
+          "reason": "直觀呈現鳳梨釋迦經低溫倉儲後移至室內陳列時包裝盒附著水氣之狀況。"
+        },
+        {
+          "image_id": "q9mgq9W3Xf_image_0004",
+          "relevance_score": 2,
+          "reason": "展示吉隆坡超市室內與冷藏架實際陳列比較。"
+        }
+      ],
+      "user_question": "鳳梨釋迦在東南亞超市賣場如果錯放低溫冰庫又移出來室溫架上會出現什麼包裝問題？",
+      "rag_context_summary": "超市倉儲 0-2℃ 過低易導致寒害，回溫上架後包裝盒內會凝結水氣影響外觀與加速腐損，宜置於 10-12℃ 冷藏架。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["semantic_paraphrase", "cause_effect_query"]
+    },
+    {
+      "query_id": "RAG_0027",
+      "query": "不用銀黑塑膠布避免田裡塑膠碎片污染土壤，改成機器針織的稻草草蓆鋪在種蔥的田埂或果樹下面看起來如何？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "109_6_第112期_臺東區農業專訊/112-07.pdf",
+      "target_image_id": "H1eRgnyhDV_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "H1eRgnyhDV_image_0003",
+          "relevance_score": 3,
+          "reason": "呈現編織後之稻草草蓆實際鋪設於有機青蔥栽培田畦面。"
+        },
+        {
+          "image_id": "H1eRgnyhDV_image_0004",
+          "relevance_score": 2,
+          "reason": "呈現草蓆捲開快速鋪設於田間抑草之操作。"
+        }
+      ],
+      "user_question": "想用編織稻草蓆代替農用銀黑塑膠布拿來種青蔥抑制雜草，鋪在菜園田間實際效果是怎樣？",
+      "rag_context_summary": "編織稻草蓆寬度 80-110 公分不易被風吹雨沖，能透氣保濕抑制雜草並在採後翻耕分解，免除銀黑布脆化微塑膠汙染。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": ["semantic_paraphrase", "multi_image_series"]
+    },
+    {
+      "query_id": "RAG_0028",
+      "query": "一二期稻作間隔太短直接把大量沒腐爛的稻草打進土裡，會害下期秧苗缺氮發育不良嗎？跟灑過分解菌一週後的稻田差在哪？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "109_6_第112期_臺東區農業專訊/112-08.pdf",
+      "target_image_id": "M0jnQNDP1u_image_0000",
+      "ground_truth": [
+        {
+          "image_id": "M0jnQNDP1u_image_0000",
+          "relevance_score": 3,
+          "reason": "展示未分解稻草引起之水稻窒息病發生田區實況。"
+        },
+        {
+          "image_id": "M0jnQNDP1u_image_0002",
+          "relevance_score": 3,
+          "reason": "展示關山鎮施用分解菌 1 週後稻草(右)腐化變色與對照組(左)對比。"
+        },
+        {
+          "image_id": "M0jnQNDP1u_image_0003",
+          "relevance_score": 3,
+          "reason": "展示鹿野鄉施用分解菌 1 週後對比田區。"
+        }
+      ],
+      "user_question": "水稻沒燒稻草直接翻埋土壤引發「窒息病」會長怎樣？有放分解菌跟沒放腐爛程度看得出差異嗎？",
+      "rag_context_summary": "生稻草在嫌氣分解時耗盡土壤氮素並產生有機酸與甲烷引起水稻窒息病；施用木黴/枯草桿菌分解劑一週後稻草呈深色爛熟狀。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["semantic_paraphrase", "multi_image_series"]
+    },
+    {
+      "query_id": "RAG_0029",
+      "query": "台東山嶺榴部落以前叫阿美族語黃荊的地方，後來把這植物拿來做成防蚊液肥皂或鹼粽粉，還有矮剪方便採收的照片嗎？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "109_6_第112期_臺東區農業專訊/112-05.pdf",
+      "target_image_id": "iReb5n4eDE_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "iReb5n4eDE_image_0003",
+          "relevance_score": 3,
+          "reason": "展示山嶺榴部落開發之防蚊液、香皂、洗髮精與精油等多元黃荊商品。"
+        },
+        {
+          "image_id": "iReb5n4eDE_image_0002",
+          "relevance_score": 3,
+          "reason": "展示離地約 30 公分進行矮化修剪以便採收管理的黃荊園。"
+        }
+      ],
+      "user_question": "臺東部落把黃荊開發成防小黑蚊商品跟平常修剪矮化方便採收的做法有照片參考嗎？",
+      "rag_context_summary": "鹿野永安山嶺榴部落以黃荊萃取精油製作防小黑蚊噴霧與手工皂，並於採後修剪至離地 30 公分矮化栽培。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": ["semantic_paraphrase", "multi_image_series"]
+    },
+    {
+      "query_id": "RAG_0030",
+      "query": "小朋友在做國小校園落葉堆肥觀察的時候，發現土裡有一種會幫忙把枯葉鬆土分解的昆蟲幼蟲長得怎麼樣？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "109_6_第112期_臺東區農業專訊/112-03.pdf",
+      "target_image_id": "4AXt7k2mRI_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "4AXt7k2mRI_image_0001",
+          "relevance_score": 3,
+          "reason": "特寫校園落葉堆肥區發現的鬆土益蟲「雞母蟲」。"
+        }
+      ],
+      "user_question": "學校把大葉欖仁跟茄苳落葉做堆肥時，裡面常見幫忙鬆土分解腐植質的益蟲長什麼樣子？",
+      "rag_context_summary": "校園落葉堆肥課程中學生觀察堆肥表層生物相，除蜘蛛外還能發現協助翻鬆有機質的益蟲雞母蟲。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["semantic_paraphrase", "single_topic_doc"]
+    },
+    {
+      "query_id": "RAG_0031",
+      "query": "用船底形角度幫甘藷插苗避免種太深長不好，以及一台同時可以把地瓜藤切掉又挖起塊根的省工農機是什麼樣子？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "109年3月桃園區農業專訊第111期.pdf",
+      "target_image_id": "0v8HBmAT3P_image_0000",
+      "ground_truth": [
+        {
+          "image_id": "0v8HBmAT3P_image_0000",
+          "relevance_score": 3,
+          "reason": "顯示引進之甘藷插植機田間採船底角度插植情形。"
+        },
+        {
+          "image_id": "0v8HBmAT3P_image_0001",
+          "relevance_score": 3,
+          "reason": "顯示曳引機附掛甘藷去藤收穫一貫作業機（排除第 7 頁山藥交叉引用干擾）。"
+        }
+      ],
+      "user_question": "甘藷種植跟採收有沒有省工機械化機具？插秧跟去藤挖地瓜的機器長怎樣？",
+      "rag_context_summary": "以日本甘藷插植機做船底形淺插以提高塊根數，收穫時採用曳引機附掛去藤收穫一貫作業機同時完成切藤掘取。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": ["semantic_paraphrase", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0032",
+      "query": "設施菜園做自動噴灌無線感測時，把 WiFi 控制器裝進什麼材質的外殼箱子裡才不會被遮蔽斷訊？寫自動澆水條件的軟體介面又是什麼形式？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "109年3月桃園區農業專訊第111期.pdf",
+      "target_image_id": "0v8HBmAT3P_image_0012",
+      "ground_truth": [
+        {
+          "image_id": "0v8HBmAT3P_image_0012",
+          "relevance_score": 3,
+          "reason": "圖4展示控制器安裝於塑膠電箱中以防止金屬箱體屏蔽 WiFi 訊號。"
+        },
+        {
+          "image_id": "0v8HBmAT3P_image_0015",
+          "relevance_score": 3,
+          "reason": "圖6展示以視覺化程式積木編輯累積光度自動灌溉規則。"
+        }
+      ],
+      "user_question": "簡易網室蔬菜架設自動灌溉物聯網設備時，電箱安裝要注意什麼才收得到 WiFi？農民要寫複雜程式碼嗎？",
+      "rag_context_summary": "控制器應裝設在塑膠電箱內避免金屬鐵箱屏蔽 4G WiFi 分享器訊號，並能以拖拉式程式積木編輯累積光度或土壤濕度灌溉邏輯。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": ["semantic_paraphrase", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0033",
+      "query": "果園改用地下井水搭配白鐵儲水塔與PVC和黑色高壓管路做自動施肥，馬達跟液肥攪拌桶要怎麼串接在一起？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "110年9月桃園區農業專訊第117期.pdf",
+      "target_image_id": "wiamIhMbCH_image_0026",
+      "ground_truth": [
+        {
+          "image_id": "wiamIhMbCH_image_0026",
+          "relevance_score": 3,
+          "reason": "顯示結合液肥桶與攪拌器透過灌溉管路自動稀釋噴灑肥水之實機系統。"
+        },
+        {
+          "image_id": "wiamIhMbCH_image_0023",
+          "relevance_score": 2,
+          "reason": "顯示灰色 PVC 硬管主管路搭配黑色橡膠高壓分支水管配線。"
+        },
+        {
+          "image_id": "wiamIhMbCH_image_0022",
+          "relevance_score": 2,
+          "reason": "顯示地下井水抽存於 10 公噸白鐵水塔與加壓馬達端。"
+        }
+      ],
+      "user_question": "果園想從水井抽水到白鐵水塔再順便讓噴頭自動混噴液體肥料，田間水塔、PVC 管跟液肥攪拌桶實際怎麼接？",
+      "rag_context_summary": "先將井水貯存於 10 公噸白鐵水塔加壓，經灰色 PVC 主管與黑色高壓分支管配置每株雙噴頭，並串接液肥攪拌桶自動稀釋施肥。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": ["semantic_paraphrase", "zero_surrounding_text", "multi_image_series"]
+    },
+    {
+      "query_id": "RAG_0034",
+      "query": "甘藷塊根土壤如果一下太乾又突然淹大雨或劇烈乾濕變化，收成時表皮裂開跟春天冷氣團來葉子凍傷的田間照片長怎樣？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "108年3月桃園區農業專訊第107期.pdf",
+      "target_image_id": "Ce9VdiuleU_image_0020",
+      "ground_truth": [
+        {
+          "image_id": "Ce9VdiuleU_image_0020",
+          "relevance_score": 3,
+          "reason": "圖3顯示土壤水分乾濕變化劇烈導致甘藷塊根破裂之裂藷現象。"
+        },
+        {
+          "image_id": "Ce9VdiuleU_image_0021",
+          "relevance_score": 2,
+          "reason": "圖2顯示早春偶發寒流造成玉米與甘藷地上部寒害受損樣貌。"
+        }
+      ],
+      "user_question": "地瓜為什麼會長出裂開來的塊根？早春寒流過後玉米和甘藷葉片受凍的樣子可以對照一下嗎？",
+      "rag_context_summary": "土壤乾濕劇烈變化易使甘藷膨大受壓造成裂藷降低商品價值；早春低溫寒流則使甘藷與玉米葉片黃枯受損。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["semantic_paraphrase", "zero_surrounding_text"]
+    },
+    {
+      "query_id": "RAG_0035",
+      "query": "水稻品種試驗時把秧苗或孕穗植株放進人工控制低溫室模擬寒流，試驗箱外觀與裡面的水稻處理擺放情形長怎樣？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "108年3月桃園區農業專訊第107期.pdf",
+      "target_image_id": "Ce9VdiuleU_image_0018",
+      "ground_truth": [
+        {
+          "image_id": "Ce9VdiuleU_image_0018",
+          "relevance_score": 3,
+          "reason": "顯示人工低溫處理設備內部放置試驗盆栽之情況。"
+        },
+        {
+          "image_id": "Ce9VdiuleU_image_0019",
+          "relevance_score": 3,
+          "reason": "顯示人工低溫處理設施外部結構。"
+        }
+      ],
+      "user_question": "改良場怎麼在非寒流季測試不同水稻品種受東北季風或低溫的敏感期？人工低溫設備裡面跟外面長什麼樣？",
+      "rag_context_summary": "研究團隊於生育後期以人工低溫處理模擬 7 日寒流環境，評估不同插秧期與水稻品系之受寒指標與結實率變化。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": ["semantic_paraphrase", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0036",
+      "query": "把快熟或成熟木瓜皮肉拿來用檸檬酸熱萃果膠，加酸跟不加純水煮出來的果膠彈性跟黏稠外觀差在哪？殘渣拿去打漿抄紙纖維會不會斷爛？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "種苗科技專訊第117期.pdf",
+      "target_image_id": "Tw6IDeggrM_image_0006",
+      "ground_truth": [
+        {
+          "image_id": "Tw6IDeggrM_image_0006",
+          "relevance_score": 3,
+          "reason": "展示酸萃取法與水萃取法得到之番木瓜果膠質地差異。"
+        },
+        {
+          "image_id": "Tw6IDeggrM_image_0007",
+          "relevance_score": 2,
+          "reason": "展示不同鹼液處理後番木瓜纖維於顯微鏡下放大 100 倍呈現軟爛與長纖差異。"
+        }
+      ],
+      "user_question": "種苗場開發番木瓜全果利用時，用熱酸法提取的果膠跟水萃法成品差在哪？造紙纖維鹼煮過頭顯微鏡下長怎樣？",
+      "rag_context_summary": "檸檬酸熱萃較適合催熟木瓜且果膠更具彈性不軟黏；餘料經高濃度鹼液處理過久則使顯微鏡下果皮纖維軟爛導致抄紙破碎。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": ["semantic_paraphrase", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0037",
+      "query": "高粱「臺南8號」種在採種田時，遇到特別高大突兀的異型株要拔掉，還有剛長出來苗期跟中耕培土時長什麼樣子？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "種苗科技專訊第117期.pdf",
+      "target_image_id": "Tw6IDeggrM_image_0018",
+      "ground_truth": [
+        {
+          "image_id": "Tw6IDeggrM_image_0018",
+          "relevance_score": 3,
+          "reason": "呈現高粱採種田拔除特別高大異型株與田間檢查畫面。"
+        },
+        {
+          "image_id": "Tw6IDeggrM_image_0017",
+          "relevance_score": 3,
+          "reason": "呈現高粱臺南8號苗期生長與播種後 30-35 天中耕施肥培土作業。"
+        }
+      ],
+      "user_question": "高粱臺南 8 號田間育苗中耕培土跟去雜拔除高大異型株純化採種的照片有嗎？",
+      "rag_context_summary": "臺南 8 號於播種後 30-35 天內進行中耕追肥培土並避免傷根；採種田需即時拔除特別高大之異型株以確保親本純度。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": ["semantic_paraphrase", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0038",
+      "query": "種子自動化包裝生產線裡，用機械手臂搭配開箱封底跟自動把一包包綠肥雜糧種子整齊裝進紙箱的機器長怎樣？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "種苗科技專訊第106期.pdf",
+      "target_image_id": "JFi3KSga4l_image_0014",
+      "ground_truth": [
+        {
+          "image_id": "JFi3KSga4l_image_0014",
+          "relevance_score": 3,
+          "reason": "呈現專為雜糧與綠肥種子設計之全自動排列裝箱機。"
+        },
+        {
+          "image_id": "JFi3KSga4l_image_0015",
+          "relevance_score": 3,
+          "reason": "呈現搭配使用之全自動開箱封底機。"
+        }
+      ],
+      "user_question": "改良場專為雜糧綠肥種子設計的自動化包裝產線，開箱封底機跟排列裝箱機實體設備是什麼樣子？",
+      "rag_context_summary": "整合 PLC 磅重套袋、全自動開箱封底機（1~6 箱/分）與具 10 組記憶之全自動排列裝箱機，搭配四軸機械手臂運送。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": ["semantic_paraphrase", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0039",
+      "query": "把玉米跟甘蔗田裡的條螟與黃螟卵片放上寄生蜂片防治，跟還沒被寄生的玉米螟原生卵塊長什麼樣子？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "苗栗區農業專訊第88期(10812).pdf",
+      "target_image_id": "XUQgHg4Ybb_image_0023",
+      "ground_truth": [
+        {
+          "image_id": "XUQgHg4Ybb_image_0023",
+          "relevance_score": 3,
+          "reason": "顯示玉米螟卵塊原貌，助於田間巡查辨認防治對象。"
+        },
+        {
+          "image_id": "XUQgHg4Ybb_image_0021",
+          "relevance_score": 2,
+          "reason": "赤眼卵蜂寄生之黃螟卵。"
+        },
+        {
+          "image_id": "XUQgHg4Ybb_image_0022",
+          "relevance_score": 2,
+          "reason": "赤眼卵蜂寄生之條螟卵塊。"
+        }
+      ],
+      "user_question": "玉米田用赤眼卵蜂防治亞洲玉米螟，田裡要找的玉米螟卵塊本身是什麼形狀？",
+      "rag_context_summary": "玉米螟赤眼卵蜂能自主搜尋寄生於玉米葉背上的亞洲玉米螟卵塊，減半組結合蜂片與減量用藥可將成本與危害降至與慣行相近。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["semantic_paraphrase", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0040",
+      "query": "高溫潮濕草莓育苗最怕幼苗在苗圃水噴太多潛伏帶菌，等定植後才冠部發黑爛根突然整株枯死，或是長出畸形大小葉，這兩種絕症怎麼分？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "苗栗區農業專訊第81期(10703).pdf",
+      "target_image_id": "AToCzu7ebu_image_0009",
+      "ground_truth": [
+        {
+          "image_id": "AToCzu7ebu_image_0009",
+          "relevance_score": 3,
+          "reason": "展示草莓炭疽病感染造成冠部褐化與整株萎凋死亡病徵。"
+        },
+        {
+          "image_id": "AToCzu7ebu_image_0010",
+          "relevance_score": 3,
+          "reason": "展示草莓萎凋病造成新葉不對稱畸形（大小葉）病徵。"
+        }
+      ],
+      "user_question": "草莓苗為什麼都會死掉？炭疽病造成的冠腐萎凋跟萎凋病造成的大小葉症狀差異在哪裡？",
+      "rag_context_summary": "草莓炭疽病常隨噴灌水花潛伏感染，造成葉柄走蔓發黑及冠部褐腐死亡；萎凋病則特徵性地引起新葉彎曲不對稱畸形（大小葉）。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["symptom_to_image", "multi_image_series"]
+    },
+    {
+      "query_id": "RAG_0041",
+      "query": "草莓苗圃為什麼要改掉傳統灑水改用滴帶給水，噴灌現場跟滴帶灌水造成感染機率的現場給水設備圖在哪？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "苗栗區農業專訊第81期(10703).pdf",
+      "target_image_id": "AToCzu7ebu_image_0007",
+      "ground_truth": [
+        {
+          "image_id": "AToCzu7ebu_image_0007",
+          "relevance_score": 3,
+          "reason": "展示育苗期間傳統容易濺水傳播分生孢子之噴灌給水現場。"
+        }
+      ],
+      "user_question": "草莓炭疽病孢子會靠噴水飛濺傳播，書裡說台灣目前大多數苗場還是用的傳統噴灌方式看起來是什麼樣？",
+      "rag_context_summary": "qPCR 檢測定植後苗冠部炭疽菌量顯示噴灌給水為滴灌之 11 倍以上，打斷飛濺水傳播應將圖示之傳統噴灌改為滴帶。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": ["semantic_paraphrase", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0042",
+      "query": "蘭花分株沒多久葉片發黃從基部脫落偏乾燥跟細菌引起水浸狀發臭爛掉要怎麼靠肉眼初步分辨？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "臺中區農業專訊第102期(107年09月)-發行版.pdf",
+      "target_image_id": "HkjqHmYxQm_image_0020",
+      "ground_truth": [
+        {
+          "image_id": "HkjqHmYxQm_image_0020",
+          "relevance_score": 3,
+          "reason": "呈現鐮孢病菌造成大花蕙蘭葉片黃化、假球莖基部乾燥褐化腐敗。"
+        },
+        {
+          "image_id": "HkjqHmYxQm_image_0021",
+          "relevance_score": 3,
+          "reason": "對比呈現軟腐細菌侵染葉片導致之濕潤水浸狀軟腐。"
+        }
+      ],
+      "user_question": "蕙蘭假球莖爛掉葉子黃掉，怎麼透過外觀區分是真菌「鐮孢菌基腐」還是細菌性「軟腐病」？",
+      "rag_context_summary": "鐮孢菌引起的假球莖基部褐化偏乾燥且偶見粉紅孢子堆；軟腐病細菌則由傷口侵入造成明顯水浸狀濕軟腐爛與惡臭。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["differential_diagnosis", "multi_image_series"]
+    },
+    {
+      "query_id": "RAG_0043",
+      "query": "大花蕙蘭切花買回家不想一下枯掉，或綠寶品種還沒全開就先採收，用漂白水加糖插瓶跟不同開度採下來的花壽命差異圖有嗎？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "臺中區農業專訊第102期(107年09月)-發行版.pdf",
+      "target_image_id": "HkjqHmYxQm_image_0030",
+      "ground_truth": [
+        {
+          "image_id": "HkjqHmYxQm_image_0030",
+          "relevance_score": 3,
+          "reason": "對比「綠寶」大花蕙蘭四種不同花朵開放熟度採收後瓶插第 21 日之實況。"
+        },
+        {
+          "image_id": "HkjqHmYxQm_image_0032",
+          "relevance_score": 2,
+          "reason": "呈現以次氯酸鈉加葡萄糖保鮮液進行切花瓶插延長壽命之試驗。"
+        }
+      ],
+      "user_question": "「綠寶」大花蕙蘭切花應該在全開那天剪還是剩幾朵花苞時採收瓶插壽命最久？有第 21 天的對比照嗎？",
+      "rag_context_summary": "綠寶切花以 1 朵未開或 3 朵未開採收瓶插可達 35~37 天優於全開後採，若 3 朵未開易有末花不開問題，建議留最後 1 朵未開時採收。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": ["semantic_paraphrase", "multi_image_series"]
+    },
+    {
+      "query_id": "RAG_0044",
+      "query": "想把台中秈197號好米跟鷹嘴豆搭配做給高血脂或長輩吃的低升糖、高蛋白跟高膳食纖維混米米粉，成品跟不同豆類比例樣本看起來怎樣？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "臺中區農業專訊第111期(109年12月)-發行版.pdf",
+      "target_image_id": "NRI4wOiVSG_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "NRI4wOiVSG_image_0003",
+          "relevance_score": 3,
+          "reason": "展示以不同豆類及混合比例製作而成之米-豆營養調和米粉成品外觀比較。"
+        }
+      ],
+      "user_question": "台中場用秈稻配加拿大鷹嘴豆或其他乾豆類開發的高蛋白質、高纖「米-豆米粉」實品跟色澤長怎樣？",
+      "rag_context_summary": "以國產台中秈 197 搭配加拿大鷹嘴豆製成米豆調和米粉，蛋白質達 10%、膳食纖維提升至 3.8% 且天然好消化。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": ["semantic_paraphrase", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0045",
+      "query": "做純米粉絲用的高雄秈 7 號新米直鏈澱粉雖高還是容易黏在一起斷不開，常溫稻穀放半年、一年到 15 個月做出來的米粉條改善多少？",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "source_doc": "臺中區農業專訊第094期(105年09月)-發行版.pdf",
+      "target_image_id": "7ILKJMOxP9_image_0029",
+      "ground_truth": [
+        {
+          "image_id": "7ILKJMOxP9_image_0029",
+          "relevance_score": 3,
+          "reason": "直接並列比較高雄秈7號儲藏 6、9、12 與 15 個月後試作純米粉絲之外觀與沾黏改善情形。"
+        }
+      ],
+      "user_question": "為什麼做純米粉的硬秈米原料需要陳放儲藏？高雄秈7號放 6、9、12 跟 15 個月做出來的米粉條差多少？",
+      "rag_context_summary": "新米黏度過高導致壓絲後難拆絲結塊，高雄秈 7 號放滿 6 至 15 個月隨陳化物理性質改變，沾黏結塊逐步減少。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": ["semantic_paraphrase", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0046",
+      "query": "怎麼從蟲體頭部紋路跟腹部黑點分辨田裡抓到的是秋行軍蟲幼蟲還是外觀很像的斜紋夜蛾或番茄夜蛾？",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "source_doc": "玉米蟲蟲危機～認識秋行軍蟲 (黃秀雯、張淳淳、陳盈丞、陳昇寬111-3.pdf",
+      "target_image_id": "uCHixu7xWC_image_0005",
+      "ground_truth": [
+        {
+          "image_id": "uCHixu7xWC_image_0005",
+          "relevance_score": 3,
+          "reason": "無 figure_title 但周圍內文含頭殼倒 Y 字形紋路與腹末四黑點鑑別描述之秋行軍蟲微距照。"
+        },
+        {
+          "image_id": "uCHixu7xWC_image_0006",
+          "relevance_score": 3,
+          "reason": "同頁無圖說秋行軍蟲部位特寫組圖。"
+        },
+        {
+          "image_id": "uCHixu7xWC_image_0007",
+          "relevance_score": 3,
+          "reason": "同頁無圖說秋行軍蟲部位特寫組圖。"
+        },
+        {
+          "image_id": "uCHixu7xWC_image_0008",
+          "relevance_score": 3,
+          "reason": "同頁無圖說秋行軍蟲部位特寫組圖。"
+        }
+      ],
+      "user_question": "看資料說秋行軍蟲幼蟲頭部有黃白色「倒Y字型」縫線、屁股上方有四個排列成正方形的大黑點，這些辨識部位特寫圖在哪？",
+      "rag_context_summary": "秋行軍蟲幼蟲鑑別關鍵為頭殼具明顯倒 Y 字形紋路，且第 8 腹節背面靠近尾端呈現四個大黑點排成正方形。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["missing_figure_title", "visual_morphology", "surrounding_text_only"]
+    },
+    {
+      "query_id": "RAG_0047",
+      "query": "香莢蘭花朵微距特寫，淺黃綠色蘭花唇瓣與花柱構造外觀",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "source_doc": "110年9月桃園區農業專訊第117期.pdf",
+      "target_image_id": "wiamIhMbCH_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "wiamIhMbCH_image_0001",
+          "relevance_score": 3,
+          "reason": "figure_title 僅寫「圖4、花朵特寫。」且 surrounding_texts 完全為空，為典型實體詞缺失之硬題。"
+        }
+      ],
+      "user_question": "人工授粉之前想先認識香莢蘭的花朵構造，有近拍的香草蘭花朵特寫照片嗎？",
+      "rag_context_summary": "香莢蘭花朵只在清晨開放數小時需人工輔助授粉，桃園區專訊 117 期附有花朵特寫圖（metadata 僅寫圖4、花朵特寫且無上下文）。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["caption_without_entity", "zero_surrounding_text"]
+    },
+    {
+      "query_id": "RAG_0048",
+      "query": "植物病理學上決定病害會不會大爆發的「病害三角形」示意圖，說明寄主植物、病原菌量多寡與環境適合度三者關係",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "source_doc": "花蓮農業專訊111期.pdf",
+      "target_image_id": "K7b4ekJVfS_image_0061",
+      "ground_truth": [
+        {
+          "image_id": "K7b4ekJVfS_image_0061",
+          "relevance_score": 3,
+          "reason": "花蓮專訊 111 期第 23 頁「病害三角形(disease triangle)」圖解，figure_title 為空，資訊藏於 surrounding_texts 的 1/1A/1B 圖例。"
+        }
+      ],
+      "user_question": "蔬菜土壤傳播病害文章裡提到的「病害三角形（disease triangle）」1A 跟 1B 對照概念圖在哪裡？",
+      "rag_context_summary": "病害發生需同時具備感病寄主、足夠病原菌與適合環境（1A）；若病原菌量少（1B）即使環境適合病害仍輕微。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": ["missing_figure_title", "grouped_legend_layout"]
+    },
+    {
+      "query_id": "RAG_0049",
+      "query": "水稻品種耐寒性從完全耐寒第 1 級到全株乾枯死亡第 9 級各別的秧苗葉片枯萎分級標準照片",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "source_doc": "108年3月桃園區農業專訊第107期.pdf",
+      "target_image_id": "Ce9VdiuleU_image_0004",
+      "ground_truth": [
+        {
+          "image_id": "Ce9VdiuleU_image_0004",
+          "relevance_score": 3,
+          "reason": "耐寒性 1 級圖片。"
+        },
+        {
+          "image_id": "Ce9VdiuleU_image_0001",
+          "relevance_score": 3,
+          "reason": "耐寒性 3 級圖片。"
+        },
+        {
+          "image_id": "Ce9VdiuleU_image_0002",
+          "relevance_score": 3,
+          "reason": "耐寒性 5 級圖片。"
+        },
+        {
+          "image_id": "Ce9VdiuleU_image_0008",
+          "relevance_score": 3,
+          "reason": "耐寒性 7 級圖片。"
+        },
+        {
+          "image_id": "Ce9VdiuleU_image_0007",
+          "relevance_score": 3,
+          "reason": "耐寒性 9 級圖片。"
+        }
+      ],
+      "user_question": "我想看水稻耐寒性檢定從 1 級、3 級、5 級、7 級到 9 級的整組對照照片",
+      "rag_context_summary": "桃園 107 期水稻耐寒性研究以 1 級最耐寒至 9 級最不耐寒分級，分別以五張獨立小圖呈現各級外觀。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": ["multi_image_series", "short_caption"]
+    },
+    {
+      "query_id": "RAG_0050",
+      "query": "桑樹採葉養蠶最怕桑椹結果期嗎？錯！想看「桑木蝨若蟲」白色絮狀物與蜜露群聚在桑葉背面的害蟲生態照",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "source_doc": "苗栗區農業專訊第75期(10509).pdf",
+      "target_image_id": "vBVdeX1mGK_image_0013",
+      "ground_truth": [
+        {
+          "image_id": "vBVdeX1mGK_image_0013",
+          "relevance_score": 3,
+          "reason": "苗栗 75 期第 10 頁臺灣桑木蝨若蟲特寫；須精準排除第 9 頁帶文字雜訊之作者頭像框 image_0012。"
+        }
+      ],
+      "user_question": "桑葉背面被一堆白粉排泄物跟吸汁小蟲覆蓋誘發煤煙病，臺灣桑木蝨若蟲實照有嗎？",
+      "rag_context_summary": "臺灣桑木蝨若蟲群棲桑樹新梢嫩葉背面刺吸並排出白粉與蜜露誘發煤煙病，秋季北方危害最劇。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["author_portrait_distractor", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0051",
+      "query": "百合種球帶檢疫病毒 PlAMV 感染后在特定品種葉片不顯著或黃化壞疽但僅花苞出現輕微著色不均，例如 Yelloween、Gracia、Robina 與 Manissa 品系",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "source_doc": "2016_108-百合重要病毒病簡介與診斷鑑定.pdf",
+      "target_image_id": "C2WihLfga2_image_0009",
+      "ground_truth": [
+        {
+          "image_id": "C2WihLfga2_image_0009",
+          "relevance_score": 3,
+          "reason": "圖三展示 PlAMV 罹病株無病徵或晚期花苞顯症之百合品系（含 Robina 與 Manissa）。"
+        },
+        {
+          "image_id": "C2WihLfga2_image_0001",
+          "relevance_score": 3,
+          "reason": "圖二呈現不同百合品系之 PlAMV 葉部與全株病徵。"
+        },
+        {
+          "image_id": "C2WihLfga2_image_0007",
+          "relevance_score": 2,
+          "reason": "圖說僅寫 PIAMV花苞Robina 之子圖。"
+        },
+        {
+          "image_id": "C2WihLfga2_image_0008",
+          "relevance_score": 2,
+          "reason": "圖說僅寫 PLAMV花苞Manissa 之子圖。"
+        }
+      ],
+      "user_question": "為什麼進口百合種球在苗期葉子好好的，直到快開花在花苞上才出現黃化或色斑？Robina 跟 Manissa 品種的 PlAMV 病徵長怎樣？",
+      "rag_context_summary": "車前草亞洲嵌紋病毒 (PlAMV) 在 Robina、Manissa 與 Sorbonne 常晚期發病，前期葉片隱症僅花苞微著色不均或莖褐化。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["short_caption", "subfigure_composite", "ocr_typo_PIAMV"]
+    },
+    {
+      "query_id": "RAG_0052",
+      "query": "紅龍果切塊組培添加 0、1、3、5 ppm BA 細胞分裂素後芽體抽芽整齊度與高濃度發生叢生之四格比較照片",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "source_doc": "種苗科技專訊第99期.pdf",
+      "target_image_id": "1VGbVdwkBD_image_0004",
+      "ground_truth": [
+        {
+          "image_id": "1VGbVdwkBD_image_0004",
+          "relevance_score": 3,
+          "reason": "圖1 呈現大紅紅龍果切塊於 0、1、3、5 ppm BA 培養六週後抽出與叢生(D)現象。"
+        },
+        {
+          "image_id": "1VGbVdwkBD_image_0005",
+          "relevance_score": 2,
+          "reason": "圖2 呈現不同濃度 BA 對繼代培殖體增殖生芽 vs 癒傷化之影響。"
+        }
+      ],
+      "user_question": "大紅紅龍果做組織培養時，文獻上說 BA 加到 3 ppm 抽芽最整齊、加到 5 ppm 反而亂長叢生芽，這四組實驗瓶內照長怎樣？",
+      "rag_context_summary": "大紅紅肉種切塊在 MS+0.05 ppm NAA 加 3 ppm BA 抽芽率達 60% 且整齊，升至 5 ppm 抽芽率跌至 25% 並產生叢生芽。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": ["multi_panel_experiment", "quantitative_condition"]
+    },
+    {
+      "query_id": "RAG_0053",
+      "query": "西瓜蔓枯病在葉片與蔓莖基部初呈水浸狀中央褐枯病斑，後期裂開造成莖蔓腐敗",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "source_doc": "花蓮農業專訊111期.pdf",
+      "target_image_id": "K7b4ekJVfS_image_0050",
+      "ground_truth": [
+        {
+          "image_id": "K7b4ekJVfS_image_0050",
+          "relevance_score": 3,
+          "reason": "花蓮專訊 111 期第 19 頁西瓜蔓枯病水浸中央褐枯病斑照片，figure_title 為空需靠 surrounding_texts 檢索。"
+        },
+        {
+          "image_id": "K7b4ekJVfS_image_0051",
+          "relevance_score": 2,
+          "reason": "同頁重疊子裁切區域呈現蔓枯病部裂開特徵。"
+        }
+      ],
+      "user_question": "連續下雨夜溫二十度時，西瓜藤蔓跟葉片開始長出邊緣像泡過水、中間枯褐還會裂開的病斑，這是蔓枯病嗎？",
+      "rag_context_summary": "西瓜蔓枯病好發於夜溫 16-24℃ 多雨季節，初為水浸狀中央褐枯斑，後期會裂開產孢藉雨水飛濺擴散，須加強噴施莖基部。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["missing_figure_title", "overlapping_crop"]
+    },
+    {
+      "query_id": "RAG_0054",
+      "query": "西瓜根瘤線蟲侵入根系形成圓形或長梭形小瘤或不規則腫瘤造成養分水分受阻、地上部葉黃矮化",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "source_doc": "花蓮農業專訊111期.pdf",
+      "target_image_id": "K7b4ekJVfS_image_0057",
+      "ground_truth": [
+        {
+          "image_id": "K7b4ekJVfS_image_0057",
+          "relevance_score": 3,
+          "reason": "花蓮專訊 111 期第 21 頁根瘤線蟲侵害根系形成腫瘤照片，figure_title 為空。"
+        },
+        {
+          "image_id": "K7b4ekJVfS_image_0058",
+          "relevance_score": 2,
+          "reason": "同頁含右側區域之組合版面。"
+        }
+      ],
+      "user_question": "西瓜白天容易萎凋黃化長不大，拔起來看根部上面長了一顆一顆像瘤一樣的東西，是根瘤線蟲嗎？",
+      "rag_context_summary": "南方根瘤線蟲二齡幼蟲在 12-35℃ 侵入西瓜根系形成圓形、長梭形或不規則小瘤，阻礙吸水導致地上部葉黃矮化。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["missing_figure_title", "surrounding_text_only"]
+    },
+    {
+      "query_id": "RAG_0055",
+      "query": "用培養基顏色與菌落外觀區分種傳 Pseudomonas 屬細菌：在 mSTPsjA 上呈黑色扁平中央黑圓形菌落 vs KBZ 呈粉紅色小圓形菌落",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "source_doc": "種苗科技專訊第117期.pdf",
+      "target_image_id": "Tw6IDeggrM_image_0019",
+      "ground_truth": [
+        {
+          "image_id": "Tw6IDeggrM_image_0019",
+          "relevance_score": 3,
+          "reason": "顯示 Pseudomonas spp. 在 mSTPsjA 半選擇培養基上呈中央黑色邊緣透明扁平圓形菌落。"
+        },
+        {
+          "image_id": "Tw6IDeggrM_image_0020",
+          "relevance_score": 3,
+          "reason": "對照顯示同一病原細菌在 KBZ 培養基上呈現之粉紅色小圓形菌落。"
+        }
+      ],
+      "user_question": "種苗實驗室用 mSTPsjA 跟 KBZ 兩種半選擇性培養基養植物病原細菌時，培養皿上的黑色菌落跟粉紅色菌落外觀差在哪？",
+      "rag_context_summary": "P. syringae pv. tomato、P. viridiflava 與 P. cichorii 在 KBZ 呈粉紅色小平坦菌落，在 mSTPsjA 則呈中央黑色邊緣略透明扁平圓菌落。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": ["visual_morphology", "color_discrimination", "multi_image_series"]
+    },
+    {
+      "query_id": "RAG_0056",
+      "query": "花蓮山區土壤芽孢桿菌菌量地圖等級分佈圖例，對應灰綠藍黃紅五種顏色之菌量級距與森林土壤採集紀錄",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "source_doc": "花蓮農業專訊118期-內文.pdf",
+      "target_image_id": "v5ni4EKRQI_image_0050",
+      "ground_truth": [
+        {
+          "image_id": "v5ni4EKRQI_image_0050",
+          "relevance_score": 3,
+          "reason": "第 21 頁花蓮芽孢桿菌菌量分級地圖與灰綠藍黃紅菌量 clone/g 土對照，figure_title 為空。"
+        }
+      ],
+      "user_question": "花蓮場找林務局森林護管員採高山土壤回來測芽孢桿菌，那個用顏色標示不同菌數（10^2 到 10^6 以上）的地圖有整理出來嗎？",
+      "rag_context_summary": "花蓮卓溪海拔 2,020 公尺等處土壤芽孢桿菌超過 10^6 clone/g，多數介於 10^3-10^5，依灰綠藍黃紅繪製成菌量地圖。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": ["missing_figure_title", "map_and_legend", "surrounding_text_only"]
+    },
+    {
+      "query_id": "RAG_0057",
+      "query": "水稻品種「桃園7號」與「桃園3號」在試驗田採慣行栽培生長勢並列對照照片",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "source_doc": "112年9月125期.pdf",
+      "target_image_id": "Mw3dQp8i6f_image_0027",
+      "ground_truth": [
+        {
+          "image_id": "Mw3dQp8i6f_image_0027",
+          "relevance_score": 3,
+          "reason": "呈現桃園 7 號(左)與桃園 3 號(右)於田間同區慣行管理之實際株型比較，且無 surrounding_texts。"
+        }
+      ],
+      "user_question": "新品種水稻「桃園7號」在田裡實際長出來跟老牌「桃園3號」擺在隔壁比較，田間外觀看得出差別嗎？",
+      "rag_context_summary": "桃園 125 期第 45 頁呈現桃園 7 號與桃園 3 號在相同慣行管理試驗田的並排生育照片。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": ["zero_surrounding_text", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0058",
+      "query": "竹材循環經濟：利用綠竹製造有機生物炭之簡易型上方點火炭化爐與集煙系統，及發酵添加 5% 綠竹生物炭之「炭竹肥」有機質肥料",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "source_doc": "112年9月125期.pdf",
+      "target_image_id": "Mw3dQp8i6f_image_0009",
+      "ground_truth": [
+        {
+          "image_id": "Mw3dQp8i6f_image_0009",
+          "relevance_score": 3,
+          "reason": "展示燒製農業剩餘竹枝碳材用之簡易炭化爐與集煙系統。"
+        },
+        {
+          "image_id": "Mw3dQp8i6f_image_0010",
+          "relevance_score": 3,
+          "reason": "展示添加 5% 綠竹生物炭配方之綠竹專用有機質肥料成品。"
+        }
+      ],
+      "user_question": "廢棄竹枝樹枝不用焚燒怎麼炭化成「炭竹肥」？那座土法改裝或簡易的上方點火炭化爐跟集煙設備長什麼樣子？",
+      "rag_context_summary": "以簡易上方點火炭化爐搭配集煙設備燒製綠竹生物炭，添加 5% 至有機質肥料可使每叢綠竹生長量增加約 60%。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": ["semantic_paraphrase", "multi_image_series"]
+    },
+    {
+      "query_id": "RAG_0059",
+      "query": "台灣柑橘園在 2016 年遇到強烈霸王級寒流造成滿地大量落果，與平時維持草生栽培有利水土保持增進土壤碳匯的果園環境對照",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "source_doc": "112年9月125期.pdf",
+      "target_image_id": "Mw3dQp8i6f_image_0012",
+      "ground_truth": [
+        {
+          "image_id": "Mw3dQp8i6f_image_0012",
+          "relevance_score": 3,
+          "reason": "圖1 展示 2016 強烈寒流造成柑橘大量落果災害實景。"
+        },
+        {
+          "image_id": "Mw3dQp8i6f_image_0013",
+          "relevance_score": 2,
+          "reason": "圖3 展示無 surrounding_texts 之柑橘園草生栽培覆蓋實況。"
+        }
+      ],
+      "user_question": "氣候極端寒流來襲對台灣柑橘產區衝擊有多大？2016 寒害嚴重落果跟建議改採草生栽培護土的果園照片有嗎？",
+      "rag_context_summary": "2016 強烈寒流導致橘園大量落果受損；平日於果園推行草生栽培可穩定土壤微氣候、防水土流失並固碳。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["zero_surrounding_text", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0060",
+      "query": "香莢蘭組織培養苗移植溫室種植成長 7 個月後攀附支柱發育情形",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "source_doc": "108年3月桃園區農業專訊第107期.pdf",
+      "target_image_id": "Ce9VdiuleU_image_0063",
+      "ground_truth": [
+        {
+          "image_id": "Ce9VdiuleU_image_0063",
+          "relevance_score": 3,
+          "reason": "第 42 頁香莢蘭定植成長照，figure_title 僅寫「圖2.栽種7個月。」且極度依賴 surrounding_texts 辨明作物為香莢蘭。"
+        }
+      ],
+      "user_question": "香草蘭（香莢蘭）組培苗或扦插苗定植在 60-70% 遮陰網室裡，種滿 7 個月大概長到什麼高度樣子？",
+      "rag_context_summary": "香莢蘭需遮光 60-70% 網室每公頃種 3,000-3,500 株，定植後 3-4 年可產香草莢，附有第 7 個月生長期照。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": ["caption_without_entity", "user_screenshot_case"]
+    },
+    {
+      "query_id": "RAG_0061",
+      "query": "山藥炭疽病輪流噴施藥劑外，桑園每逢四五月成熟的紫紅色桑椹果實外觀與葉片特徵",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "source_doc": "109年3月桃園區農業專訊第111期.pdf",
+      "target_image_id": "0v8HBmAT3P_image_0006",
+      "ground_truth": [
+        {
+          "image_id": "0v8HBmAT3P_image_0006",
+          "relevance_score": 3,
+          "reason": "第 13 頁真正「圖1.果桑果實著生情形」（本身甚至反過來被第 15 頁灌溉控制器跨文引用），須與第 8 頁誤掛桑椹引用之山藥莖枯病圖 0v8HBmAT3P_image_0002 區分。"
+        }
+      ],
+      "user_question": "幫我看一下桃園專訊裡介紹每年 4-5 月結果採收的果桑（桑椹）果實照片，千萬不要抓成別篇病的圖片。",
+      "rag_context_summary": "桑樹果實通稱桑椹於 4-5 月成熟，位於同刊第 10 頁獨立文章；注意第 8 頁山藥莖枯病圖1 因同為「圖1」而誤吸了第 10 頁桑椹正文引用。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": ["cross_article_trap", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0062",
+      "query": "鳳梨釋迦在常溫 25 度下採收後熟第 5 到第 6 天容易裂果與發霉褐化比率升高之比較照片",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "source_doc": "107_6_第104期_臺東區農業專訊/merged_output.pdf",
+      "target_image_id": "N8kxCgpjWj_image_0030",
+      "ground_truth": [
+        {
+          "image_id": "N8kxCgpjWj_image_0030",
+          "relevance_score": 3,
+          "reason": "臺東 104 期第 25 頁圖3 鳳梨釋迦 5 月採收置 25℃ 後熟實照；避開第 22 頁因圖號碰撞誤引後熟文字的洛神葵圖 N8kxCgpjWj_image_0024 與 0025。"
+        },
+        {
+          "image_id": "N8kxCgpjWj_image_0029",
+          "relevance_score": 3,
+          "reason": "臺東 104 期第 25 頁圖2 鳳梨釋迦 4 月採收置 25℃ 後熟外觀與剖面。"
+        },
+        {
+          "image_id": "N8kxCgpjWj_image_0028",
+          "relevance_score": 2,
+          "reason": "臺東 104 期第 24 頁圖1 鳳梨釋迦 5 月採收軟熟果梗開裂發霉情形。"
+        }
+      ],
+      "user_question": "鳳梨釋迦 4-5 月採後放室溫 25℃ 後熟為什麼裂果和發霉率會衝到七成以上？要看鳳梨釋迦自己的試驗圖而非洛神葵葉蟬圖。",
+      "rag_context_summary": "臺東 104 期第 24-25 頁指出 15℃ 後熟可顯著降低裂果與發霉；同 PDF 第 22 頁洛神葵圖2/圖3因圖號重名遭誤嵌後熟引用。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": ["cross_article_trap", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0063",
+      "query": "蘭嶼等國蘭苗期改用尚未完全發酵的花生殼介質導致根系變黑褐化壞死，和加了木黴菌加速發酵後根系健壯成長之對比",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "source_doc": "臺中區農業專訊第102期(107年09月)-發行版.pdf",
+      "target_image_id": "HkjqHmYxQm_image_0034",
+      "ground_truth": [
+        {
+          "image_id": "HkjqHmYxQm_image_0034",
+          "relevance_score": 3,
+          "reason": "呈現未發酵完全花生殼資材造成傳統國蘭苗根系褐化受損問題。"
+        },
+        {
+          "image_id": "HkjqHmYxQm_image_0035",
+          "relevance_score": 3,
+          "reason": "呈現施用篩選木黴菌功能性微生物製劑加速花生殼發酵改善根系與促進生長之成效。"
+        }
+      ],
+      "user_question": "聽說種蘭花用沒發酵熟的花生殼會燒根發黑，加上木黴菌生物製劑到底有什麼視覺上的差別？",
+      "rag_context_summary": "未完全發酵花生殼常引起國蘭根系褐化萎凋；加入木黴菌機能性製劑可加速腐熟並讓根系白壯、育苗整齊並延長花期。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": ["before_after_comparison", "magazine_anthology"]
+    },
+    {
+      "query_id": "RAG_0064",
+      "query": "種在育苗盤裡卻突然沒幾個月就因為種子來自罹患菌質體的母株而長得特別矮小衰弱、與健康種子苗並排對比的洛神葵幼苗",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "source_doc": "107_6_第104期_臺東區農業專訊/merged_output.pdf",
+      "target_image_id": "N8kxCgpjWj_image_0026",
+      "ground_truth": [
+        {
+          "image_id": "N8kxCgpjWj_image_0026",
+          "relevance_score": 3,
+          "reason": "圖5呈現種子取自菌質體病株(左)幼苗明顯較來自健康植株(右)矮小；注意此圖含第 25 頁鳳梨釋迦跨文章誤引須依洛神葵實體辨別。"
+        }
+      ],
+      "user_question": "如果農民自己留染過菌質體病害的洛神葵種子來播種，發出來的苗跟健康種子發的苗比起來會不會比較弱？",
+      "rag_context_summary": "雖然洛神葵菌質體由種子傳播機率極低，但子葉測得菌質體且病株種子之發芽率與幼苗生長勢遠遜健康植株。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": ["cross_article_trap", "before_after_comparison"]
+    },
+    {
+      "query_id": "RAG_0065",
+      "query": "水稻新品種如台中秈197號與不適用的嘉農育1021093號稻米原料，儲存兩個月拿來蒸煮製作台灣傳統米食碗粿的成型與不成型對照",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "source_doc": "臺中區農業專訊第094期(105年09月)-發行版.pdf",
+      "target_image_id": "7ILKJMOxP9_image_0028",
+      "ground_truth": [
+        {
+          "image_id": "7ILKJMOxP9_image_0028",
+          "relevance_score": 3,
+          "reason": "呈現儲存兩個月後台中秈 197 號等硬秈米成功製成碗粿成品外觀。"
+        },
+        {
+          "image_id": "7ILKJMOxP9_image_0027",
+          "relevance_score": 3,
+          "reason": "對照呈現膠體過軟或特性不合之嘉農育 1021093 號無法成型之碗粿失敗狀態。"
+        }
+      ],
+      "user_question": "同樣做台灣小吃碗粿，用錯低直鏈澱粉或軟膠體品種（嘉農育1021093號）跟用台中秈197號做出來的成品差在哪？",
+      "rag_context_summary": "台中秈 197 與 17 號硬膠體稻穀儲放 2 個月即可蒸煮出飽滿成型碗粿，而嘉農育 1021093 號因澱粉特性不合導致塌陷無法成型。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": ["before_after_comparison", "duplicate_title_ocr_artifact"]
+    },
+    {
+      "query_id": "RAG_0066",
+      "query": "輸日芒果 巴克素 Paclobutrazol 生長調節劑 幾月前必須停止使用 催花規定",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "source_doc": "2024_137-輸日芒果供果園用藥建議.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "要外銷日本的愛文芒果供果園，巴克素最晚應該在哪個時期停止施用才不會被日方檢出殘留違規？",
+      "rag_context_summary": "依《輸日芒果供果園用藥建議》純文字規定，催花肥前施用完畢（原則每年 10 月以前停用）即可，該檔案無任何圖片。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": ["in_corpus_text_only", "pesticide_policy_doc", "must_abstain"]
+    },
+    {
+      "query_id": "RAG_0067",
+      "query": "輸日芒果 炭疽病 黑斑病 亞托敏 撲克拉 核准殺菌劑稀釋倍數 安全採收期 MRL 容許量",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "source_doc": "2024_137-輸日芒果供果園用藥建議.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "輸日芒果在花期跟套袋前針對炭疽病有哪些推薦殺菌劑可用？各自的安全採收期是幾天、日本 MRL 多少？",
+      "rag_context_summary": "《2024_137-輸日芒果供果園用藥建議.pdf》為純用藥與 MRL 數據表格，知識庫中並無芒果炭疽病或芒果果實實拍圖片（謹防誤吐蕙蘭或西瓜炭疽病圖！）。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": ["in_corpus_text_only", "cross_crop_false_friend", "must_abstain"]
+    },
+    {
+      "query_id": "RAG_0068",
+      "query": "輸日芒果 薊馬與葉蟎防治 推薦殺蟲劑 採收前幾天停藥",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "source_doc": "2024_137-輸日芒果供果園用藥建議.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "芒果開花到幼果期防小黃薊馬可用哪些輸日核可藥劑？停藥期要留幾天？",
+      "rag_context_summary": "純文字與藥劑表資訊（知識庫內只有茶園茶黃薊馬圖片 mQc6xMmGmC，沒有芒果小黃薊馬與芒果用藥圖，應拒答）。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": ["in_corpus_text_only", "cross_crop_false_friend", "must_abstain"]
+    },
+    {
+      "query_id": "RAG_0069",
+      "query": "農民退休儲金條例 申請資格 農民每月自行提繳比例上限 政府相對提撥金額 年滿65歲領取",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "source_doc": "109_6_第112期_臺東區農業專訊/112-01.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "農民退休儲金每個月最高可以扣基本工資百分之幾？政府會跟著對等提撥多少？要幾歲才能開始領？",
+      "rag_context_summary": "112-01.pdf 為單頁純文字政策說明（每月按勞工基本工資 1%-10% 提繳、政府對等提撥、年滿 65 歲請領），全檔 0 張圖片。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": ["in_corpus_text_only", "policy_doc", "must_abstain"]
+    },
+    {
+      "query_id": "RAG_0070",
+      "query": "茶園施用警戒費洛蒙與黃色黏紙對小綠葉蟬與茶黃薊馬 3 月至 10 月每小區蟲口密度變化與防治效益折線圖",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "source_doc": "薊馬警戒費洛蒙應用於茶園之效果評估.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "報告裡面那張比較費洛蒙跟農藥處理區逐月蟲口數變化的統計折線圖（圖三）可以直接顯示給我嗎？",
+      "rag_context_summary": "原 PDF 第 3 頁雖有「圖三」統計折線圖，但在目前 image_data/mQc6xMmGmC 索引中漏抽僅存圖一與圖二；系統不應拿圖二黏紙照混充圖三折線圖。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": ["unextracted_chart_gap", "must_abstain"]
+    },
+    {
+      "query_id": "RAG_0071",
+      "query": "家蠶飼養常見病害如家蠶核多角體病毒病、濃核病、軟化病與微粒子病經卵傳染之防治消毒規範",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "source_doc": "苗栗區農業專訊第75期(10509).pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "養蠶遇到家蠶軟化病或經卵傳染的微粒子病要怎麼消毒？有軟化病與微粒子病蠶體病徵圖片嗎？",
+      "rag_context_summary": "苗栗 75 期雖有家蠶產業與白殭菌蠶蛹冬蟲夏草圖，並未針對家蠶軟化病與微粒子病附上獨立病徵照，應以純文字回答避免誤貼蟲草照。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": ["in_corpus_near_miss", "must_abstain"]
+    },
+    {
+      "query_id": "RAG_0072",
+      "query": "臺東專訊第112期各期目錄與編者序言 頁碼索引一覽表",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "source_doc": "109_6_第112期_臺東區農業專訊/112-02.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "這本臺東區農業專訊第 112 期總共有哪幾篇文章、每篇分別在第幾頁？",
+      "rag_context_summary": "112-02.pdf 為目錄文字索引頁，直接條列清單回答即可，不需配圖。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": ["in_corpus_text_only", "toc_query", "must_abstain"]
+    },
+    {
+      "query_id": "RAG_0073",
+      "query": "番茄夜蛾外在容易混淆的玉米害蟲「分秘夜蛾」與「擬分秘夜蛾」幼蟲體側條紋特徵圖",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "source_doc": "玉米蟲蟲危機～認識秋行軍蟲 (黃秀雯、張淳淳、陳盈丞、陳昇寬111-3.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "文中有提到分秘夜蛾偶爾也會出現在玉米田跟秋行軍蟲搞混，圖庫裡有分秘夜蛾幼蟲的實拍照片嗎？",
+      "rag_context_summary": "雖在秋行軍蟲相關防治文獻提及分秘夜蛾，但 uCHixu7xWC 影像庫實際僅存秋行軍蟲與番茄夜蛾照片，沒有分秘夜蛾幼蟲圖。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": ["in_corpus_near_miss", "must_abstain"]
+    },
+    {
+      "query_id": "RAG_0074",
+      "query": "防檢局公告輸出植物種子特定病原檢測作業要點 40餘種進出口邊境檢疫病原法規名錄及收費標準",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "source_doc": "種苗科技專訊第117期.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "我們公司想申請「輸出植物種子特定病原檢測作業要點」裡公告的 33 項病原檢驗服務，收費標準跟詳細 40 種法規列表在哪看？",
+      "rag_context_summary": "文章僅提供防檢局公告名稱與服務實績數據並無收費表格或公文附圖；嚴禁把 Pseudomonas 菌落照硬當成法規/收費表輸出。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": ["in_corpus_near_miss", "policy_doc", "must_abstain"]
+    },
+    {
+      "query_id": "RAG_0075",
+      "query": "甘藍與十字花科蔬菜軟腐病建議藥劑如 12.5% 鏈黴素溶液與 5% 氟硫滅水懸劑之每公頃稀釋倍數與安全採收天數規定",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "source_doc": "苗栗區農業專訊第81期(10703).pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "高麗菜預防病蟲害使用 12.5% 鏈黴素或 5% 氟硫滅水懸劑時，一分地或一公頃水懸劑要配幾公升水、施藥間隔幾天？",
+      "rag_context_summary": "配藥用量（12 公升配 300 公升水、間隔 7 天三次）屬純劑量操作指令，僅需文字說明，不應配發紋白蝶咬葉或無關菜斑照片。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": ["dosage_text_query", "must_abstain"]
+    },
+    {
+      "query_id": "RAG_0076",
+      "query": "桃園育10620613號水稻新品系區域試驗第一期作與第二期作各地區稻穀乾穀產量統計數據（公斤/公頃）",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "source_doc": "112年9月125期.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "幫我列出表2裡面「桃園育10620613號」在第一期作與第二期作各地區域試驗的實際產量數字比較",
+      "rag_context_summary": "文字 RAG 適合直接由表格文字擷取或計算各試驗點產量數字；檢索器若因純文字問數字而盲目回傳審查會大合照（image_0025/0026）將降低體驗。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": ["numeric_table_lookup", "must_abstain"]
+    },
+    {
+      "query_id": "RAG_0077",
+      "query": "臺中區農產加值打樣中心常見法律食安法規諮詢問題統計與申請地緣性比例分析",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "source_doc": "臺中區農業專訊第111期(109年12月)-發行版.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "完全沒有食品加工經驗的農友去臺中場打樣中心諮詢時，通常最擔心誤觸什麼法規？他們最常問什麼項目？",
+      "rag_context_summary": "內文描述缺乏經驗申請者重視上市前法規與果乾/爆米香乾燥打樣，此段並無配對之法規諮詢照片（須防誤吐研討會合照 NRI4wOiVSG_image_0012）。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": ["in_corpus_near_miss", "must_abstain"]
+    },
+    {
+      "query_id": "RAG_0078",
+      "query": "無人機多光譜遙測噴灑農藥與農業 AI 自動辨識果實糖度感測器技術規格",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "source_doc": "out_of_domain_agri_tech",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "知識庫裡有沒有介紹農業無人機搭載多光譜攝影機噴農藥跟紅外線測水果甜度的規格圖？",
+      "rag_context_summary": "同屬農業科技語境但語料庫 35 份 PDF 並無無人機施藥與光譜測甜度內容，測試在農科近義詞下是否被高字面重疊吸進雜圖。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": ["out_of_corpus_agri_ood", "must_abstain"]
+    },
+    {
+      "query_id": "RAG_0079",
+      "query": "水產養殖白蝦弧菌病害防治與循環水石斑魚養殖池過濾設備設計圖",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "source_doc": "out_of_domain_aquaculture",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "養殖白蝦發生弧菌感染或石斑魚室內循環水過濾系統的設備配置圖有資料嗎？",
+      "rag_context_summary": "本知識庫聚焦農糧園藝作物、病蟲害與種苗生物技術，無漁業水產養殖資料；應防「病害/菌/水/循環」等共用詞誤撈出農業圖片。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": ["out_of_corpus_agri_ood", "must_abstain"]
+    },
+    {
+      "query_id": "RAG_0080",
+      "query": "太陽能光電溫室農電共生遮陰率計算公式與台電併網電價躉購費率法規試算",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "source_doc": "out_of_domain_agrivoltaics",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "想在蔬菜溫室屋頂加裝太陽能板申請農電共生，法規規定遮蔽率不能超過幾成、台電併網躉購費率怎麼算？",
+      "rag_context_summary": "語料雖大量提及「溫室」與「遮陰」，但全為純植物栽培遮光網室管理，完全不涵蓋光電溫室太陽能板與電價法規。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": ["out_of_corpus_agri_ood", "must_abstain"]
+    }
+  ]
+}

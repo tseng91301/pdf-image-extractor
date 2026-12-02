@@ -128,6 +128,40 @@ class ModelManager:
         scores = model.predict(pairs, batch_size=batch_size, show_progress_bar=False)
         return np.asarray(scores, dtype=np.float32)
 
+    def is_cross_encoder_probability(self) -> bool:
+        """Returns True if the Cross-Encoder model already applies Sigmoid internally."""
+        model = self.get_cross_encoder()
+        act_fn = getattr(model, "activation_fn", None)
+        if act_fn is None:
+            act_fn = getattr(model, "default_activation_function", None)
+        if act_fn is None:
+            return False
+        if isinstance(act_fn, torch.nn.Sigmoid) or act_fn is torch.sigmoid:
+            return True
+        fn_name = getattr(act_fn, "__name__", "").lower()
+        cls_name = type(act_fn).__name__.lower()
+        return "sigmoid" in fn_name or "sigmoid" in cls_name
+
+    def is_cross_encoder_probability(self) -> bool:
+        """Returns True when the Cross-Encoder model already applies Sigmoid activation."""
+        model = self.get_cross_encoder()
+        act_fn = getattr(model, "default_activation_function", None)
+        if act_fn is None:
+            act_fn = getattr(model, "activation_fn", None)
+        return isinstance(act_fn, torch.nn.Sigmoid) or act_fn is torch.sigmoid
+
+    def is_cross_encoder_probability(self) -> bool:
+        """Returns True if the Cross-Encoder model applies Sigmoid internally."""
+        model = self.get_cross_encoder()
+        act_fn = getattr(model, "activation_fn", None) or getattr(model, "default_activation_function", None)
+        if act_fn is None:
+            return False
+        if isinstance(act_fn, torch.nn.Sigmoid):
+            return True
+        fn_name = getattr(act_fn, "__name__", "").lower()
+        cls_name = type(act_fn).__name__.lower()
+        return "sigmoid" in fn_name or "sigmoid" in cls_name
+
     def get_status(self) -> Dict[str, Any]:
         """Returns status information regarding model loading and device."""
         return {

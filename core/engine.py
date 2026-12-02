@@ -133,12 +133,14 @@ class HybridSearchEngine:
         dense_weight: Optional[float] = None,
         caption_weight: Optional[float] = None,
         context_weight: Optional[float] = None,
-        rrf_k: Optional[int] = None
+        rrf_k: Optional[int] = None,
+        score_threshold: Optional[float] = None,
+        dense_threshold: Optional[float] = None
     ) -> SearchResponse:
         """Executes the two-stage hybrid search pipeline.
         
         Stage 1: Dual Recall (BM25 + Dense) with RRF fusion.
-        Stage 2: Precision Cross-Encoder Reranking on recalled candidates.
+        Stage 2: Precision Cross-Encoder Reranking on recalled candidates and threshold filtering.
         """
         start_time = time.perf_counter()
         breakdown_time: Dict[str, float] = {}
@@ -154,7 +156,9 @@ class HybridSearchEngine:
                 dense_weight=dense_weight if dense_weight is not None else 1.0,
                 caption_weight=caption_weight if caption_weight is not None else 2.0,
                 context_weight=context_weight if context_weight is not None else 1.0,
-                rrf_k=rrf_k if rrf_k is not None else 60
+                rrf_k=rrf_k if rrf_k is not None else 60,
+                score_threshold=score_threshold if score_threshold is not None else 0.8,
+                dense_threshold=dense_threshold if dense_threshold is not None else 0.45
             )
         else:
             sq = query
@@ -164,6 +168,10 @@ class HybridSearchEngine:
                 sq.recall_k = recall_k
             if enable_rerank is not None:
                 sq.enable_rerank = enable_rerank
+            if score_threshold is not None:
+                sq.score_threshold = score_threshold
+            if dense_threshold is not None:
+                sq.dense_threshold = dense_threshold
 
         if not self.is_indexed or not self.documents:
             return SearchResponse(
@@ -219,7 +227,7 @@ class HybridSearchEngine:
             )
 
         # ----------------------------------------------------
-        # Stage 2: Cross-Encoder Precision Reranking
+        # Stage 2: Cross-Encoder Precision Reranking & Filtering
         # ----------------------------------------------------
         candidate_docs = [self.documents[c["doc_index"]] for c in fused_candidates]
 
@@ -231,79 +239,67 @@ class HybridSearchEngine:
                 top_n=sq.top_n
             )
             breakdown_time["rerank_ms"] = round((time.perf_counter() - t0) * 1000, 2)
-            
-            # Map rerank scores to candidates
-            final_ranked_candidates = []
-            for rank_pos, (c_idx, r_score) in enumerate(rerank_tuples, start=1):
-                fused_item = fused_candidates[c_idx]
-                doc_idx = fused_item["doc_index"]
-                doc = self.documents[doc_idx]
-                
-                scores = ScoreBreakdown(
-                    bm25_score=round(float(bm25_scores[doc_idx]), 4),
-                    bm25_rank=fused_item.get("bm25_rank"),
-                    dense_score=round(float(dense_scores[doc_idx]), 4),
-                    dense_rank=fused_item.get("dense_rank"),
-                    caption_sim=round(float(cap_sims[doc_idx]), 4) if len(cap_sims) > 0 else 0.0,
-                    context_sim=round(float(ctx_sims[doc_idx]), 4) if len(ctx_sims) > 0 else 0.0,
-                    rrf_score=round(float(fused_item["rrf_score"]), 6),
-                    rrf_rank=c_idx + 1,
-                    rerank_score=round(float(r_score), 4),
-                    final_score=round(float(r_score), 4)
+            already_prob = self.model_manager.is_cross_encoder_probability()
+            scored_pool = [
+                (
+                    fused_candidates[c_idx],
+                    c_idx + 1,
+                    float(r_score),
+                    self.reranker.to_probability(float(r_score), already_prob=already_prob)
                 )
-
-                final_ranked_candidates.append(
-                    SearchResultItem(
-                        rank=rank_pos,
-                        image_id=doc.image_id,
-                        uid=doc.uid,
-                        doc_name=doc.doc_name,
-                        image_name=doc.image_name,
-                        file_path=doc.file_path,
-                        page=doc.page,
-                        coordinate=doc.coordinate,
-                        figure_title=doc.figure_title,
-                        surrounding_texts=doc.surrounding_texts,
-                        scores=scores,
-                        matched_snippet=self._extract_snippet(doc, sq.query)
-                    )
-                )
+                for c_idx, r_score in rerank_tuples
+            ]
         else:
-            # Direct RRF top_n
-            final_ranked_candidates = []
-            for rank_pos, fused_item in enumerate(fused_candidates[:sq.top_n], start=1):
-                doc_idx = fused_item["doc_index"]
-                doc = self.documents[doc_idx]
-                
-                scores = ScoreBreakdown(
-                    bm25_score=round(float(bm25_scores[doc_idx]), 4),
-                    bm25_rank=fused_item.get("bm25_rank"),
-                    dense_score=round(float(dense_scores[doc_idx]), 4),
-                    dense_rank=fused_item.get("dense_rank"),
-                    caption_sim=round(float(cap_sims[doc_idx]), 4) if len(cap_sims) > 0 else 0.0,
-                    context_sim=round(float(ctx_sims[doc_idx]), 4) if len(ctx_sims) > 0 else 0.0,
-                    rrf_score=round(float(fused_item["rrf_score"]), 6),
-                    rrf_rank=rank_pos,
-                    rerank_score=None,
-                    final_score=round(float(fused_item["rrf_score"]), 6)
-                )
+            scored_pool = [
+                (fused_item, idx + 1, None, None)
+                for idx, fused_item in enumerate(fused_candidates[:sq.top_n])
+            ]
 
-                final_ranked_candidates.append(
-                    SearchResultItem(
-                        rank=rank_pos,
-                        image_id=doc.image_id,
-                        uid=doc.uid,
-                        doc_name=doc.doc_name,
-                        image_name=doc.image_name,
-                        file_path=doc.file_path,
-                        page=doc.page,
-                        coordinate=doc.coordinate,
-                        figure_title=doc.figure_title,
-                        surrounding_texts=doc.surrounding_texts,
-                        scores=scores,
-                        matched_snippet=self._extract_snippet(doc, sq.query)
-                    )
+        final_ranked_candidates: List[SearchResultItem] = []
+        filtered_out_count = 0
+
+        for fused_item, rrf_rank_pos, r_score, rerank_prob in scored_pool:
+            doc_idx = fused_item["doc_index"]
+            cap_sim = float(cap_sims[doc_idx]) if len(cap_sims) > 0 else 0.0
+            ctx_sim = float(ctx_sims[doc_idx]) if len(ctx_sims) > 0 else 0.0
+            bm25_val = float(bm25_scores[doc_idx])
+
+            if not self._passes_threshold(sq, bm25_val, cap_sim, ctx_sim, rerank_prob):
+                filtered_out_count += 1
+                continue
+
+            doc = self.documents[doc_idx]
+            final_val = float(r_score) if r_score is not None else float(fused_item["rrf_score"])
+            scores = ScoreBreakdown(
+                bm25_score=round(bm25_val, 4),
+                bm25_rank=fused_item.get("bm25_rank"),
+                dense_score=round(float(dense_scores[doc_idx]), 4),
+                dense_rank=fused_item.get("dense_rank"),
+                caption_sim=round(cap_sim, 4),
+                context_sim=round(ctx_sim, 4),
+                rrf_score=round(float(fused_item["rrf_score"]), 6),
+                rrf_rank=rrf_rank_pos,
+                rerank_score=round(float(r_score), 4) if r_score is not None else None,
+                rerank_prob=round(float(rerank_prob), 4) if rerank_prob is not None else None,
+                final_score=round(final_val, 4 if r_score is not None else 6)
+            )
+
+            final_ranked_candidates.append(
+                SearchResultItem(
+                    rank=len(final_ranked_candidates) + 1,
+                    image_id=doc.image_id,
+                    uid=doc.uid,
+                    doc_name=doc.doc_name,
+                    image_name=doc.image_name,
+                    file_path=doc.file_path,
+                    page=doc.page,
+                    coordinate=doc.coordinate,
+                    figure_title=doc.figure_title,
+                    surrounding_texts=doc.surrounding_texts,
+                    scores=scores,
+                    matched_snippet=self._extract_snippet(doc, sq.query)
                 )
+            )
 
         total_latency = round((time.perf_counter() - start_time) * 1000, 2)
         breakdown_time["total_pipeline_ms"] = total_latency
@@ -312,10 +308,51 @@ class HybridSearchEngine:
             query=sq.query,
             total_recalled=total_recalled,
             returned_count=len(final_ranked_candidates),
+            filtered_out_count=filtered_out_count,
             latency_ms=total_latency,
             breakdown_latency_ms=breakdown_time,
             results=final_ranked_candidates
         )
+
+    @staticmethod
+    def _active_dense_similarity(
+        cap_sim: float,
+        ctx_sim: float,
+        caption_weight: float,
+        context_weight: float
+    ) -> float:
+        """Returns the highest cosine similarity across active dense channels."""
+        sims = []
+        if caption_weight > 0:
+            sims.append(cap_sim)
+        if context_weight > 0:
+            sims.append(ctx_sim)
+        return max(sims) if sims else 0.0
+
+    @classmethod
+    def _passes_threshold(
+        cls,
+        sq: SearchQuery,
+        bm25_score: float,
+        cap_sim: float,
+        ctx_sim: float,
+        rerank_prob: Optional[float]
+    ) -> bool:
+        """Checks whether a candidate meets the relevance threshold for the active pipeline."""
+        if sq.enable_rerank:
+            if sq.score_threshold is None or sq.score_threshold <= 0.0:
+                return True
+            return rerank_prob is not None and rerank_prob >= sq.score_threshold
+
+        # Fallback filtering when reranker is disabled
+        if sq.dense_threshold is None or sq.dense_threshold <= 0.0:
+            return True
+        if sq.dense_weight <= 0.0:
+            return bm25_score > 0.0
+        semantic_sim = cls._active_dense_similarity(
+            cap_sim, ctx_sim, sq.caption_weight, sq.context_weight
+        )
+        return semantic_sim >= sq.dense_threshold
 
     def _extract_snippet(self, doc: ImageDocument, query: str, max_chars: int = 200) -> str:
         """Extracts the most relevant snippet highlighting query tokens."""
@@ -410,14 +447,16 @@ class HybridSearchEngine:
         """Standalone Cross-Encoder reranker debug inspector."""
         pairs = [(query, text) for text in candidate_texts]
         scores = self.reranker.predict_scores(pairs)
+        already_prob = self.model_manager.is_cross_encoder_probability()
         ranked = np.argsort(scores)[::-1]
         results = []
         for rank, idx in enumerate(ranked, start=1):
+            val = float(scores[idx])
             results.append({
                 "rank": rank,
                 "text": candidate_texts[idx],
-                "rerank_score": round(float(scores[idx]), 4),
-                "sigmoid_prob": round(float(1.0 / (1.0 + np.exp(-scores[idx]))), 4)
+                "rerank_score": round(val, 4),
+                "sigmoid_prob": round(self.reranker.to_probability(val, already_prob=already_prob), 4)
             })
         return StandaloneRerankResponse(query=query, results=results)
 

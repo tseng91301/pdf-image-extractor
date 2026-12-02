@@ -26,6 +26,8 @@ async function fetchEngineStatus() {
 function updateParamLabels() {
   const topN = document.getElementById('topNInput').value;
   const recallK = document.getElementById('recallKInput').value;
+  const scoreThresh = parseFloat(document.getElementById('scoreThresholdInput').value);
+  const denseThresh = parseFloat(document.getElementById('denseThresholdInput').value);
   const bm25W = document.getElementById('bm25WeightInput').value;
   const denseW = document.getElementById('denseWeightInput').value;
   const capW = document.getElementById('captionWeightInput').value;
@@ -34,13 +36,18 @@ function updateParamLabels() {
 
   document.getElementById('topNVal').textContent = topN;
   document.getElementById('recallKVal').textContent = recallK;
+  document.getElementById('scoreThresholdVal').textContent = scoreThresh <= 0 ? '0.00 (停用)' : scoreThresh.toFixed(2);
+  document.getElementById('denseThresholdVal').textContent = denseThresh <= 0 ? '0.00 (停用)' : denseThresh.toFixed(2);
   document.getElementById('bm25WeightVal').textContent = bm25W;
   document.getElementById('denseWeightVal').textContent = denseW;
   document.getElementById('captionWeightVal').textContent = capW;
   document.getElementById('contextWeightVal').textContent = ctxW;
 
+  const activeThreshText = rerank
+    ? (scoreThresh <= 0 ? '停用' : scoreThresh.toFixed(2))
+    : (denseThresh <= 0 ? '停用' : `Dense ${denseThresh.toFixed(2)}`);
   document.getElementById('paramSummaryBadge').textContent = 
-    `Top ${topN} | Recall ${recallK} | Reranker: ${rerank ? 'ON' : 'OFF'}`;
+    `Top ${topN} | Recall ${recallK} | 門檻: ${activeThreshText} | Reranker: ${rerank ? 'ON' : 'OFF'}`;
 }
 
 function applyPreset(queryText) {
@@ -62,6 +69,8 @@ async function handleSearch(event) {
 
   const topN = parseInt(document.getElementById('topNInput').value);
   const recallK = parseInt(document.getElementById('recallKInput').value);
+  const scoreThresh = parseFloat(document.getElementById('scoreThresholdInput').value);
+  const denseThresh = parseFloat(document.getElementById('denseThresholdInput').value);
   const bm25W = parseFloat(document.getElementById('bm25WeightInput').value);
   const denseW = parseFloat(document.getElementById('denseWeightInput').value);
   const capW = parseFloat(document.getElementById('captionWeightInput').value);
@@ -86,7 +95,9 @@ async function handleSearch(event) {
         dense_weight: denseW,
         caption_weight: capW,
         context_weight: ctxW,
-        enable_rerank: rerank
+        enable_rerank: rerank,
+        score_threshold: scoreThresh,
+        dense_threshold: denseThresh
       })
     });
 
@@ -112,7 +123,17 @@ function renderResults(data) {
   header.style.display = 'flex';
   countSpan.textContent = data.returned_count;
 
-  // Latency tags
+  // Latency & Filter tags
+  const filteredCount = data.filtered_out_count || 0;
+  const filteredBadge = document.getElementById('filteredOutBadge');
+  if (filteredBadge) {
+    if (filteredCount > 0) {
+      filteredBadge.textContent = `🛡️ 已阻擋 ${filteredCount} 筆低相關`;
+      filteredBadge.style.display = 'inline-block';
+    } else {
+      filteredBadge.style.display = 'none';
+    }
+  }
   document.getElementById('totalLatencyBadge').textContent = `總耗時: ${data.latency_ms} ms`;
   const bk = data.breakdown_latency_ms || {};
   document.getElementById('bm25LatencyBadge').textContent = `BM25: ${bk.bm25_ms || 0}ms`;
@@ -120,7 +141,10 @@ function renderResults(data) {
   document.getElementById('rerankLatencyBadge').textContent = `Rerank: ${bk.rerank_ms || 0}ms`;
 
   if (!data.results || data.results.length === 0) {
-    grid.innerHTML = '<div class="empty-state"><h3>未找到相符之文獻圖片</h3><p>可嘗試縮短關鍵字或調高候選召回數 (Recall K)。</p></div>';
+    const filterMsg = filteredCount > 0
+      ? `已有 ${filteredCount} 筆低相關候選圖被門檻過濾。若需檢視寬鬆結果，可調低參數抽屜中的 Threshold。`
+      : '可嘗試調整關鍵字或調高候選召回數 (Recall K)。';
+    grid.innerHTML = `<div class="empty-state"><h3>未找到達標之相符文獻圖片</h3><p>${filterMsg}</p></div>`;
     return;
   }
 
@@ -162,6 +186,9 @@ function renderResults(data) {
           ${surroundingsHtml}
 
           <div class="score-pill-row">
+            ${scores.rerank_prob !== null && scores.rerank_prob !== undefined
+              ? `<span class="score-pill prob">相關機率: ${(scores.rerank_prob * 100).toFixed(1)}%</span>`
+              : `<span class="score-pill prob">語意置信: ${(Math.max(scores.caption_sim || 0, scores.context_sim || 0) * 100).toFixed(1)}%</span>`}
             <span class="score-pill final">總分: ${scores.final_score.toFixed(4)}</span>
             <span class="score-pill bm25">BM25: ${scores.bm25_score.toFixed(2)}</span>
             <span class="score-pill dense">語意: ${scores.dense_score.toFixed(2)}</span>

@@ -1,6 +1,7 @@
 """Cross-Encoder Reranker module for precision second-stage scoring."""
 
 import logging
+import math
 from typing import List, Tuple, Optional, Dict, Any
 import numpy as np
 
@@ -56,6 +57,17 @@ class CrossEncoderReranker:
 
         return [(int(idx), float(scores[idx])) for idx in ranked_indices]
 
+    def to_probability(self, score: float, already_prob: Optional[bool] = None) -> float:
+        """Converts a Cross-Encoder output score to a [0.0, 1.0] probability without double-sigmoid."""
+        if already_prob is None:
+            already_prob = self.model_manager.is_cross_encoder_probability()
+        if already_prob:
+            return float(min(1.0, max(0.0, score)))
+        if score >= 0:
+            return float(1.0 / (1.0 + math.exp(-score)))
+        exp_x = math.exp(score)
+        return float(exp_x / (1.0 + exp_x))
+
     def explain(self, query: str, document_text: str) -> Dict[str, Any]:
         """Scores a single query-document pair for isolated diagnostic inspection."""
         score = self.predict_scores([(query, document_text)])
@@ -64,7 +76,7 @@ class CrossEncoderReranker:
             "query": query,
             "document_text": document_text,
             "rerank_score": val,
-            "sigmoid_probability": float(1.0 / (1.0 + np.exp(-val)))
+            "sigmoid_probability": self.to_probability(val)
         }
 
 

@@ -192,13 +192,27 @@ async def quick_search(
     q: str = Query(..., min_length=1, description="Query string"),
     top_n: int = Query(default=10, ge=1, le=100, description="Top N results to return"),
     recall_k: int = Query(default=30, ge=1, le=500, description="Phase 1 candidate recall count"),
-    rerank: bool = Query(default=True, description="Enable Cross-Encoder reranking")
+    rerank: bool = Query(default=True, description="Enable Cross-Encoder reranking"),
+    score_threshold: Optional[float] = Query(
+        default=0.25,
+        ge=0.0,
+        le=1.0,
+        description="Minimum Cross-Encoder sigmoid probability (0.0 to disable)"
+    ),
+    dense_threshold: Optional[float] = Query(
+        default=0.45,
+        ge=0.0,
+        le=1.0,
+        description="Fallback minimum semantic similarity when rerank is disabled (0.0 to disable)"
+    )
 ):
     query_obj = SearchQuery(
         query=q,
         top_n=top_n,
         recall_k=recall_k,
-        enable_rerank=rerank
+        enable_rerank=rerank,
+        score_threshold=score_threshold,
+        dense_threshold=dense_threshold
     )
     return engine.search(query_obj)
 

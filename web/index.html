@@ -106,7 +106,7 @@
               </svg>
               <span>檢索模型參數與加權微調 (Search Hyperparameters)</span>
             </span>
-            <span class="summary-badge" id="paramSummaryBadge">Top 10 | Recall 30 | Cross-Encoder: ON</span>
+            <span class="summary-badge" id="paramSummaryBadge">Top 10 | Recall 30 | 門檻: 0.25 | Reranker: ON</span>
           </summary>
           <div class="params-grid">
             <div class="param-card">
@@ -116,6 +116,16 @@
             <div class="param-card">
               <label for="recallKInput">第一階段候選粗篩數 (Recall K): <span id="recallKVal">30</span></label>
               <input type="range" id="recallKInput" min="5" max="100" value="30" oninput="updateParamLabels()">
+            </div>
+            <div class="param-card">
+              <label for="scoreThresholdInput">相關機率門檻 (Sigmoid Threshold): <span id="scoreThresholdVal">0.25</span></label>
+              <input type="range" id="scoreThresholdInput" min="0" max="0.95" step="0.05" value="0.25"
+                oninput="updateParamLabels()">
+            </div>
+            <div class="param-card">
+              <label for="denseThresholdInput">無 Rerank 語意保底門檻 (Dense): <span id="denseThresholdVal">0.45</span></label>
+              <input type="range" id="denseThresholdInput" min="0" max="0.95" step="0.05" value="0.45"
+                oninput="updateParamLabels()">
             </div>
             <div class="param-card">
               <label for="bm25WeightInput">BM25 關鍵字權重: <span id="bm25WeightVal">1.0</span></label>
@@ -431,6 +441,7 @@
         <div class="results-meta">
           <h2>檢索結果 (<span id="resultsCount">0</span> 筆)</h2>
           <div class="latency-tags" id="latencyTags">
+            <span class="latency-badge filtered" id="filteredOutBadge" style="display:none;">已過濾 0 筆低相關</span>
             <span class="latency-badge total" id="totalLatencyBadge">總耗時: 0 ms</span>
             <span class="latency-badge sub" id="bm25LatencyBadge">BM25: 0ms</span>
             <span class="latency-badge sub" id="denseLatencyBadge">Dense: 0ms</span>

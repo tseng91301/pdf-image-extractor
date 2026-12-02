@@ -116,7 +116,9 @@ def run_benchmark(
     output_path: Optional[str] = None,
     save_report: bool = True,
     progress_callback: Optional[Callable[[Dict[str, Any]], None]] = None,
-    cancel_event: Optional[Any] = None
+    cancel_event: Optional[Any] = None,
+    score_threshold: Optional[float] = None,
+    dense_threshold: Optional[float] = None
 ) -> Dict[str, Any]:
     """Runs full 4-arm ablation benchmark and produces comprehensive report."""
     os.makedirs(REPORTS_DIR, exist_ok=True)
@@ -212,6 +214,10 @@ def run_benchmark(
                 "dense_weight": arm_cfg["dense_weight"],
                 "enable_rerank": arm_cfg["enable_rerank"]
             }
+            if score_threshold is not None:
+                payload["score_threshold"] = score_threshold
+            if dense_threshold is not None:
+                payload["dense_threshold"] = dense_threshold
 
             try:
                 t0 = time.time()
@@ -267,7 +273,18 @@ def run_benchmark(
                 rel = gt_map.get(res_id, 0)
                 
                 score_dict = res.get("scores", {})
-                score_val = score_dict.get("final_score") or score_dict.get("rerank_score") or score_dict.get("rrf_score") or res.get("score", 0.0)
+                score_val = next(
+                    (
+                        v for v in (
+                            score_dict.get("final_score"),
+                            score_dict.get("rerank_score"),
+                            score_dict.get("rrf_score"),
+                            res.get("score")
+                        )
+                        if v is not None
+                    ),
+                    0.0
+                )
                 
                 formatted_results.append({
                     "rank": res.get("rank", r_idx + 1),
@@ -277,7 +294,8 @@ def run_benchmark(
                     "page": res.get("page", 1),
                     "coordinate": res.get("coordinate", []),
                     "figure_title": res.get("figure_title", ""),
-                    "score": round(float(score_val), 4) if score_val is not None else 0.0,
+                    "score": round(float(score_val), 4),
+                    "rerank_prob": score_dict.get("rerank_prob"),
                     "relevance_score": rel,
                     "is_hit": rel >= 2
                 })
@@ -440,10 +458,14 @@ if __name__ == "__main__":
     parser.add_argument("--dataset", type=str, default=None, help="Path to benchmark_dataset.json")
     parser.add_argument("--output", type=str, default=None, help="Output report json path")
     parser.add_argument("--no-save", action="store_true", help="Do not save report to disk")
+    parser.add_argument("--score-threshold", type=float, default=None, help="Override Reranker sigmoid threshold (0.0~1.0)")
+    parser.add_argument("--dense-threshold", type=float, default=None, help="Override Dense fallback threshold (0.0~1.0)")
     args = parser.parse_args()
 
     run_benchmark(
         dataset_path=args.dataset,
         output_path=args.output,
-        save_report=not args.no_save
+        save_report=not args.no_save,
+        score_threshold=args.score_threshold,
+        dense_threshold=args.dense_threshold
     )
