@@ -1,7 +1,23 @@
 """Data models and schemas for the hybrid multimodal search engine."""
 
-from typing import List, Optional, Dict, Any
+import re
+from typing import List, Optional, Dict, Any, Literal
 from pydantic import BaseModel, Field
+
+SearchMode = Literal[
+    "two_route",
+    "vision_only",
+    "text_only",
+    "text_hybrid",
+    "bm25_only",
+    "dense_only",
+]
+
+
+def extract_clean_doc_topic(doc_name: str) -> str:
+    """Extracts a concise subject topic label from a PDF filename (domain-agnostic)."""
+    name = re.sub(r"\.pdf$", "", (doc_name or "").strip(), flags=re.IGNORECASE)
+    return re.sub(r"[_]+", " ", name).strip()
 
 
 class BoundingBox(BaseModel):
@@ -34,62 +50,107 @@ class ImageDocument(BaseModel):
     file_path: str = Field(description="Relative path to the image file, e.g. 'image_data/uid/image_datas/image_0000.png'")
     page: int = Field(default=1, description="Page number where the image appears")
     coordinate: Optional[List[float]] = Field(default=None, description="Raw bounding box coordinates")
+    width: Optional[int] = Field(default=None, description="Image pixel width")
+    height: Optional[int] = Field(default=None, description="Image pixel height")
     figure_title: str = Field(default="", description="Caption or title of the figure")
     surrounding_texts: List[str] = Field(default_factory=list, description="List of surrounding paragraphs extracted around the image")
+    cross_references: List[str] = Field(default_factory=list, description="Inline body-text sentences explicitly referencing this figure")
     
     # Pre-computed representations for indexing
+    doc_topic: str = Field(default="", description="Concise document topic derived from doc_name")
     caption_text: str = Field(default="", description="Formatted caption text")
+    refs_text: str = Field(default="", description="Formatted explicit cross-reference text")
+    title_only_text: str = Field(default="", description="Strict title + cross-reference text excluding raw surrounding context")
     context_text: str = Field(default="", description="Formatted combined context text from surrounding_texts")
-    full_text: str = Field(default="", description="Unified full text representation for cross-encoder reranking")
+    full_text: str = Field(default="", description="Unified full text representation for Route 2 / fallback verification")
     bm25_text: str = Field(default="", description="Token text prepared for BM25 indexing with field weighting")
 
     def build_text_representations(self, caption_weight_repeat: int = 2) -> "ImageDocument":
-        """Builds derived text representations for indexing from raw fields without document source bias."""
+        """Builds separated title, cross-reference, context, and full text representations."""
         clean_title = (self.figure_title or "").strip()
-        
-        # Caption text is strictly the figure title (pure image caption, no doc_name)
+        self.doc_topic = extract_clean_doc_topic(self.doc_name)
+
+        # Caption text stays strictly the figure title for unbiased caption dense embeddings
         self.caption_text = clean_title
 
-        # Context text aggregates all surrounding texts cleanly
+        cleaned_refs = [cr.strip() for cr in self.cross_references if cr and cr.strip()]
+        self.refs_text = " ".join(cleaned_refs)
+
         cleaned_surroundings = [st.strip() for st in self.surrounding_texts if st and st.strip()]
         self.context_text = " \n".join(cleaned_surroundings)
 
-        # Full text combines caption and surrounding context (no doc_name)
-        parts = []
+        # Strict title + cross-references (NEVER includes raw surrounding paragraphs)
+        title_parts = []
         if clean_title:
-            parts.append(f"圖題: {clean_title}")
-        if self.context_text:
-            parts.append(f"內文: {self.context_text}")
-        self.full_text = " | ".join(parts) if parts else self.caption_text
+            title_parts.append(f"圖題: {clean_title}")
+        if self.refs_text:
+            title_parts.append(f"引用: {self.refs_text}")
+        self.title_only_text = " | ".join(title_parts)
 
-        # BM25 text with caption field repetition to emphasize title tokens
+        # Unified full text includes topic anchor + title + refs + context for Route 2 verification
+        full_parts = []
+        if self.doc_topic:
+            full_parts.append(f"主題: {self.doc_topic}")
+        if clean_title:
+            full_parts.append(f"圖題: {clean_title}")
+        if self.refs_text:
+            full_parts.append(f"引用: {self.refs_text}")
+        if self.context_text:
+            full_parts.append(f"內文: {self.context_text}")
+        self.full_text = " | ".join(full_parts)
+
+        # BM25 text with caption + reference emphasis
         repeated_caption = " ".join([self.caption_text] * caption_weight_repeat) if self.caption_text else ""
-        self.bm25_text = f"{repeated_caption} {self.context_text}".strip()
+        self.bm25_text = f"{repeated_caption} {self.refs_text} {self.context_text}".strip()
         return self
 
 
 class SearchQuery(BaseModel):
     """Search request parameters."""
     query: str = Field(..., min_length=1, description="Search query string")
+    search_mode: SearchMode = Field(
+        default="two_route",
+        description="Retrieval pipeline mode: two_route, vision_only, text_only, text_hybrid, bm25_only, dense_only"
+    )
     top_n: int = Field(default=10, ge=1, le=100, description="Number of final results to return")
-    recall_k: int = Field(default=30, ge=1, le=500, description="Number of candidate documents recalled in phase 1")
+    recall_k: int = Field(default=30, ge=1, le=500, description="Number of candidate documents recalled in Route 1")
+    visual_k: int = Field(default=20, ge=1, le=200, description="Number of candidate images recalled in Route 2 (Visual)")
     bm25_weight: float = Field(default=1.0, ge=0.0, description="Weight multiplier for BM25 score in hybrid fusion")
     dense_weight: float = Field(default=1.0, ge=0.0, description="Weight multiplier for Dense Vector score in hybrid fusion")
     caption_weight: float = Field(default=2.0, ge=0.0, description="Weight of caption embedding similarity in dense scoring")
     context_weight: float = Field(default=1.0, ge=0.0, description="Weight of context embedding similarity in dense scoring")
     rrf_k: int = Field(default=60, ge=1, description="RRF constant k (Reciprocal Rank Fusion)")
-    enable_rerank: bool = Field(default=True, description="Whether to apply Cross-Encoder reranking on recall candidates")
+    enable_rerank: bool = Field(default=True, description="Enable Cross-Encoder scoring and Two-Route cross-verification")
+    enable_vision: bool = Field(default=True, description="Enable Route 2 visual embedding search and cross-verification")
     score_threshold: Optional[float] = Field(
-        default=0.25,
+        default=0.72,
         ge=0.0,
         le=1.0,
-        description="Minimum Cross-Encoder sigmoid probability (0.0~1.0) to keep a result; set 0.0 or null to disable"
+        description="Minimum text Cross-Encoder probability for Route 1 title verification; set 0.0 or null to disable gating"
     )
     dense_threshold: Optional[float] = Field(
         default=0.45,
         ge=0.0,
         le=1.0,
         description="Fallback minimum semantic cosine similarity (0.0~1.0) when reranking is disabled; set 0.0 or null to disable"
+    )
+    vision_verify_threshold: float = Field(
+        default=0.34,
+        ge=0.0,
+        le=1.0,
+        description="Route 1 fallback: minimum visual similarity required when figure title is missing or unmatched"
+    )
+    vision_recall_threshold: float = Field(
+        default=0.37,
+        ge=0.0,
+        le=1.0,
+        description="Route 2: minimum visual similarity for visual-path candidates"
+    )
+    vision_context_threshold: float = Field(
+        default=0.68,
+        ge=0.0,
+        le=1.0,
+        description="Route 2 verification: minimum Cross-Encoder text/topic relevance probability"
     )
 
 
@@ -103,8 +164,12 @@ class ScoreBreakdown(BaseModel):
     context_sim: float = 0.0
     rrf_score: float = 0.0
     rrf_rank: Optional[int] = None
+    vision_score: Optional[float] = None
+    vision_rank: Optional[int] = None
+    title_rerank_prob: Optional[float] = None
     rerank_score: Optional[float] = None
     rerank_prob: Optional[float] = None
+    matched_route: Optional[str] = None
     final_score: float = 0.0
 
 
@@ -168,6 +233,8 @@ class EngineStatus(BaseModel):
     total_images: int
     dense_model_name: str
     reranker_model_name: str
+    vision_model_name: str = ""
     device: str
     models_loaded: bool
+    vision_loaded: bool = False
     index_cache_available: bool

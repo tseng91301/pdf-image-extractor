@@ -43,7 +43,7 @@
 ### 核心目標
 - **客觀衡量搜尋引擎在面對「LLM 所生成的檢索詞」時的召回力與排序品質**（Hit Rate, MRR, nDCG）。
 - **評估對負例與未附圖實體的抑制拒檢能力**，防範多模態幻覺（Multimodal Hallucination）。
-- **為多模態混合檢索管線（BM25 關鍵字 vs Dense 稠密向量 vs RRF 融合 vs Cross-Encoder 重排）提供量化消融實驗數據**。
+- **為多模態混合檢索管線（BM25 關鍵字 vs Dense 稠密向量 vs RRF 融合 vs 雙軌交叉驗證管線）提供量化消融實驗數據**。
 
 ---
 
@@ -98,7 +98,7 @@ flowchart TD
             IS --> H1["組別 A: 純 BM25 關鍵字"]
             IS --> H2["組別 B: 純 Dense 稠密向量"]
             IS --> H3["組別 C: BM25 + Dense (RRF 粗排)"]
-            IS --> H4["組別 D: 完整混合管線 (RRF + Cross-Encoder 重排)"]
+            IS --> H4["組別 D: 完整雙軌交叉驗證管線<br/>(路線一 Text Hybrid+標題/視覺驗證 vs 路線二 Qwen3-VL+上下文驗證)"]
         end
         H1 & H2 & H3 & H4 --> I["彙整檢索結果原始日誌 (Raw Search Outputs)"]
     end

@@ -1,5 +1,5 @@
 {
-  "version": "1.0-rag-realistic",
+  "version": "1.0-rag-realistic-80",
   "created_at": "2026-12-02T15:15:00+08:00",
   "scenario": "NotebookLM-style Text-RAG Visual Extension Benchmark on test_pdfs (agriculture research bulletins & IPM guides). Evaluates whether the image retrieval engine can pair text-RAG claims/questions with the right illustrations, overcome magazine multi-article collisions & missing captions, and abstain on text/table-only queries.",
   "dataset_summary": {

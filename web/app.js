@@ -1,8 +1,41 @@
 /* Interactive Frontend Logic for Hybrid Multimodal Image Search */
 
+let currentSearchMode = 'two_route';
+
+const MODE_DESCRIPTIONS = {
+  two_route: '🔀 <strong>雙軌混合交叉過濾 (V4)</strong>：路線一（BM25+Dense → 標題/視覺把關）+ 路線二（Qwen3-VL 視覺 → 主題/圖題/內文交叉驗證），高召回且拒檢準確。',
+  vision_only: '🖼️ <strong>純視覺 CLIP / Qwen3-VL 搜尋</strong>：略過文字與 Cross-Encoder，純粹以影像向量餘弦相似度檢索，受上方 Visual K 與視覺門檻控制。',
+  text_only: '📝 <strong>純文對文精排 (Text + Rerank)</strong>：僅啟用路線一 BM25 + BGE Dense + Cross-Encoder 重排，不使用視覺圖片向量。',
+  text_hybrid: '⚡ <strong>純文對文 RRF 粗排</strong>：只結合 BM25 關鍵字與 BGE 語意向量進行 RRF 排名融合，不做 Cross-Encoder 重排與視覺搜尋。',
+  bm25_only: '🔤 <strong>純 BM25 關鍵字檢索</strong>：僅使用 Jieba 中文斷詞進行詞彙精確比對，不經語意向量、重排或視覺搜尋。',
+  dense_only: '🧠 <strong>純 Dense 語意向量檢索</strong>：僅使用 BAAI/bge-small-zh-v1.5 比對圖題與周圍內文語意（受 Dense Threshold 控制）。'
+};
+
+const MODE_LABELS = {
+  two_route: '雙軌過濾',
+  vision_only: '純視覺 CLIP/VL',
+  text_only: '純文對文精排',
+  text_hybrid: '純文字 RRF',
+  bm25_only: '純 BM25',
+  dense_only: '純 Dense 語意'
+};
+
+const ROUTE_DISPLAY = {
+  dual_confirmed: '🔀 雙軌確認',
+  route1_title: '🏷️ 路線一·標題吻合',
+  route1_vision_verified: '👁️ 路線一·視覺把關',
+  route1_text_fallback: '📄 路線一·純文放行',
+  route2_visual_text_verified: '🖼️ 路線二·視覺+內文',
+  vision_only: '🎨 純視覺 CLIP/VL',
+  stage1_only: '⚡ Stage1 RRF',
+  text_hybrid: '⚡ 文字 RRF 融合',
+  bm25_only: '🔤 純 BM25',
+  dense_only: '🧠 純 Dense 語意'
+};
+
 document.addEventListener('DOMContentLoaded', () => {
   fetchEngineStatus();
-  updateParamLabels();
+  selectSearchMode('two_route');
 });
 
 async function fetchEngineStatus() {
@@ -12,7 +45,8 @@ async function fetchEngineStatus() {
     const res = await fetch('/api/status');
     if (res.ok) {
       const data = await res.json();
-      text.textContent = `引擎就緒 (已索引 ${data.total_images} 張圖 / ${data.device.toUpperCase()})`;
+      const visTag = data.vision_loaded ? 'Qwen3-VL ON' : '視覺未載入';
+      text.textContent = `引擎就緒 (${data.total_images} 張圖 / ${data.device.toUpperCase()} / ${visTag})`;
       badge.style.borderColor = 'rgba(16, 185, 129, 0.4)';
     } else {
       text.textContent = '後端連線異常';
@@ -23,31 +57,97 @@ async function fetchEngineStatus() {
   }
 }
 
+function selectSearchMode(mode) {
+  currentSearchMode = mode;
+  document.querySelectorAll('.mode-pill').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+
+  const descEl = document.getElementById('searchModeDesc');
+  if (descEl && MODE_DESCRIPTIONS[mode]) {
+    descEl.innerHTML = MODE_DESCRIPTIONS[mode];
+  }
+
+  const rerankToggle = document.getElementById('rerankToggle');
+  const visionToggle = document.getElementById('visionToggle');
+  if (mode === 'two_route') {
+    rerankToggle.checked = true;
+    visionToggle.checked = true;
+  } else if (mode === 'text_only') {
+    rerankToggle.checked = true;
+    visionToggle.checked = false;
+  } else {
+    rerankToggle.checked = false;
+    visionToggle.checked = (mode === 'vision_only');
+  }
+
+  updateParamLabels();
+}
+
+function resetSearchParams() {
+  document.getElementById('topNInput').value = 10;
+  document.getElementById('recallKInput').value = 30;
+  document.getElementById('visualKInput').value = 20;
+  document.getElementById('rrfKInput').value = 60;
+  document.getElementById('scoreThresholdInput').value = 0.72;
+  document.getElementById('visionVerifyThresholdInput').value = 0.34;
+  document.getElementById('visionRecallThresholdInput').value = 0.37;
+  document.getElementById('visionContextThresholdInput').value = 0.68;
+  document.getElementById('denseThresholdInput').value = 0.45;
+  document.getElementById('bm25WeightInput').value = 1.0;
+  document.getElementById('denseWeightInput').value = 1.0;
+  document.getElementById('captionWeightInput').value = 2.0;
+  document.getElementById('contextWeightInput').value = 1.0;
+  selectSearchMode('two_route');
+}
+
 function updateParamLabels() {
   const topN = document.getElementById('topNInput').value;
   const recallK = document.getElementById('recallKInput').value;
+  const visualK = document.getElementById('visualKInput').value;
+  const rrfK = document.getElementById('rrfKInput').value;
   const scoreThresh = parseFloat(document.getElementById('scoreThresholdInput').value);
+  const visVerifyThresh = parseFloat(document.getElementById('visionVerifyThresholdInput').value);
+  const visRecallThresh = parseFloat(document.getElementById('visionRecallThresholdInput').value);
+  const visCtxThresh = parseFloat(document.getElementById('visionContextThresholdInput').value);
   const denseThresh = parseFloat(document.getElementById('denseThresholdInput').value);
   const bm25W = document.getElementById('bm25WeightInput').value;
   const denseW = document.getElementById('denseWeightInput').value;
   const capW = document.getElementById('captionWeightInput').value;
   const ctxW = document.getElementById('contextWeightInput').value;
   const rerank = document.getElementById('rerankToggle').checked;
+  const vision = document.getElementById('visionToggle').checked;
 
   document.getElementById('topNVal').textContent = topN;
   document.getElementById('recallKVal').textContent = recallK;
+  document.getElementById('visualKVal').textContent = visualK;
+  document.getElementById('rrfKVal').textContent = rrfK;
   document.getElementById('scoreThresholdVal').textContent = scoreThresh <= 0 ? '0.00 (停用)' : scoreThresh.toFixed(2);
+  document.getElementById('visionVerifyThresholdVal').textContent = visVerifyThresh <= 0 ? '0.00 (停用)' : visVerifyThresh.toFixed(2);
+  document.getElementById('visionRecallThresholdVal').textContent = visRecallThresh <= 0 ? '0.00 (停用)' : visRecallThresh.toFixed(2);
+  document.getElementById('visionContextThresholdVal').textContent = visCtxThresh.toFixed(2);
   document.getElementById('denseThresholdVal').textContent = denseThresh <= 0 ? '0.00 (停用)' : denseThresh.toFixed(2);
   document.getElementById('bm25WeightVal').textContent = bm25W;
   document.getElementById('denseWeightVal').textContent = denseW;
   document.getElementById('captionWeightVal').textContent = capW;
   document.getElementById('contextWeightVal').textContent = ctxW;
 
-  const activeThreshText = rerank
-    ? (scoreThresh <= 0 ? '停用' : scoreThresh.toFixed(2))
-    : (denseThresh <= 0 ? '停用' : `Dense ${denseThresh.toFixed(2)}`);
-  document.getElementById('paramSummaryBadge').textContent = 
-    `Top ${topN} | Recall ${recallK} | 門檻: ${activeThreshText} | Reranker: ${rerank ? 'ON' : 'OFF'}`;
+  // Dim parameter cards inactive in current search mode
+  document.querySelectorAll('.param-card[data-modes]').forEach((card) => {
+    const allowed = (card.dataset.modes || '').split(',');
+    card.classList.toggle('dimmed', !allowed.includes(currentSearchMode));
+  });
+
+  const modeTitle = MODE_LABELS[currentSearchMode] || currentSearchMode;
+  let extra = `Top ${topN}`;
+  if (currentSearchMode === 'vision_only') {
+    extra += ` | Visual K=${visualK} | 視覺門檻: ${visRecallThresh <= 0 ? '停用' : visRecallThresh.toFixed(2)}`;
+  } else if (currentSearchMode === 'two_route') {
+    extra += ` | Recall ${recallK} | Visual ${visualK} | 標題 ${scoreThresh.toFixed(2)} | 視覺 ${vision ? 'ON' : 'OFF'} | Rerank ${rerank ? 'ON' : 'OFF'}`;
+  } else {
+    extra += ` | Recall ${recallK} | 門檻: ${rerank ? scoreThresh.toFixed(2) : denseThresh.toFixed(2)}`;
+  }
+  document.getElementById('paramSummaryBadge').textContent = `模式: ${modeTitle} | ${extra}`;
 }
 
 function applyPreset(queryText) {
@@ -69,13 +169,19 @@ async function handleSearch(event) {
 
   const topN = parseInt(document.getElementById('topNInput').value);
   const recallK = parseInt(document.getElementById('recallKInput').value);
+  const visualK = parseInt(document.getElementById('visualKInput').value);
+  const rrfK = parseInt(document.getElementById('rrfKInput').value);
   const scoreThresh = parseFloat(document.getElementById('scoreThresholdInput').value);
+  const visVerifyThresh = parseFloat(document.getElementById('visionVerifyThresholdInput').value);
+  const visRecallThresh = parseFloat(document.getElementById('visionRecallThresholdInput').value);
+  const visCtxThresh = parseFloat(document.getElementById('visionContextThresholdInput').value);
   const denseThresh = parseFloat(document.getElementById('denseThresholdInput').value);
   const bm25W = parseFloat(document.getElementById('bm25WeightInput').value);
   const denseW = parseFloat(document.getElementById('denseWeightInput').value);
   const capW = parseFloat(document.getElementById('captionWeightInput').value);
   const ctxW = parseFloat(document.getElementById('contextWeightInput').value);
   const rerank = document.getElementById('rerankToggle').checked;
+  const vision = document.getElementById('visionToggle').checked;
 
   // Show loading
   document.getElementById('loadingState').style.display = 'flex';
@@ -89,15 +195,22 @@ async function handleSearch(event) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         query: query,
+        search_mode: currentSearchMode,
         top_n: topN,
         recall_k: recallK,
+        visual_k: visualK,
+        rrf_k: rrfK,
         bm25_weight: bm25W,
         dense_weight: denseW,
         caption_weight: capW,
         context_weight: ctxW,
         enable_rerank: rerank,
+        enable_vision: vision,
         score_threshold: scoreThresh,
-        dense_threshold: denseThresh
+        dense_threshold: denseThresh,
+        vision_verify_threshold: visVerifyThresh,
+        vision_recall_threshold: visRecallThresh,
+        vision_context_threshold: visCtxThresh
       })
     });
 
@@ -138,12 +251,16 @@ function renderResults(data) {
   const bk = data.breakdown_latency_ms || {};
   document.getElementById('bm25LatencyBadge').textContent = `BM25: ${bk.bm25_ms || 0}ms`;
   document.getElementById('denseLatencyBadge').textContent = `Dense: ${bk.dense_ms || 0}ms`;
+  const visBadge = document.getElementById('visionLatencyBadge');
+  if (visBadge) {
+    visBadge.textContent = `Vision: ${bk.vision_ms || 0}ms`;
+  }
   document.getElementById('rerankLatencyBadge').textContent = `Rerank: ${bk.rerank_ms || 0}ms`;
 
   if (!data.results || data.results.length === 0) {
     const filterMsg = filteredCount > 0
-      ? `已有 ${filteredCount} 筆低相關候選圖被門檻過濾。若需檢視寬鬆結果，可調低參數抽屜中的 Threshold。`
-      : '可嘗試調整關鍵字或調高候選召回數 (Recall K)。';
+      ? `已有 ${filteredCount} 筆候選圖被目前模式門檻過濾。若需檢視寬鬆結果，可展開上方參數列調低門檻。`
+      : '可嘗試切換檢索模式、調整關鍵字或調高候選召回數。';
     grid.innerHTML = `<div class="empty-state"><h3>未找到達標之相符文獻圖片</h3><p>${filterMsg}</p></div>`;
     return;
   }
@@ -153,6 +270,7 @@ function renderResults(data) {
     const imageUrl = `/api/image/${item.uid}/${item.image_name}`;
     const scores = item.scores || {};
     const rankClass = item.rank === 1 ? 'rank-pill top-1' : 'rank-pill';
+    const routeLabel = scores.matched_route ? (ROUTE_DISPLAY[scores.matched_route] || scores.matched_route) : '';
 
     const surroundingsHtml = (item.surrounding_texts && item.surrounding_texts.length > 0)
       ? `<details class="surrounding-accordion">
@@ -162,6 +280,12 @@ function renderResults(data) {
           </ul>
          </details>`
       : '';
+
+    const primaryConfidenceHtml = scores.rerank_prob !== null && scores.rerank_prob !== undefined
+      ? `<span class="score-pill prob">相關機率: ${(scores.rerank_prob * 100).toFixed(1)}%</span>`
+      : (scores.matched_route === 'vision_only' && scores.vision_score !== null && scores.vision_score !== undefined
+        ? `<span class="score-pill vision">視覺相似: ${scores.vision_score.toFixed(4)}</span>`
+        : `<span class="score-pill prob">語意置信: ${(Math.max(scores.caption_sim || 0, scores.context_sim || 0) * 100).toFixed(1)}%</span>`);
 
     html += `
       <div class="result-card">
@@ -186,13 +310,20 @@ function renderResults(data) {
           ${surroundingsHtml}
 
           <div class="score-pill-row">
-            ${scores.rerank_prob !== null && scores.rerank_prob !== undefined
-              ? `<span class="score-pill prob">相關機率: ${(scores.rerank_prob * 100).toFixed(1)}%</span>`
-              : `<span class="score-pill prob">語意置信: ${(Math.max(scores.caption_sim || 0, scores.context_sim || 0) * 100).toFixed(1)}%</span>`}
+            ${routeLabel ? `<span class="score-pill route-tag">${escapeHtml(routeLabel)}</span>` : ''}
+            ${primaryConfidenceHtml}
             <span class="score-pill final">總分: ${scores.final_score.toFixed(4)}</span>
-            <span class="score-pill bm25">BM25: ${scores.bm25_score.toFixed(2)}</span>
-            <span class="score-pill dense">語意: ${scores.dense_score.toFixed(2)}</span>
-            ${scores.rerank_score !== null ? `<span class="score-pill rerank">Cross-Encoder: ${scores.rerank_score.toFixed(4)}</span>` : ''}
+            ${scores.vision_score !== null && scores.vision_score !== undefined && scores.matched_route !== 'vision_only'
+              ? `<span class="score-pill vision">視覺: ${scores.vision_score.toFixed(3)}</span>`
+              : ''}
+            ${scores.title_rerank_prob !== null && scores.title_rerank_prob !== undefined
+              ? `<span class="score-pill rerank">標題機率: ${(scores.title_rerank_prob * 100).toFixed(1)}%</span>`
+              : ''}
+            ${scores.bm25_score > 0 ? `<span class="score-pill bm25">BM25: ${scores.bm25_score.toFixed(2)}</span>` : ''}
+            ${scores.dense_score > 0 ? `<span class="score-pill dense">語意: ${scores.dense_score.toFixed(2)}</span>` : ''}
+            ${scores.rerank_score !== null && scores.rerank_score !== undefined
+              ? `<span class="score-pill rerank">Logit: ${scores.rerank_score.toFixed(3)}</span>`
+              : ''}
           </div>
         </div>
       </div>
@@ -415,11 +546,12 @@ function renderBenchmarkReport(report) {
 
 function renderAblationTable(arms) {
   const tbody = document.getElementById('ablationTableBody');
-  const armOrder = ['BM25_Only', 'Dense_Only', 'RRF_Hybrid', 'Full_Pipeline'];
+  const armOrder = ['BM25_Only', 'Dense_Only', 'RRF_Hybrid', 'Vision_Only', 'Full_Pipeline'];
   const armPills = {
     'BM25_Only': '<span class="arm-pill bm25">BM25 Only</span>',
     'Dense_Only': '<span class="arm-pill dense">Dense Only</span>',
     'RRF_Hybrid': '<span class="arm-pill rrf">RRF Hybrid</span>',
+    'Vision_Only': '<span class="arm-pill vision">Vision Only</span>',
     'Full_Pipeline': '<span class="arm-pill full">🏆 Full Pipeline</span>'
   };
 
@@ -456,6 +588,7 @@ function renderLevelBreakdownTable(arms) {
   const bm25Pm = (arms['BM25_Only'] && arms['BM25_Only'].per_level_metrics) || {};
   const densePm = (arms['Dense_Only'] && arms['Dense_Only'].per_level_metrics) || {};
   const rrfPm = (arms['RRF_Hybrid'] && arms['RRF_Hybrid'].per_level_metrics) || {};
+  const visionPm = (arms['Vision_Only'] && arms['Vision_Only'].per_level_metrics) || {};
   const fullPm = (arms['Full_Pipeline'] && arms['Full_Pipeline'].per_level_metrics) || {};
 
   const levelConfigs = [
@@ -494,12 +627,14 @@ function renderLevelBreakdownTable(arms) {
     if (cfg.key === 'level4_hard_negative') {
       const fullL4 = fullPm[cfg.key] || {};
       const fpRate = fullL4.False_Positive_Rate !== undefined ? (fullL4.False_Positive_Rate * 100).toFixed(1) + '%' : '-';
+      const visL4 = visionPm[cfg.key] || {};
+      const visFpText = visL4.False_Positive_Rate !== undefined ? ` | Vision Only 誤報率: <strong>${(visL4.False_Positive_Rate * 100).toFixed(1)}%</strong>` : '';
       html += `
         <tr>
           <td><span class="query-level-badge ${cfg.badgeClass}">${cfg.title}</span></td>
           <td class="metric-val">${cfg.count}</td>
-          <td colspan="4" style="text-align:center; font-family:var(--font-mono); color:var(--text-muted);">
-            誤報率 (False Positive Rate): <strong>${fpRate}</strong>
+          <td colspan="5" style="text-align:center; font-family:var(--font-mono); color:var(--text-muted);">
+            Full Pipeline 誤報率 (False Positive Rate): <strong>${fpRate}</strong>${visFpText}
           </td>
           <td style="font-size:0.75rem; color:var(--text-muted);">${cfg.desc}</td>
         </tr>
@@ -508,11 +643,13 @@ function renderLevelBreakdownTable(arms) {
       const b = bm25Pm[cfg.key] || {};
       const d = densePm[cfg.key] || {};
       const r = rrfPm[cfg.key] || {};
+      const v = visionPm[cfg.key] || {};
       const f = fullPm[cfg.key] || {};
 
       const bStr = `${(b['Hit@1'] * 100 || 0).toFixed(1)}% / ${(b['Hit@5'] * 100 || 0).toFixed(1)}%`;
       const dStr = `${(d['Hit@1'] * 100 || 0).toFixed(1)}% / ${(d['Hit@5'] * 100 || 0).toFixed(1)}%`;
       const rStr = `${(r['Hit@1'] * 100 || 0).toFixed(1)}% / ${(r['Hit@5'] * 100 || 0).toFixed(1)}%`;
+      const vStr = v['Hit@1'] !== undefined ? `${(v['Hit@1'] * 100).toFixed(1)}% / ${(v['Hit@5'] * 100).toFixed(1)}%` : '-';
       const fStr = `${(f['Hit@1'] * 100 || 0).toFixed(1)}% / ${(f['Hit@5'] * 100 || 0).toFixed(1)}%`;
 
       html += `
@@ -522,6 +659,7 @@ function renderLevelBreakdownTable(arms) {
           <td class="metric-val">${bStr}</td>
           <td class="metric-val">${dStr}</td>
           <td class="metric-val">${rStr}</td>
+          <td class="metric-val">${vStr}</td>
           <td class="metric-val" style="color:#10b981; font-weight:700;">${fStr}</td>
           <td style="font-size:0.75rem; color:var(--text-muted);">${cfg.desc}</td>
         </tr>

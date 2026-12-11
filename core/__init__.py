@@ -19,6 +19,7 @@ try:
     from core.data_loader import DataLoader
     from core.bm25 import BM25Retriever
     from core.dense import DenseRetriever
+    from core.vision import VisionRetriever
     from core.reranker import CrossEncoderReranker
     from core.fusion import RRFHybridFusion
     from core.engine import HybridSearchEngine, engine
@@ -42,6 +43,7 @@ try:
         "DataLoader",
         "BM25Retriever",
         "DenseRetriever",
+        "VisionRetriever",
         "CrossEncoderReranker",
         "RRFHybridFusion",
         "HybridSearchEngine",

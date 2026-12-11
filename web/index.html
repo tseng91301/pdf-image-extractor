@@ -36,7 +36,7 @@
         </div>
         <div class="brand-text">
           <h1>DOC-IMG <span class="gradient-text">HYBRID SEARCH</span></h1>
-          <p class="brand-subtitle">BM25 + BGE Dense Vectors + Cross-Encoder Reranker</p>
+          <p class="brand-subtitle">Two-Route Search: BM25 + BGE Dense + Qwen3-VL-Embedding + Cross-Encoder</p>
         </div>
       </div>
 
@@ -88,13 +88,29 @@
           </button>
         </form>
 
+        <!-- Search Mode Switcher -->
+        <div class="search-mode-bar" id="searchModeBar">
+          <span class="chips-label">檢索模式：</span>
+          <div class="mode-pills-group" role="tablist" aria-label="Search Mode">
+            <button type="button" class="mode-pill active" data-mode="two_route" onclick="selectSearchMode('two_route')">🔀 雙軌混合過濾 (V4)</button>
+            <button type="button" class="mode-pill" data-mode="vision_only" onclick="selectSearchMode('vision_only')">🖼️ 純視覺 CLIP / Qwen3-VL</button>
+            <button type="button" class="mode-pill" data-mode="text_only" onclick="selectSearchMode('text_only')">📝 純文對文精排</button>
+            <button type="button" class="mode-pill" data-mode="text_hybrid" onclick="selectSearchMode('text_hybrid')">⚡ 純文字 RRF 粗排</button>
+            <button type="button" class="mode-pill" data-mode="bm25_only" onclick="selectSearchMode('bm25_only')">🔤 純 BM25</button>
+            <button type="button" class="mode-pill" data-mode="dense_only" onclick="selectSearchMode('dense_only')">🧠 純 Dense 語意</button>
+          </div>
+        </div>
+        <div class="mode-desc-banner" id="searchModeDesc">
+          🔀 <strong>雙軌雙向交叉驗證</strong>：路線一（BM25+Dense → 標題/視覺把關）+ 路線二（Qwen3-VL 視覺 → 主題/圖題/周圍內文驗證），兼顧高召回與高拒檢。
+        </div>
+
         <!-- Example Query Chips -->
         <div class="query-chips">
           <span class="chips-label">推薦範例查詢：</span>
-          <button class="chip" onclick="applyPreset('山藥地下塊莖 肉色雪白 不氧化')">🥔 山藥塊莖肉色與黏度特點</button>
-          <button class="chip" onclick="applyPreset('桃園4號 陽明山 砂質壤土')">🌱 桃園4號適栽土壤環境</button>
-          <button class="chip" onclick="applyPreset('稻熱病 葉片紡錘形病斑 防治藥劑')">🌾 稻熱病病斑與藥劑</button>
-          <button class="chip" onclick="applyPreset('藍莓組織培養')">藍莓組織培養</button>
+          <button class="chip" onclick="applyPreset('小果番茄 斑潛蠅 畫圖蟲 葉肉 彎曲灰白色食痕')">🍅 小果番茄斑潛蠅食痕</button>
+          <button class="chip" onclick="applyPreset('水稻 紋枯病 稻叢基部 虎斑狀病徵 菌核')">🌾 水稻紋枯病虎斑狀病徵</button>
+          <button class="chip" onclick="applyPreset('各種彩色鮮豔的花生米排開 有深紫黑、亮紅、淺粉與條紋花紋多種種皮色彩')">🥜 視覺範例：花生多色種皮實拍</button>
+          <button class="chip" onclick="applyPreset('裝在梨園水平棚架上的微霧噴頭真的能把夏天果園溫度降下來嗎 到底降了幾度')">🍐 梨園微霧噴頭降溫實測</button>
         </div>
 
         <!-- Filter & Parameter Drawer Accordion -->
@@ -104,54 +120,99 @@
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
               </svg>
-              <span>檢索模型參數與加權微調 (Search Hyperparameters)</span>
+              <span>檢索模型參數與雙軌過濾微調 (Search Hyperparameters)</span>
             </span>
-            <span class="summary-badge" id="paramSummaryBadge">Top 10 | Recall 30 | 門檻: 0.25 | Reranker: ON</span>
+            <span class="summary-right">
+              <span class="summary-badge" id="paramSummaryBadge">模式: 雙軌過濾 | Top 10 | Recall 30 | Visual 20</span>
+            </span>
           </summary>
+
+          <div class="params-toolbar">
+            <span class="params-hint">調整下方滑桿可即時對比各路線召回數、門檻嚴格度與加權效果（灰階表示該參數不參與目前所選模式）。</span>
+            <button type="button" class="reset-params-btn" onclick="resetSearchParams()">↺ 恢復預設參數</button>
+          </div>
+
           <div class="params-grid">
-            <div class="param-card">
+            <!-- General -->
+            <div class="param-card" data-modes="two_route,vision_only,text_only,text_hybrid,bm25_only,dense_only">
               <label for="topNInput">最終呈現筆數 (Top N): <span id="topNVal">10</span></label>
               <input type="range" id="topNInput" min="1" max="50" value="10" oninput="updateParamLabels()">
             </div>
-            <div class="param-card">
-              <label for="recallKInput">第一階段候選粗篩數 (Recall K): <span id="recallKVal">30</span></label>
+            <div class="param-card" data-modes="two_route,text_only,text_hybrid,bm25_only,dense_only">
+              <label for="recallKInput">路線一文對文候選數 (Recall K): <span id="recallKVal">30</span></label>
               <input type="range" id="recallKInput" min="5" max="100" value="30" oninput="updateParamLabels()">
             </div>
-            <div class="param-card">
-              <label for="scoreThresholdInput">相關機率門檻 (Sigmoid Threshold): <span id="scoreThresholdVal">0.25</span></label>
-              <input type="range" id="scoreThresholdInput" min="0" max="0.95" step="0.05" value="0.25"
+            <div class="param-card" data-modes="two_route,vision_only">
+              <label for="visualKInput">路線二視覺候選數 (Visual K): <span id="visualKVal">20</span></label>
+              <input type="range" id="visualKInput" min="5" max="100" value="20" oninput="updateParamLabels()">
+            </div>
+            <div class="param-card" data-modes="two_route,text_only,text_hybrid">
+              <label for="rrfKInput">RRF 排名融合常數 (k): <span id="rrfKVal">60</span></label>
+              <input type="range" id="rrfKInput" min="10" max="120" step="5" value="60" oninput="updateParamLabels()">
+            </div>
+
+            <!-- Route 1 & Cross-Encoder Thresholds -->
+            <div class="param-card" data-modes="two_route,text_only">
+              <label for="scoreThresholdInput">路線一標題驗證門檻 (Title Prob): <span id="scoreThresholdVal">0.72</span></label>
+              <input type="range" id="scoreThresholdInput" min="0" max="0.95" step="0.01" value="0.72"
                 oninput="updateParamLabels()">
             </div>
-            <div class="param-card">
-              <label for="denseThresholdInput">無 Rerank 語意保底門檻 (Dense): <span id="denseThresholdVal">0.45</span></label>
-              <input type="range" id="denseThresholdInput" min="0" max="0.95" step="0.05" value="0.45"
+            <div class="param-card" data-modes="two_route">
+              <label for="visionVerifyThresholdInput">路線一無標題視覺把關 (Verify): <span id="visionVerifyThresholdVal">0.34</span></label>
+              <input type="range" id="visionVerifyThresholdInput" min="0" max="0.80" step="0.01" value="0.34"
                 oninput="updateParamLabels()">
             </div>
-            <div class="param-card">
+            <div class="param-card" data-modes="two_route,vision_only">
+              <label for="visionRecallThresholdInput">路線二/純視覺相似度門檻 (Visual): <span id="visionRecallThresholdVal">0.37</span></label>
+              <input type="range" id="visionRecallThresholdInput" min="0" max="0.80" step="0.01" value="0.37"
+                oninput="updateParamLabels()">
+            </div>
+            <div class="param-card" data-modes="two_route">
+              <label for="visionContextThresholdInput">路線二內文交叉驗證門檻 (Context): <span id="visionContextThresholdVal">0.68</span></label>
+              <input type="range" id="visionContextThresholdInput" min="0" max="0.95" step="0.01" value="0.68"
+                oninput="updateParamLabels()">
+            </div>
+
+            <!-- Stage 1 Weights & Dense Fallback -->
+            <div class="param-card" data-modes="two_route,text_only,text_hybrid">
               <label for="bm25WeightInput">BM25 關鍵字權重: <span id="bm25WeightVal">1.0</span></label>
               <input type="range" id="bm25WeightInput" min="0" max="3" step="0.1" value="1.0"
                 oninput="updateParamLabels()">
             </div>
-            <div class="param-card">
+            <div class="param-card" data-modes="two_route,text_only,text_hybrid">
               <label for="denseWeightInput">Dense 語意向量權重: <span id="denseWeightVal">1.0</span></label>
               <input type="range" id="denseWeightInput" min="0" max="3" step="0.1" value="1.0"
                 oninput="updateParamLabels()">
             </div>
-            <div class="param-card">
-              <label for="captionWeightInput">圖片標題權重 (Caption Weight): <span id="captionWeightVal">2.0</span></label>
+            <div class="param-card" data-modes="two_route,text_only,text_hybrid,dense_only">
+              <label for="captionWeightInput">圖片標題向量權重 (Caption): <span id="captionWeightVal">2.0</span></label>
               <input type="range" id="captionWeightInput" min="0" max="4" step="0.1" value="2.0"
                 oninput="updateParamLabels()">
             </div>
-            <div class="param-card">
-              <label for="contextWeightInput">周圍內文權重 (Context Weight): <span id="contextWeightVal">1.0</span></label>
+            <div class="param-card" data-modes="two_route,text_only,text_hybrid,dense_only">
+              <label for="contextWeightInput">周圍內文向量權重 (Context): <span id="contextWeightVal">1.0</span></label>
               <input type="range" id="contextWeightInput" min="0" max="3" step="0.1" value="1.0"
                 oninput="updateParamLabels()">
             </div>
-            <div class="param-card toggle-card">
+            <div class="param-card" data-modes="two_route,text_only,text_hybrid,bm25_only,dense_only">
+              <label for="denseThresholdInput">無 Rerank 語意保底門檻 (Dense): <span id="denseThresholdVal">0.45</span></label>
+              <input type="range" id="denseThresholdInput" min="0" max="0.95" step="0.05" value="0.45"
+                oninput="updateParamLabels()">
+            </div>
+
+            <!-- Toggles -->
+            <div class="param-card toggle-card" data-modes="two_route,text_only">
               <label class="switch-label">
                 <input type="checkbox" id="rerankToggle" checked onchange="updateParamLabels()">
                 <span class="switch-slider"></span>
-                <span class="switch-text">啟用 Cross-Encoder 深度重排序 (Reranker)</span>
+                <span class="switch-text">啟用 Cross-Encoder 交叉驗證重排序</span>
+              </label>
+            </div>
+            <div class="param-card toggle-card" data-modes="two_route">
+              <label class="switch-label">
+                <input type="checkbox" id="visionToggle" checked onchange="updateParamLabels()">
+                <span class="switch-slider"></span>
+                <span class="switch-text">啟用路線二視覺向量 (`Qwen3-VL`) 召回與交叉驗證</span>
               </label>
             </div>
           </div>
@@ -291,8 +352,8 @@
             <!-- Overall Ablation Comparison Table -->
             <div class="table-card">
               <div class="table-card-header">
-                <h4>📊 4 大檢索架構消融實驗對比表 (Overall Ablation Summary)</h4>
-                <span class="table-subtitle">驗證關鍵字 (BM25)、向量 (Dense)、融合粗排 (RRF) 與交叉注意力精排 (Cross-Encoder) 之指標貢獻</span>
+                <h4>📊 各檢索架構消融實驗對比表 (Overall Ablation Summary)</h4>
+                <span class="table-subtitle">驗證關鍵字 (BM25)、向量 (Dense)、融合粗排 (RRF)、純視覺 (Vision) 與雙軌交叉驗證之指標貢獻</span>
               </div>
               <div class="table-responsive">
                 <table class="benchmark-table" id="ablationTable">
@@ -332,12 +393,13 @@
                       <th>BM25 Hit@1 / Hit@5</th>
                       <th>Dense Hit@1 / Hit@5</th>
                       <th>RRF Hit@1 / Hit@5</th>
+                      <th>Vision Hit@1 / Hit@5</th>
                       <th>Full Pipeline Hit@1 / Hit@5</th>
                       <th>架構差異與關鍵洞察</th>
                     </tr>
                   </thead>
                   <tbody id="levelTableBody">
-                    <tr><td colspan="7" style="text-align:center; padding: 24px;">載入分難度數據中...</td></tr>
+                    <tr><td colspan="8" style="text-align:center; padding: 24px;">載入分難度數據中...</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -445,6 +507,7 @@
             <span class="latency-badge total" id="totalLatencyBadge">總耗時: 0 ms</span>
             <span class="latency-badge sub" id="bm25LatencyBadge">BM25: 0ms</span>
             <span class="latency-badge sub" id="denseLatencyBadge">Dense: 0ms</span>
+            <span class="latency-badge sub" id="visionLatencyBadge">Vision: 0ms</span>
             <span class="latency-badge sub" id="rerankLatencyBadge">Rerank: 0ms</span>
           </div>
         </div>

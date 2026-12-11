@@ -1,0 +1,5839 @@
+{
+  "version": "2.0-rag-realistic-250",
+  "created_at": "2026-12-02T17:25:10",
+  "scenario": "NotebookLM-style Text-RAG Visual Extension Benchmark on test_pdfs_2 (50 Taiwan agricultural tech & extension PDFs, 1,044 extracted images)",
+  "dataset_summary": {
+    "total_queries": 250,
+    "distribution": {
+      "level1_exact_keyword": 62,
+      "level2_semantic_qa": 78,
+      "level3_visual_description": 63,
+      "level4_hard_negative": 47
+    },
+    "corpus_documents_covered": 50
+  },
+  "queries": [
+    {
+      "query_id": "RAG2_0001",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "小果番茄 氮鉀肥過多 缺鈣 尻腐病 營養障礙",
+      "source_doc": "小果番茄設施栽培及健康管理技術.pdf",
+      "target_image_id": "OjqgeaQACA_image_0049",
+      "ground_truth": [
+        {
+          "image_id": "OjqgeaQACA_image_0049",
+          "relevance_score": 3,
+          "reason": "直接呈現氮、鉀肥過多抑制鈣吸收所造成的小果番茄尻腐病典型果實底端黑褐凹陷病徵。"
+        }
+      ],
+      "user_question": "溫室番茄果實底部發黑凹陷，課本說與氮鉀肥過量引起缺鈣有關，有圖片可以比對嗎？",
+      "rag_context_summary": "Text-RAG 已解釋氮、鉀與鈣離子的拮抗關係，需補上果實尻腐病（臍腐病）照片幫助確認。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "exact_keyword",
+        "physiological_disorder"
+      ]
+    },
+    {
+      "query_id": "RAG2_0002",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "番茄青枯病 全株萎凋 維管束褐化 橫切面",
+      "source_doc": "小果番茄設施栽培及健康管理技術.pdf",
+      "target_image_id": "OjqgeaQACA_image_0066",
+      "ground_truth": [
+        {
+          "image_id": "OjqgeaQACA_image_0066",
+          "relevance_score": 3,
+          "reason": "圖示番茄青枯病全株綠色萎凋與莖基部維管束褐化特徵，是關鍵診斷依據。"
+        }
+      ],
+      "user_question": "怎麼區分番茄青枯病和萎凋病？有沒有青枯病全株跟維管束褐化的對照圖？",
+      "rag_context_summary": "Text-RAG 已說明青枯病株常在維持綠色狀態下急速萎凋，需附上全株與維管束剖面實拍。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "exact_keyword",
+        "disease_diagnosis"
+      ]
+    },
+    {
+      "query_id": "RAG2_0003",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "小果番茄 斑潛蠅 畫圖蟲 葉肉 彎曲灰白色食痕",
+      "source_doc": "小果番茄設施栽培及健康管理技術.pdf",
+      "target_image_id": "OjqgeaQACA_image_0070",
+      "ground_truth": [
+        {
+          "image_id": "OjqgeaQACA_image_0070",
+          "relevance_score": 3,
+          "reason": "明確呈現番茄斑潛蠅幼蟲潛食葉肉留下的灰白色彎曲隧道狀食痕。"
+        }
+      ],
+      "user_question": "番茄葉面上出現很多彎彎曲曲的白色紋路，農民叫畫圖蟲，這是斑潛蠅的食痕嗎？",
+      "rag_context_summary": "Text-RAG 已說明斑潛蠅幼蟲潛食危害習性，需搭配葉面白色食痕特寫佐證。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "exact_keyword",
+        "pest_damage"
+      ]
+    },
+    {
+      "query_id": "RAG2_0004",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "小果番茄 縱狀裂果 環狀裂果 土壤水分劇烈變化",
+      "source_doc": "小果番茄設施栽培及健康管理技術.pdf",
+      "target_image_id": "OjqgeaQACA_image_0106",
+      "ground_truth": [
+        {
+          "image_id": "OjqgeaQACA_image_0106",
+          "relevance_score": 3,
+          "reason": "圖示並對照說明番茄縱狀裂果與大果常見環狀裂果的裂紋型態差異。"
+        }
+      ],
+      "user_question": "澆水不均造成番茄果柄開裂，縱狀裂果和環狀裂果的外觀差異有圖嗎？",
+      "rag_context_summary": "Text-RAG 已說明水分劇變引發裂果機制，需呈現兩種裂紋形態圖示。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "exact_keyword",
+        "physiological_disorder"
+      ]
+    },
+    {
+      "query_id": "RAG2_0005",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "番茄 嫁接穴盤苗 接穗 茄砧 生長差異",
+      "source_doc": "小果番茄設施栽培及健康管理技術.pdf",
+      "target_image_id": "OjqgeaQACA_image_0013",
+      "ground_truth": [
+        {
+          "image_id": "OjqgeaQACA_image_0013",
+          "relevance_score": 3,
+          "reason": "同時呈現番茄嫁接穴盤苗生長情形以及接穗與茄砧之間的生長差異。"
+        }
+      ],
+      "user_question": "為了防青枯病買了番茄茄砧嫁接苗，穴盤苗長相和接穗砧木差異有圖嗎？",
+      "rag_context_summary": "Text-RAG 已比較自根苗與茄砧嫁接苗育苗盤數規格，需附上嫁接穴盤苗生長照片。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "exact_keyword",
+        "nursery"
+      ]
+    },
+    {
+      "query_id": "RAG2_0006",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "洋香瓜 臺南11號 臺南12號 臺南13號 高溫期 涼溫期",
+      "source_doc": "設施洋香瓜健康管理技術.pdf",
+      "target_image_id": "lU6Tcmmvrl_image_0007",
+      "ground_truth": [
+        {
+          "image_id": "lU6Tcmmvrl_image_0007",
+          "relevance_score": 3,
+          "reason": "並列展示有機栽培適用之臺南11號、涼溫期臺南12號及高溫期高糖度臺南13號果實外觀。"
+        }
+      ],
+      "user_question": "設施洋香瓜品種臺南11號、12號和13號各別外觀與網紋長什麼樣子？",
+      "rag_context_summary": "Text-RAG 已條列三個品種的適栽季節與糖度表現，需補上品種果實圖鑑對照。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "exact_keyword",
+        "cultivar_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0007",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "洋香瓜 黑點根腐病 採收前 急速萎凋 褐色根系",
+      "source_doc": "設施洋香瓜健康管理技術.pdf",
+      "target_image_id": "lU6Tcmmvrl_image_0069",
+      "ground_truth": [
+        {
+          "image_id": "lU6Tcmmvrl_image_0069",
+          "relevance_score": 3,
+          "reason": "呈現洋香瓜感染黑點根腐病於採收前全區急速萎凋及根系褐色病變。"
+        }
+      ],
+      "user_question": "洋香瓜在採收前兩週突然整株急速萎凋，聽說是黑點根腐病，能給我看根部跟田間照片嗎？",
+      "rag_context_summary": "Text-RAG 已說明黑點根腐病雨傘狀萎凋特徵與木黴菌預防方式，需搭配全園與根部病徵。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "exact_keyword",
+        "missing_figure_title"
+      ]
+    },
+    {
+      "query_id": "RAG2_0008",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "洋香瓜 人工授粉 毛筆 兩性花 柱頭",
+      "source_doc": "設施洋香瓜健康管理技術.pdf",
+      "target_image_id": "lU6Tcmmvrl_image_0019",
+      "ground_truth": [
+        {
+          "image_id": "lU6Tcmmvrl_image_0019",
+          "relevance_score": 3,
+          "reason": "展示兩性花柱頭不被雄蕊覆蓋的洋香瓜品種可利用毛筆進行人工授粉的操作畫面。"
+        },
+        {
+          "image_id": "lU6Tcmmvrl_image_0018",
+          "relevance_score": 2,
+          "reason": "補充展示需破壞花冠塗抹花粉之人工授粉對照類型"
+        }
+      ],
+      "user_question": "網室沒有蜜蜂時要怎麼幫洋香瓜做毛筆人工授粉？",
+      "rag_context_summary": "Text-RAG 已解釋花朵結構與清晨授粉適溫，需輔以兩性花授粉實作示意圖。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "exact_keyword",
+        "pollination"
+      ]
+    },
+    {
+      "query_id": "RAG2_0009",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "洋香瓜 銀葉粉蝨 成蟲 棲息於葉背",
+      "source_doc": "設施洋香瓜健康管理技術.pdf",
+      "target_image_id": "lU6Tcmmvrl_image_0078",
+      "ground_truth": [
+        {
+          "image_id": "lU6Tcmmvrl_image_0078",
+          "relevance_score": 3,
+          "reason": "上下對照銀葉粉蝨成蟲特寫與大量棲息於洋香瓜葉背的田間實景。"
+        }
+      ],
+      "user_question": "怎麼辨認銀葉粉蝨成蟲以及牠們躲在洋香瓜葉背的樣子？",
+      "rag_context_summary": "Text-RAG 已說明銀葉粉蝨刺吸危害及誘發煤煙病機制，需提供微距與葉背群棲影像。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "exact_keyword",
+        "pest_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0010",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "圖1.1 鋼筋混凝土獨立基礎 基礎螺栓",
+      "source_doc": "溫網室搭建要點與抗風措施.pdf",
+      "target_image_id": "EDr1Zaysrm_image_0002",
+      "ground_truth": [
+        {
+          "image_id": "EDr1Zaysrm_image_0002",
+          "relevance_score": 3,
+          "reason": "直接對應圖1.1鋼筋混凝土獨立基礎之立柱錨定與高程設計示意。"
+        }
+      ],
+      "user_question": "建加強型溫室時立柱與水泥地基怎麼鎖固？有圖1.1獨立基礎構造圖嗎？",
+      "rag_context_summary": "Text-RAG 已引用圖1.1說明短柱頂應高於地坪300~500mm以防潮腐蝕，需附上構造圖。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "exact_keyword",
+        "figure_number_match"
+      ]
+    },
+    {
+      "query_id": "RAG2_0011",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "圖1.11 風扇水牆 蒸發冷卻 溫室降溫",
+      "source_doc": "溫網室搭建要點與抗風措施.pdf",
+      "target_image_id": "EDr1Zaysrm_image_0012",
+      "ground_truth": [
+        {
+          "image_id": "EDr1Zaysrm_image_0012",
+          "relevance_score": 3,
+          "reason": "圖1.11展示溫室風扇水牆降溫系統配置，與圖1.12噴霧降溫成對說明蒸發冷卻。"
+        }
+      ],
+      "user_question": "設施內常見的風扇水牆降溫配置長什麼樣？效率跟結構有圖可看嗎？",
+      "rag_context_summary": "Text-RAG 已詳述風扇水牆75~85%冷卻效率與氣密要求，需補上系統運作圖。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "exact_keyword",
+        "figure_number_match"
+      ]
+    },
+    {
+      "query_id": "RAG2_0012",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "圖2.5 連結套頭角度 30度 最強抗風力 錏管",
+      "source_doc": "溫網室搭建要點與抗風措施.pdf",
+      "target_image_id": "EDr1Zaysrm_image_0035",
+      "ground_truth": [
+        {
+          "image_id": "EDr1Zaysrm_image_0035",
+          "relevance_score": 3,
+          "reason": "圖2.5明確繪示不同連結套頭角度對溫室抗風力的影響並標出30度最佳幾何。"
+        },
+        {
+          "image_id": "EDr1Zaysrm_image_0037",
+          "relevance_score": 2,
+          "reason": "圖2.6 補充錏管連結彎曲套頭實物細節"
+        }
+      ],
+      "user_question": "搭建簡易錏管溫室時，屋頂中央連結套頭幾度角抗風力最強？有試驗比較圖嗎？",
+      "rag_context_summary": "Text-RAG 已指出套入長度需大於3倍管徑且30度角抗風最強，需附上圖2.5設計比較圖。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "exact_keyword",
+        "structural_engineering"
+      ]
+    },
+    {
+      "query_id": "RAG2_0013",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "圖6.1 側面橫向力破壞 圖6.2 山牆面橫向力破壞",
+      "source_doc": "溫網室搭建要點與抗風措施.pdf",
+      "target_image_id": "EDr1Zaysrm_image_0063",
+      "ground_truth": [
+        {
+          "image_id": "EDr1Zaysrm_image_0063",
+          "relevance_score": 3,
+          "reason": "圖6.1直觀呈現強風垂直側壁造成的溫室側面橫向力倒伏變形機制。"
+        },
+        {
+          "image_id": "EDr1Zaysrm_image_0064",
+          "relevance_score": 2,
+          "reason": "圖6.2 呈現山牆面方向骨牌式傾斜破壞型態"
+        }
+      ],
+      "user_question": "強風吹襲溫室側面造成上風壁往內凹、下風面被吸起的側面橫向力破壞圖在哪？",
+      "rag_context_summary": "Text-RAG 已分類四種強風破壞型態，需先以側面橫向力破壞機制圖作說明。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "exact_keyword",
+        "wind_damage"
+      ]
+    },
+    {
+      "query_id": "RAG2_0014",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "圖4.1 50目防蟲網 32目防蟲網 網目密度",
+      "source_doc": "溫網室搭建要點與抗風措施.pdf",
+      "target_image_id": "EDr1Zaysrm_image_0055",
+      "ground_truth": [
+        {
+          "image_id": "EDr1Zaysrm_image_0055",
+          "relevance_score": 3,
+          "reason": "圖4.1實拍放大展示50目聚乙烯防蟲網孔隙與編織尺度。"
+        },
+        {
+          "image_id": "EDr1Zaysrm_image_0056",
+          "relevance_score": 2,
+          "reason": "圖4.2 提供32目防蟲網疏密對照"
+        }
+      ],
+      "user_question": "50目跟32目防蟲網實際網孔密度差多少？有微距對照圖嗎？",
+      "rag_context_summary": "Text-RAG 已定義防蟲網目數為每英吋孔數，需附上50目與32目實際網孔照片。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "exact_keyword",
+        "hardware_spec"
+      ]
+    },
+    {
+      "query_id": "RAG2_0015",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "柑橘窄胸天牛 疊木板產卵 燈光誘殺 文旦園",
+      "source_doc": "非化學農藥植物保護技術.pdf",
+      "target_image_id": "RaIFMzsdct_image_0011",
+      "ground_truth": [
+        {
+          "image_id": "RaIFMzsdct_image_0011",
+          "relevance_score": 3,
+          "reason": "四格圖同時呈現黃色水盤、黏板、省電燈泡誘殺及文旦園相疊木板誘引柑橘窄胸天牛產卵。"
+        }
+      ],
+      "user_question": "麻豆文旦園怎麼利用燈光誘殺和相疊木板誘卵來防治柑橘窄胸天牛？",
+      "rag_context_summary": "Text-RAG 已介紹窄胸天牛幼蟲危害根系習性與非農藥物理誘殺，需補上文旦園誘殺裝置圖。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "exact_keyword",
+        "ipm_physical"
+      ]
+    },
+    {
+      "query_id": "RAG2_0016",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "矽藻土 二氧化矽 顯微鏡 刺突狀構造",
+      "source_doc": "非化學農藥植物保護技術.pdf",
+      "target_image_id": "RaIFMzsdct_image_0064",
+      "ground_truth": [
+        {
+          "image_id": "RaIFMzsdct_image_0064",
+          "relevance_score": 3,
+          "reason": "展示作為非農藥物理防治資材的矽藻土樣態，說明可劃破昆蟲表皮使其脫水。"
+        }
+      ],
+      "user_question": "什麼是農業用矽藻土？書上說它能劃破害蟲表皮脫水，有圖嗎？",
+      "rag_context_summary": "Text-RAG 已說明二氧化矽顯微銳利構造與積穀/植株應用，需附上資材影像。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "exact_keyword",
+        "non_chemical"
+      ]
+    },
+    {
+      "query_id": "RAG2_0017",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "小黑花椿象 草蛉幼蟲 捕食蚜蟲 粉介殼蟲 粉蝨",
+      "source_doc": "非化學農藥植物保護技術.pdf",
+      "target_image_id": "RaIFMzsdct_image_0039",
+      "ground_truth": [
+        {
+          "image_id": "RaIFMzsdct_image_0039",
+          "relevance_score": 3,
+          "reason": "四分格呈現捕食性天敵（草蛉幼蟲等）捕食蚜蟲、粉介殼蟲、粉蝨及揹負獵物殘骸實況。"
+        }
+      ],
+      "user_question": "生物防治裡的捕食性天敵實際捕食蚜蟲跟粉介殼蟲、粉蝨的畫面有嗎？",
+      "rag_context_summary": "Text-RAG 已介紹草蛉、小黑花椿象的捕食能力，需搭配天敵實戰捕食圖。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "exact_keyword",
+        "biocontrol"
+      ]
+    },
+    {
+      "query_id": "RAG2_0018",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "波爾多液配製 4-4式 硫酸銅 生石灰",
+      "source_doc": "非化學農藥植物保護技術.pdf",
+      "target_image_id": "RaIFMzsdct_image_0067",
+      "ground_truth": [
+        {
+          "image_id": "RaIFMzsdct_image_0067",
+          "relevance_score": 3,
+          "reason": "透過三步驟圖示清楚教導先分別溶解硫酸銅與生石灰再將硫酸銅倒入石灰水配製4-4波爾多液。"
+        }
+      ],
+      "user_question": "自己調配4-4式波爾多液時，硫酸銅溶液和生石灰水誰倒進誰才不會失敗？有步驟圖嗎？",
+      "rag_context_summary": "Text-RAG 已解釋波爾多液配製順序與藥效，需附上混合先後順序圖示。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "exact_keyword",
+        "missing_figure_title"
+      ]
+    },
+    {
+      "query_id": "RAG2_0019",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "花生 臺南14號 臺南16號 臺南17號 莢果 種皮",
+      "source_doc": "臺灣花生栽培技術及收穫調製.pdf",
+      "target_image_id": "YzZ15GgEp8_image_0025",
+      "ground_truth": [
+        {
+          "image_id": "YzZ15GgEp8_image_0025",
+          "relevance_score": 3,
+          "reason": "清楚展現臺南16號瓦倫西亞型大莢深網紋及黑紫色種皮特徵。"
+        },
+        {
+          "image_id": "YzZ15GgEp8_image_0024",
+          "relevance_score": 2,
+          "reason": "臺南14號莢果與種子對照"
+        },
+        {
+          "image_id": "YzZ15GgEp8_image_0026",
+          "relevance_score": 2,
+          "reason": "臺南17號鮮食蒸煮用抗病品種外觀"
+        }
+      ],
+      "user_question": "俗稱黑金剛的花生臺南16號，每莢有幾粒種子、莢殼和種皮顏色有照片嗎？",
+      "rag_context_summary": "Text-RAG 已描述臺南16號每莢3~4粒與紫黑種皮特性，需呈現該品種實物照。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "exact_keyword",
+        "cultivar_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0020",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "花生白絹病 花生銹病 病徵 對照",
+      "source_doc": "臺灣花生栽培技術及收穫調製.pdf",
+      "target_image_id": "YzZ15GgEp8_image_0032",
+      "ground_truth": [
+        {
+          "image_id": "YzZ15GgEp8_image_0032",
+          "relevance_score": 3,
+          "reason": "並列展示花生白絹病（白色絹狀菌絲）與花生銹病病徵，便於田間辨識。"
+        }
+      ],
+      "user_question": "花生白絹病和銹病在田間葉片與根莖看起來各是什麼樣子？",
+      "rag_context_summary": "Text-RAG 已說明白絹病與銹病的好發溫濕度條件，需補上兩者病徵圖。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "exact_keyword",
+        "disease_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0021",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "花生 上開花下結果 子房柄入土 生長階段",
+      "source_doc": "臺灣花生栽培技術及收穫調製.pdf",
+      "target_image_id": "YzZ15GgEp8_image_0009",
+      "ground_truth": [
+        {
+          "image_id": "YzZ15GgEp8_image_0009",
+          "relevance_score": 3,
+          "reason": "圖示花生授粉後子房柄向地伸長入土橫臥膨大成莢果的完整發育階段。"
+        }
+      ],
+      "user_question": "花生為什麼叫做落花生「上開花、下結果」？子房柄入土結莢有示意圖嗎？",
+      "rag_context_summary": "Text-RAG 已描述清晨受精後5~7天子房柄入土2~7公分發育過程，需附上開花結果圖解。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "exact_keyword",
+        "botany"
+      ]
+    },
+    {
+      "query_id": "RAG2_0022",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "胡麻 疫病葉部病徵 莖部彎折變黑",
+      "source_doc": "胡麻栽培管理技術.pdf",
+      "target_image_id": "WGGmmN1Z9M_image_0019",
+      "ground_truth": [
+        {
+          "image_id": "WGGmmN1Z9M_image_0019",
+          "relevance_score": 3,
+          "reason": "對照呈現胡麻疫病於葉片的水浸狀病徵與莖部受感染變黑彎折的典型外觀。"
+        }
+      ],
+      "user_question": "胡麻田下雨過後出現莖部變黑彎折、葉片爛掉，這是胡麻疫病的特徵嗎？有圖比對嗎？",
+      "rag_context_summary": "Text-RAG 已列出胡麻疫病全期危害與水浸狀斑點描述，需附上葉與莖部病徵照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "exact_keyword",
+        "disease_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0023",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "胡麻 臺南1號 嘉大1號 嘉大2號 種子 植株",
+      "source_doc": "胡麻栽培管理技術.pdf",
+      "target_image_id": "WGGmmN1Z9M_image_0008",
+      "ground_truth": [
+        {
+          "image_id": "WGGmmN1Z9M_image_0008",
+          "relevance_score": 3,
+          "reason": "呈現主力栽培品種胡麻臺南1號開花期株型外觀。"
+        },
+        {
+          "image_id": "WGGmmN1Z9M_image_0007",
+          "relevance_score": 2,
+          "reason": "臺南1號黑色無休眠性種子外觀"
+        },
+        {
+          "image_id": "WGGmmN1Z9M_image_0009",
+          "relevance_score": 2,
+          "reason": "早熟高木酚素之嘉大1號植株對照"
+        }
+      ],
+      "user_question": "胡麻臺南1號開花期的植株長相和種子外觀有照片可以看嗎？",
+      "rag_context_summary": "Text-RAG 已說明臺南1號強稈抗倒伏、每葉腋三蒴果等農藝性狀，需提供開花期實景。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "exact_keyword",
+        "cultivar_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0024",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "胡麻 泛用型聯合收穫機 採收試驗 殘株",
+      "source_doc": "胡麻栽培管理技術.pdf",
+      "target_image_id": "WGGmmN1Z9M_image_0051",
+      "ground_truth": [
+        {
+          "image_id": "WGGmmN1Z9M_image_0051",
+          "relevance_score": 3,
+          "reason": "展示泛用型聯合收穫機進行胡麻機械採收測試及排除粉碎殘株情況。"
+        }
+      ],
+      "user_question": "因為缺工想導入聯合收穫機收割胡麻，手冊裡有機械採收試驗的照片嗎？",
+      "rag_context_summary": "Text-RAG 已分析目前多為人工割捆乾燥與機械化測試現況，需提供聯合收穫機照片。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "exact_keyword",
+        "machinery"
+      ]
+    },
+    {
+      "query_id": "RAG2_0025",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "兩角菱 四角菱 品種差異 果實 外觀",
+      "source_doc": "菱角友善栽培管理.pdf",
+      "target_image_id": "xg4c25IDRi_image_0006",
+      "ground_truth": [
+        {
+          "image_id": "xg4c25IDRi_image_0006",
+          "relevance_score": 3,
+          "reason": "圖5直接並排對比兩角菱與四角菱果實形態差異。"
+        }
+      ],
+      "user_question": "市面上的兩角菱和四角菱在果實外觀上要怎麼一眼區分？",
+      "rag_context_summary": "Text-RAG 已說明菱角屬於不開裂堅果及果皮顏色特性，需呈現兩角與四角對比照片。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "exact_keyword",
+        "cultivar_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0026",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "圖25 土壤採樣 圓鍬 20公分深 5點混合",
+      "source_doc": "菱角友善栽培管理.pdf",
+      "target_image_id": "xg4c25IDRi_image_0028",
+      "ground_truth": [
+        {
+          "image_id": "xg4c25IDRi_image_0028",
+          "relevance_score": 3,
+          "reason": "圖25實拍指導農民利用圓鍬採集20公分深表土並5點混合約1公斤做土壤檢測。"
+        }
+      ],
+      "user_question": "採集菱角田土壤樣本送檢時，要怎麼用圓鍬採五點混樣？有操作示範圖嗎？",
+      "rag_context_summary": "Text-RAG 已提及土壤肥力檢測與基肥調整基準，需附上五點採樣示意照。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "exact_keyword",
+        "soil_sampling"
+      ]
+    },
+    {
+      "query_id": "RAG2_0027",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "菱角 成熟菱角 蒂頭 黃色環狀離層痕",
+      "source_doc": "菱角友善栽培管理.pdf",
+      "target_image_id": "xg4c25IDRi_image_0020",
+      "ground_truth": [
+        {
+          "image_id": "xg4c25IDRi_image_0020",
+          "relevance_score": 3,
+          "reason": "圖17放大標示成熟菱角果實蒂頭出現的黃色環狀離層痕，作為判斷採收熟度指標。"
+        },
+        {
+          "image_id": "xg4c25IDRi_image_0017",
+          "relevance_score": 2,
+          "reason": "圖14 成熟果與未成熟果外觀對比"
+        }
+      ],
+      "user_question": "菱角怎麼看成不成熟可以採收？手冊寫看蒂頭有黃色環狀離層痕，有圖嗎？",
+      "rag_context_summary": "Text-RAG 已指出熟度判別重點在果蒂離層特徵，需提供特寫讓農民能精準辨識。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "exact_keyword",
+        "harvest_maturity"
+      ]
+    },
+    {
+      "query_id": "RAG2_0028",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "水稻 鹽水溶液 水選法 稻種 選種",
+      "source_doc": "有機水稻栽培管理技術.pdf",
+      "target_image_id": "gFilTqsquh_image_0004",
+      "ground_truth": [
+        {
+          "image_id": "gFilTqsquh_image_0004",
+          "relevance_score": 3,
+          "reason": "現場展示利用鹽水比重進行水稻種子水選法汰除不良漂浮種子。"
+        }
+      ],
+      "user_question": "有機水稻育苗前用鹽水選種（水選法）實際操作畫面長什麼樣？",
+      "rag_context_summary": "Text-RAG 已介紹鹽水選種比重原理以確保秧苗整齊度，需搭配實作影像。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "exact_keyword",
+        "seed_selection"
+      ]
+    },
+    {
+      "query_id": "RAG2_0029",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "水稻 紋枯病 稻叢基部 虎斑狀病徵 菌核",
+      "source_doc": "有機水稻栽培管理技術.pdf",
+      "target_image_id": "gFilTqsquh_image_0034",
+      "ground_truth": [
+        {
+          "image_id": "gFilTqsquh_image_0034",
+          "relevance_score": 3,
+          "reason": "同頁並陳紋枯病漂浮水面的菌核殘渣感染源與稻叢基部典型虎斑狀病徵。"
+        }
+      ],
+      "user_question": "水田水面漂浮褐色小菌核，而且稻叢基部有像老虎花紋的斑點，是水稻紋枯病嗎？",
+      "rag_context_summary": "Text-RAG 已說明紋枯病菌核殘存水面並侵染葉鞘機制，需提供虎斑狀病徵對照圖。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "exact_keyword",
+        "disease_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0030",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "水稻 瘤野螟 捲葉取食 成蟲 危害狀",
+      "source_doc": "有機水稻栽培管理技術.pdf",
+      "target_image_id": "gFilTqsquh_image_0038",
+      "ground_truth": [
+        {
+          "image_id": "gFilTqsquh_image_0038",
+          "relevance_score": 3,
+          "reason": "四格完整包含瘤野螟幼蟲藏匿葉中、捲葉取食危害狀、田間白葉外觀及成蟲。"
+        }
+      ],
+      "user_question": "水稻葉片被捲起來啃得白白的，那是瘤野螟（稻縱捲葉蟲）嗎？有完整生活史圖嗎？",
+      "rag_context_summary": "Text-RAG 已描述瘤野螟吐絲縱捲葉片行為，需提供幼蟲、捲葉危害與成蟲四格圖。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "exact_keyword",
+        "pest_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0031",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "水稻窒息病 下位葉 鐵銹色斑點 排乾淺水灌溉",
+      "source_doc": "有機水稻栽培管理技術.pdf",
+      "target_image_id": "gFilTqsquh_image_0015",
+      "ground_truth": [
+        {
+          "image_id": "gFilTqsquh_image_0015",
+          "relevance_score": 3,
+          "reason": "實景呈現水稻發生窒息病時稻株生育停滯與下位葉鐵銹色斑點特徵。"
+        }
+      ],
+      "user_question": "水稻因為有機肥沒腐熟或連作積水發生「窒息病」時，葉子會出現什麼鐵銹色症狀？",
+      "rag_context_summary": "Text-RAG 已說明有機質厭氧分解產生毒害及立即排水處理法，需提供窒息病葉照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "exact_keyword",
+        "physiological_disorder"
+      ]
+    },
+    {
+      "query_id": "RAG2_0032",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "魚菜共生 虹吸裝置 組件 虹吸作用",
+      "source_doc": "魚菜共生系統原理與方法.pdf",
+      "target_image_id": "Wh13bSpYJn_image_0015",
+      "ground_truth": [
+        {
+          "image_id": "Wh13bSpYJn_image_0015",
+          "relevance_score": 3,
+          "reason": "展示魚菜共生潮汐型植床核心元件「鐘型虹吸管組件」之結構零件。"
+        },
+        {
+          "image_id": "Wh13bSpYJn_image_0016",
+          "relevance_score": 2,
+          "reason": "實際安裝於植床中的虹吸裝置"
+        },
+        {
+          "image_id": "Wh13bSpYJn_image_0019",
+          "relevance_score": 2,
+          "reason": "虹吸運作排水原理圖"
+        }
+      ],
+      "user_question": "魚菜共生潮汐系統怎麼自動重複淹水又排水？手冊裡有虹吸管組件構造圖嗎？",
+      "rag_context_summary": "Text-RAG 已說明潮汐床透過虹吸周期讓根系間歇透氣，需補上虹吸管拆解零件圖。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "exact_keyword",
+        "hardware"
+      ]
+    },
+    {
+      "query_id": "RAG2_0033",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "魚菜共生 深水栽培系統 DWC 浮筏 保麗龍定植板",
+      "source_doc": "魚菜共生系統原理與方法.pdf",
+      "target_image_id": "Wh13bSpYJn_image_0009",
+      "ground_truth": [
+        {
+          "image_id": "Wh13bSpYJn_image_0009",
+          "relevance_score": 3,
+          "reason": "圖示深水栽培（DWC）系統結構，並可搭配水槽防水布與保麗龍定植板說明。"
+        },
+        {
+          "image_id": "Wh13bSpYJn_image_0012",
+          "relevance_score": 2,
+          "reason": "DWC系統栽培槽鋪設防水布實體"
+        },
+        {
+          "image_id": "Wh13bSpYJn_image_0013",
+          "relevance_score": 2,
+          "reason": "保麗龍浮筏定植板"
+        }
+      ],
+      "user_question": "魚菜共生裡適合種大量葉菜類的深水栽培系統（DWC）架構長怎樣？",
+      "rag_context_summary": "Text-RAG 已比較潮汐型、DWC與FAD系統優缺點，需搭配DWC架構示意圖。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "exact_keyword",
+        "system_diagram"
+      ]
+    },
+    {
+      "query_id": "RAG2_0034",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "魚菜共生 水質試劑 亞硝酸 硝酸 氨",
+      "source_doc": "魚菜共生系統原理與方法.pdf",
+      "target_image_id": "Wh13bSpYJn_image_0023",
+      "ground_truth": [
+        {
+          "image_id": "Wh13bSpYJn_image_0023",
+          "relevance_score": 3,
+          "reason": "圖示魚菜共生日常養殖水質檢測之亞硝酸、硝酸與氨氮化學比色試劑。"
+        }
+      ],
+      "user_question": "魚菜共生系統養魚前硝化循環是否建立，是用哪種比色試劑測氨和亞硝酸？",
+      "rag_context_summary": "Text-RAG 已強調監測水體氨與亞硝酸濃度的關鍵性，需提供實測水質試劑圖。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "exact_keyword",
+        "water_quality"
+      ]
+    },
+    {
+      "query_id": "RAG2_0035",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "丹參 青枯病 地下根系剖開 內部褐化腐爛",
+      "source_doc": "丹參病蟲害圖說.pdf",
+      "target_image_id": "bfEo6aZMJ3_image_0014",
+      "ground_truth": [
+        {
+          "image_id": "bfEo6aZMJ3_image_0014",
+          "relevance_score": 3,
+          "reason": "清晰呈現丹參罹患青枯病後將肥大紅根縱剖所見的維管束內部褐化腐爛病徵。"
+        }
+      ],
+      "user_question": "丹參突然軟垂萎凋，把地下藥用紅根切開看裡面褐化爛掉是不是青枯病？",
+      "rag_context_summary": "Text-RAG 已紀錄丹參青枯病危害特徵，需補上地下根系剖開內腐寫真作為現場判斷基準。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "exact_keyword",
+        "disease_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0036",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "丹參 菌核病 枯萎葉柄 黑色堅硬菌核",
+      "source_doc": "丹參病蟲害圖說.pdf",
+      "target_image_id": "bfEo6aZMJ3_image_0019",
+      "ground_truth": [
+        {
+          "image_id": "bfEo6aZMJ3_image_0019",
+          "relevance_score": 3,
+          "reason": "展示丹參菌核病於枯萎葉柄與植株基部形成的白色菌絲與黑色堅硬菌核。"
+        }
+      ],
+      "user_question": "在丹參爛掉的葉柄基部發現像老鼠屎一樣黑黑硬硬的顆粒，這是丹參菌核病嗎？",
+      "rag_context_summary": "Text-RAG 已說明菌核於冬季低溫高濕期易發病並殘存於土壤，需補上菌核寫真。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "exact_keyword",
+        "disease_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0037",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "丹參 栗鱗斑猿金花蟲 孔洞缺刻 條狀食痕",
+      "source_doc": "丹參病蟲害圖說.pdf",
+      "target_image_id": "bfEo6aZMJ3_image_0033",
+      "ground_truth": [
+        {
+          "image_id": "bfEo6aZMJ3_image_0033",
+          "relevance_score": 3,
+          "reason": "呈現栗鱗斑猿金花蟲成蟲及其啃食丹參幼苗葉片造成的孔洞缺刻與條狀食痕。"
+        }
+      ],
+      "user_question": "丹參幼苗葉片被咬得一孔一孔又有條狀痕跡，但蟲體土色看不太出來，那是金花蟲嗎？",
+      "rag_context_summary": "Text-RAG 已提到栗鱗斑猿金花蟲體色與土壤相近極難察覺，需提供蟲體與食痕實拍。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "exact_keyword",
+        "pest_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0038",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "加強型水平棚架網室 16目 24目 32目 平織網 網孔",
+      "source_doc": "加強型蔬果水平棚架網室搭建要點.pdf",
+      "target_image_id": "wr3hoLgUZh_image_0012",
+      "ground_truth": [
+        {
+          "image_id": "wr3hoLgUZh_image_0012",
+          "relevance_score": 3,
+          "reason": "圖11在0.1英吋刻度尺旁並列16目、24目和32目平織防蟲網，便於直觀選材。"
+        }
+      ],
+      "user_question": "搭加強型水平網室要挑16目、24目還是32目平織網？有刻度尺對比的樣品照片嗎？",
+      "rag_context_summary": "Text-RAG 已比較不同網目透風性與害蟲阻隔能力，需附上圖11平織網刻度實拍照。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "exact_keyword",
+        "hardware_spec"
+      ]
+    },
+    {
+      "query_id": "RAG2_0039",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "加強型網室 管帽 8個鋼索夾孔 錏管接頭",
+      "source_doc": "加強型蔬果水平棚架網室搭建要點.pdf",
+      "target_image_id": "wr3hoLgUZh_image_0010",
+      "ground_truth": [
+        {
+          "image_id": "wr3hoLgUZh_image_0010",
+          "relevance_score": 3,
+          "reason": "圖9詳細拍攝專用於加強型網室立柱頂端、帶有8個鋼索夾孔的專利管帽構造。"
+        }
+      ],
+      "user_question": "加強型水平網室立柱頂端拉經緯鋼索用的「八孔管帽」長什麼樣子？",
+      "rag_context_summary": "Text-RAG 已提及以專用管帽結合螺絲鎖固可避免結構滑脫，需提供圖9零件照。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "exact_keyword",
+        "hardware"
+      ]
+    },
+    {
+      "query_id": "RAG2_0040",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "稻殼灰炭 700度 限氧燒製 稻殼燻炭 300度",
+      "source_doc": "生物炭於短期作物田間應用技術.pdf",
+      "target_image_id": "ttV6pKxDLX_image_0006",
+      "ground_truth": [
+        {
+          "image_id": "ttV6pKxDLX_image_0006",
+          "relevance_score": 3,
+          "reason": "圖3展示經700℃高溫限氧燒製之稻殼灰炭外觀產物。"
+        },
+        {
+          "image_id": "ttV6pKxDLX_image_0007",
+          "relevance_score": 2,
+          "reason": "圖4呈現300℃以下低溫燻燒之稻殼燻炭對照"
+        }
+      ],
+      "user_question": "農改場說700℃燒製的「稻殼灰炭」跟300℃「稻殼燻炭」在外觀和製程上有什麼不同？",
+      "rag_context_summary": "Text-RAG 已比較不同裂解溫度下生物炭孔隙度與pH特性，需附上兩種稻殼炭實照。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "exact_keyword",
+        "material_spec"
+      ]
+    },
+    {
+      "query_id": "RAG2_0041",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "東港 鹽化土壤 表土鹽斑 紅豆 生物炭",
+      "source_doc": "生物炭於短期作物田間應用技術.pdf",
+      "target_image_id": "ttV6pKxDLX_image_0009",
+      "ground_truth": [
+        {
+          "image_id": "ttV6pKxDLX_image_0009",
+          "relevance_score": 3,
+          "reason": "圖6實拍東港地區紅豆試驗田因蒸發量大於灌溉水而在表土形成白色鹽斑的現象。"
+        }
+      ],
+      "user_question": "屏東東港種紅豆表土容易返鹽出現白色鹽斑，試驗報告裡有現場鹽化照片嗎？",
+      "rag_context_summary": "Text-RAG 已說明生物炭改良鹽漬化土壤的保水降鹽機理，需搭配對照田表土鹽斑照片。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "exact_keyword",
+        "soil_salinity"
+      ]
+    },
+    {
+      "query_id": "RAG2_0042",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "仙草 嗜菊短頭脊沫蟬 若蟲 白色泡沫",
+      "source_doc": "仙草病蟲害防治安全生產技術.pdf",
+      "target_image_id": "1iVVB1gAQq_image_0012",
+      "ground_truth": [
+        {
+          "image_id": "1iVVB1gAQq_image_0012",
+          "relevance_score": 3,
+          "reason": "圖15特寫仙草莖葉上「嗜菊短頭脊沫蟬」若蟲及其分泌包覆自身的白色泡沫。"
+        }
+      ],
+      "user_question": "仙草枝條上常出現一團團白白的口水泡，裡面藏著若蟲，這叫什麼蟲？有圖鑑照片嗎？",
+      "rag_context_summary": "Text-RAG 已指出嗜菊短頭脊沫蟬偏好高溫陰濕環境刺吸汁液，需呈現泡沫與蟲體照片。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "exact_keyword",
+        "pest_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0043",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "仙草 南方根瘤線蟲 雜草根系 結瘤 健康穴盤苗",
+      "source_doc": "仙草病蟲害防治安全生產技術.pdf",
+      "target_image_id": "1iVVB1gAQq_image_0002",
+      "ground_truth": [
+        {
+          "image_id": "1iVVB1gAQq_image_0002",
+          "relevance_score": 3,
+          "reason": "圖3教導育苗期間拔除田區雜草檢視根系是否有根瘤線蟲結瘤，以判斷育苗田風險。"
+        },
+        {
+          "image_id": "1iVVB1gAQq_image_0000",
+          "relevance_score": 2,
+          "reason": "圖1 仙草遭受根瘤線蟲危害地上部失水黃化"
+        }
+      ],
+      "user_question": "仙草育苗怎麼檢查田裡有沒有根瘤線蟲？書上說要先拔雜草看根部結瘤，有照片嗎？",
+      "rag_context_summary": "Text-RAG 已說明連作仙草田線蟲檢視流程與水稻輪作替代方案，需補圖3田間診斷照片。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "exact_keyword",
+        "diagnostic"
+      ]
+    },
+    {
+      "query_id": "RAG2_0044",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "水稻 褐飛蝨 成蟲 若蟲 蝨燒",
+      "source_doc": "水稻主要病蟲害整合性管理(IPM).pdf",
+      "target_image_id": "DgKQkCokZr_image_0013",
+      "ground_truth": [
+        {
+          "image_id": "DgKQkCokZr_image_0013",
+          "relevance_score": 3,
+          "reason": "圖十六呈現稻田受褐飛蝨群聚刺吸造成大片枯黃倒伏「蝨燒」的典型災情。"
+        },
+        {
+          "image_id": "DgKQkCokZr_image_0012",
+          "relevance_score": 2,
+          "reason": "圖十四 褐飛蝨成蟲微距辨識"
+        },
+        {
+          "image_id": "DgKQkCokZr_image_0014",
+          "relevance_score": 2,
+          "reason": "圖十五 褐飛蝨若蟲微距"
+        }
+      ],
+      "user_question": "稻田抽穗後突然一塊一塊焦枯倒伏叫「蝨燒」，那是褐飛蝨危害嗎？有實拍照嗎？",
+      "rag_context_summary": "Text-RAG 已說明褐飛蝨從稻叢基部刺吸汁液的特性，需提供田間蝨燒景觀與蟲體照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "exact_keyword",
+        "pest_damage"
+      ]
+    },
+    {
+      "query_id": "RAG2_0045",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "水稻 穗頸稻熱病 白穗 葉稻熱病 紡錘形病斑",
+      "source_doc": "水稻主要病蟲害整合性管理(IPM).pdf",
+      "target_image_id": "DgKQkCokZr_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "DgKQkCokZr_image_0001",
+          "relevance_score": 3,
+          "reason": "圖三展示穗頸罹患稻熱病切斷養分輸送導致整穗空穀泛白的「白穗」病徵。"
+        },
+        {
+          "image_id": "DgKQkCokZr_image_0002",
+          "relevance_score": 2,
+          "reason": "圖二 葉稻熱病典型紡錘形病斑"
+        }
+      ],
+      "user_question": "水稻抽穗後穗頸變黑導致穀粒不充實變成整串白穗，穗頸稻熱病和葉斑特徵有圖嗎？",
+      "rag_context_summary": "Text-RAG 已說明應在抽穗前預防性施藥及檢視田邊秧砧，需附上白穗與紡錘斑照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "exact_keyword",
+        "disease_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0046",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "圖1 無線通訊感測系統架構 圖7 雲端資料收集分析管理系統架構",
+      "source_doc": "結合雲端服務平台之溫室無線通訊感測系統開發.pdf",
+      "target_image_id": "4wlUuxFmaH_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "4wlUuxFmaH_image_0001",
+          "relevance_score": 3,
+          "reason": "圖1完整繪製溫室節點端感測器經無線傳輸至主機與雲端伺服器的系統拓樸架構。"
+        },
+        {
+          "image_id": "4wlUuxFmaH_image_0009",
+          "relevance_score": 2,
+          "reason": "圖7 雲端資料收集分析管理系統架構"
+        }
+      ],
+      "user_question": "想建置智慧溫室感測器並傳上雲端平台，無線通訊跟雲端資料蒐集架構圖長什麼樣？",
+      "rag_context_summary": "Text-RAG 已說明本系統整合多組類比/數位訊號擷取模組與網路架構，需附上架構圖。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "exact_keyword",
+        "iot_architecture"
+      ]
+    },
+    {
+      "query_id": "RAG2_0047",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "圖11 感測資料歷史曲線圖 土壤EC 葉片溫度 PPFD CO2",
+      "source_doc": "結合雲端服務平台之溫室無線通訊感測系統開發.pdf",
+      "target_image_id": "4wlUuxFmaH_image_0012",
+      "ground_truth": [
+        {
+          "image_id": "4wlUuxFmaH_image_0012",
+          "relevance_score": 3,
+          "reason": "圖11彙整八項環境與土壤監測指標（RH、VWC、葉溫、EC、土溫、氣溫、CO2、PPFD）之歷史趨勢曲線。"
+        }
+      ],
+      "user_question": "雲端溫室系統裡面同時畫出土壤EC、CO2濃度與PPFD光量子通量的歷史曲線圖是哪一張？",
+      "rag_context_summary": "Text-RAG 已說明平台支持多參數時間序列分析與圖表匯出，需呈現圖11八圖組曲線。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "exact_keyword",
+        "iot_chart"
+      ]
+    },
+    {
+      "query_id": "RAG2_0048",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "枯草桿菌KHY8 芒果炭疽病菌 稻熱病菌 芒果黑斑病菌 抗生活性",
+      "source_doc": "應用枯草桿菌KHY8菌株防治芒果重要病害.pdf",
+      "target_image_id": "k0x5glnUKN_image_0007",
+      "ground_truth": [
+        {
+          "image_id": "k0x5glnUKN_image_0007",
+          "relevance_score": 3,
+          "reason": "圖1實拍對峙培養皿結果，驗證KHY8菌株對芒果炭疽病、水稻稻熱病與芒果黑斑病菌均具明顯抑菌圈。"
+        },
+        {
+          "image_id": "k0x5glnUKN_image_0002",
+          "relevance_score": 2,
+          "reason": "雙重驗證三病害對峙培養組圖"
+        }
+      ],
+      "user_question": "枯草桿菌KHY8在培養皿上對抗芒果炭疽病、黑斑病跟水稻稻熱病的抑菌對峙圖在哪？",
+      "rag_context_summary": "Text-RAG 已描述KHY8產生的抗生物質抑制孢子發芽效果，需附上實驗室對峙平板證據。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "exact_keyword",
+        "lab_bioassay"
+      ]
+    },
+    {
+      "query_id": "RAG2_0049",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "枯草桿菌KHY8液劑 玉井區 芒果園 田間防治 對照組",
+      "source_doc": "應用枯草桿菌KHY8菌株防治芒果重要病害.pdf",
+      "target_image_id": "k0x5glnUKN_image_0008",
+      "ground_truth": [
+        {
+          "image_id": "k0x5glnUKN_image_0008",
+          "relevance_score": 3,
+          "reason": "圖4呈現臺南市玉井區芒果園施用KHY8液劑處理組與未處理對照組之病斑表現差異。"
+        }
+      ],
+      "user_question": "枯草桿菌KHY8實際噴在台南玉井芒果園的田間試驗果實比較照片有嗎？",
+      "rag_context_summary": "Text-RAG 已指出田間套袋前噴施KHY8能大幅降低黑斑病與炭疽病率，需提供現場果品比較圖。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "exact_keyword",
+        "field_trial"
+      ]
+    },
+    {
+      "query_id": "RAG2_0050",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "青蔥 甜菜夜蛾 波長300-400nm 燈光誘集成蟲",
+      "source_doc": "青蔥甜菜夜蛾綜合防治.pdf",
+      "target_image_id": "hKR8PRAB8Z_image_0006",
+      "ground_truth": [
+        {
+          "image_id": "hKR8PRAB8Z_image_0006",
+          "relevance_score": 3,
+          "reason": "實拍青蔥田架設波長300~400nm紫外光誘導燈於夜間誘捕甜菜夜蛾成蟲情形。"
+        }
+      ],
+      "user_question": "防青蔥甜菜夜蛾的「波長300-400 nm」夜間誘蟲燈具田間架設照有嗎？",
+      "rag_context_summary": "Text-RAG 已介紹物理燈光誘殺搭配性費洛蒙之IPM步驟，需呈現現場燈具設置照。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "exact_keyword",
+        "ipm_physical"
+      ]
+    },
+    {
+      "query_id": "RAG2_0051",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "洛神葵 臺東6號 黑晶 乾燥加工流程 圖1",
+      "source_doc": "洛神葵‘臺東6號’黑晶乾燥加工技術.pdf",
+      "target_image_id": "Juv2MM627M_image_0002",
+      "ground_truth": [
+        {
+          "image_id": "Juv2MM627M_image_0002",
+          "relevance_score": 3,
+          "reason": "圖1為洛神葵「臺東6號-黑晶」從採收去籽、鹽水漂洗、60℃熱風乾燥到包裝之標準加工流程圖。"
+        }
+      ],
+      "user_question": "農改場開發的洛神葵「臺東6號-黑晶」完整乾燥加工流程圖可以給我看嗎？",
+      "rag_context_summary": "Text-RAG 已列舉1%鹽水浸泡1分鐘與60℃乾燥關鍵參數，需呈現全流程示意圖。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "exact_keyword",
+        "flowchart"
+      ]
+    },
+    {
+      "query_id": "RAG2_0052",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "紅龍果 肉質莖 日燒傷害 0級 5級 分級標準",
+      "source_doc": "遮光處理對防範紅龍果肉質莖日燒傷害之研究.pdf",
+      "target_image_id": "OXYvWXKqGa_image_0005",
+      "ground_truth": [
+        {
+          "image_id": "OXYvWXKqGa_image_0005",
+          "relevance_score": 3,
+          "reason": "Level 3為紅龍果肉質莖日燒傷害6級分級量尺中段典型受害影像，可搭配0級與5級對比。"
+        },
+        {
+          "image_id": "OXYvWXKqGa_image_0008",
+          "relevance_score": 2,
+          "reason": "Level 0 正常無日燒肉質莖對照"
+        },
+        {
+          "image_id": "OXYvWXKqGa_image_0009",
+          "relevance_score": 2,
+          "reason": "Level 5 最嚴重壞疽日燒枝條對照"
+        }
+      ],
+      "user_question": "紅龍果枝條太陽曬傷（日燒傷害）從0級正常到3級、5級的嚴重度分級照片在哪？",
+      "rag_context_summary": "Text-RAG 已定義日燒率計算與六級外觀評估規範，需附上實物分級照對比。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "exact_keyword",
+        "severity_scale"
+      ]
+    },
+    {
+      "query_id": "RAG2_0053",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "小米 露菌病 穗部 掃帚狀病徵 圖2",
+      "source_doc": "小米關鍵病蟲害整合管理模式建立.pdf",
+      "target_image_id": "UPYPvhqbFq_image_0000",
+      "ground_truth": [
+        {
+          "image_id": "UPYPvhqbFq_image_0000",
+          "relevance_score": 3,
+          "reason": "圖2呈現小米穗部感染露菌病後不正常叢生分蘗扭曲成的典型「掃帚狀」病徵。"
+        },
+        {
+          "image_id": "UPYPvhqbFq_image_0001",
+          "relevance_score": 2,
+          "reason": "圖1 葉片正面黃白條斑與葉背白色黴狀物"
+        }
+      ],
+      "user_question": "原住民小米園裡有時穗子會長出像掃把一樣畸形叢生的怪胎，是「小米露菌病」嗎？",
+      "rag_context_summary": "Text-RAG 已說明露菌病菌引發穗部增生變形及白黴特性，需提供掃帚狀畸形穗實拍照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "exact_keyword",
+        "disease_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0054",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "農用雷射驅鳥器 各部元件配置 太陽能板 掃射距離",
+      "source_doc": "農用雷射驅鳥器.pdf",
+      "target_image_id": "XbMCnI9yFR_image_0009",
+      "ground_truth": [
+        {
+          "image_id": "XbMCnI9yFR_image_0009",
+          "relevance_score": 3,
+          "reason": "清楚標註農用雷射驅鳥器主機各部光機電元件配置結構。"
+        },
+        {
+          "image_id": "XbMCnI9yFR_image_0001",
+          "relevance_score": 2,
+          "reason": "雷射驅鳥器於田間實際架設作業照"
+        }
+      ],
+      "user_question": "這台農用綠光雷射驅鳥器裡面的核心硬體各部元件配置長什麼樣？",
+      "rag_context_summary": "Text-RAG 已介紹綠色移動光點驅鳥機制與防鳥成效，需提供內部與外觀構造配置圖。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "exact_keyword",
+        "hardware"
+      ]
+    },
+    {
+      "query_id": "RAG2_0055",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "水稻田 雜草 畔茅 三行式水田除草機 乘坐式",
+      "source_doc": "水稻田常見雜草及其管理技術.pdf",
+      "target_image_id": "1ETk3iqwvv_image_0007",
+      "ground_truth": [
+        {
+          "image_id": "1ETk3iqwvv_image_0007",
+          "relevance_score": 3,
+          "reason": "專圖展示無農藥水田管理用的三行式水田除草機實機運作方式。"
+        },
+        {
+          "image_id": "1ETk3iqwvv_image_0006",
+          "relevance_score": 2,
+          "reason": "大面積適用之乘坐式水田除草機"
+        }
+      ],
+      "user_question": "有機稻田不噴除草劑的話，手推/三行式跟乘坐式水田除草機照片長怎樣？",
+      "rag_context_summary": "Text-RAG 已比較插秧後適時機械中耕除草對雜草壓制率，需提供除草機具圖片。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "exact_keyword",
+        "no_surrounding_text"
+      ]
+    },
+    {
+      "query_id": "RAG2_0056",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "蒜瓣 芽尖方向 影像辨識 形心 輪廓線 圖8",
+      "source_doc": "蒜瓣樣態影像辨識之研究.pdf",
+      "target_image_id": "8M9x2bL3gH_image_0006",
+      "ground_truth": [
+        {
+          "image_id": "8M9x2bL3gH_image_0006",
+          "relevance_score": 3,
+          "reason": "圖8呈現演算法成功標出蒜瓣形心與芽尖朝向向量之正確辨識影像。"
+        },
+        {
+          "image_id": "8M9x2bL3gH_image_0001",
+          "relevance_score": 2,
+          "reason": "圖6 標定形心位置影像"
+        }
+      ],
+      "user_question": "研究大蒜種植機自動定向時，「圖8 蒜瓣芽尖方向辨識正確圖像」辨識結果如何呈現？",
+      "rag_context_summary": "Text-RAG 已解釋結合輪廓矩形與形心距離判別芽尖的演算法步驟，需補上圖8結果圖。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "exact_keyword",
+        "computer_vision"
+      ]
+    },
+    {
+      "query_id": "RAG2_0057",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "溫室草莓 土壤水分 電導度感測器 水分及養分管理",
+      "source_doc": "智慧監控系統於溫室草莓栽培管理應用.pdf",
+      "target_image_id": "MUMthefkJK_image_0005",
+      "ground_truth": [
+        {
+          "image_id": "MUMthefkJK_image_0005",
+          "relevance_score": 3,
+          "reason": "圖6實拍插入溫室高架草莓介質槽中的土壤水分與EC電導度感測探針，協助精準肥培。"
+        }
+      ],
+      "user_question": "智慧草莓溫室裡插在栽培槽介質測量水分和電導度的感測器長怎樣？",
+      "rag_context_summary": "Text-RAG 已指出需整合高架介質含水率與EC數據連動養液系統，需附上感測器實拍。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "exact_keyword",
+        "iot_sensor"
+      ]
+    },
+    {
+      "query_id": "RAG2_0058",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "臺灣特色茶風味輪 2.0 消費者版 聞香套組",
+      "source_doc": "專屬臺灣特色茶與咖啡風味大解密－本場以科技開發感官新體驗.pdf",
+      "target_image_id": "JNXaZC3io9_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "JNXaZC3io9_image_0001",
+          "relevance_score": 3,
+          "reason": "圖1展示茶改場正式發表的臺灣特色茶風味輪2.0消費者版視覺圓盤圖。"
+        },
+        {
+          "image_id": "JNXaZC3io9_image_0004",
+          "relevance_score": 2,
+          "reason": "圖5 臺灣特色茶風味輪2.0聞香套組展示"
+        }
+      ],
+      "user_question": "茶葉改良場推出的「臺灣特色茶風味輪2.0」完整圖譜和聞香盒套件長什麼樣？",
+      "rag_context_summary": "Text-RAG 已整理花果香、烘焙香等感官詞彙分類架構，需直接呈現風味輪2.0圖卡。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "exact_keyword",
+        "no_surrounding_text"
+      ]
+    },
+    {
+      "query_id": "RAG2_0059",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "甘藷苗插植機 分解圖 組合圖 附掛式曳引機",
+      "source_doc": "曳引機附掛式甘藷苗插植機之研製.pdf",
+      "target_image_id": "5mdxmUTD7w_image_0000",
+      "ground_truth": [
+        {
+          "image_id": "5mdxmUTD7w_image_0000",
+          "relevance_score": 3,
+          "reason": "圖1同時呈現甘藷苗插植機之工程分解圖、組合圖與實機附掛於曳引機作業照。"
+        }
+      ],
+      "user_question": "拖拉機（曳引機）後面附掛的甘藷苗插植機詳細機械構造分解與組裝圖在哪裡？",
+      "rag_context_summary": "Text-RAG 已說明開溝、分苗插植及鎮壓輪連動結構，需呈現圖1機械工程分解圖。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "exact_keyword",
+        "machinery"
+      ]
+    },
+    {
+      "query_id": "RAG2_0060",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "蝴蝶蘭 智慧農業開發系統 手機LINE灌溉通知 即時資料",
+      "source_doc": "物聯網在蝴蝶蘭智慧底部灌溉栽培之應用.pdf",
+      "target_image_id": "ZEVy96QcoU_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "ZEVy96QcoU_image_0003",
+          "relevance_score": 3,
+          "reason": "圖3同屏展示智慧農業控制平台的電腦即時濕度曲線介面以及手機LINE自動推播灌溉通知。"
+        }
+      ],
+      "user_question": "這套蝴蝶蘭物聯網灌溉系統怎麼在電腦看即時資料跟用手機LINE接收澆水通知？",
+      "rag_context_summary": "Text-RAG 已描述程式積木設定水苔含水量門檻後自動觸發電磁閥，需提供系統UI圖。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "exact_keyword",
+        "iot_ui"
+      ]
+    },
+    {
+      "query_id": "RAG2_0061",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "水蜜桃 吸果夜蛾 口喙型態 硬棘口喙 軟棘口喙",
+      "source_doc": "水蜜桃吸果夜蛾種類調查及防治初探.pdf",
+      "target_image_id": "oI0CXeMnb5_image_0002",
+      "ground_truth": [
+        {
+          "image_id": "oI0CXeMnb5_image_0002",
+          "relevance_score": 3,
+          "reason": "圖3顯微對比綠斑枯葉裳蛾等硬棘口喙與藍條裳蛾軟棘口喙（含撕裂鉤與倒鉤）之精密構造差異。"
+        }
+      ],
+      "user_question": "造成水蜜桃採前腐爛的「硬棘型」跟「軟棘型」吸果夜蛾，牠們口喙顯微構造怎麼區分？",
+      "rag_context_summary": "Text-RAG 已解析一次穿刺果皮與二次取食蟲種之口器功能差異，需附上圖3顯微對照板。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "exact_keyword",
+        "microscopy"
+      ]
+    },
+    {
+      "query_id": "RAG2_0062",
+      "difficulty_level": 1,
+      "level_name": "level1_exact_keyword",
+      "query": "UAV 無人機 多光譜 標準植生指數 NDVI 不同氮肥施肥等級",
+      "source_doc": "無人飛行載具應用於水稻田區管理之展望.pdf",
+      "target_image_id": "UYiZln63Rq_image_0000",
+      "ground_truth": [
+        {
+          "image_id": "UYiZln63Rq_image_0000",
+          "relevance_score": 3,
+          "reason": "圖1清楚展示無人機多光譜空拍不同氮肥施用量（N1~N4：70~280kg/ha）水稻田之NDVI植生指數分級圖。"
+        }
+      ],
+      "user_question": "空拍機多光譜拍攝水稻田，要怎麼從「標準植生指數圖」看出每公頃氮肥施得夠不夠？",
+      "rag_context_summary": "Text-RAG 已指出N1~N4不同施氮水準反映於植被光譜反射與植體氮含量，需補圖1對比。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "exact_keyword",
+        "remote_sensing"
+      ]
+    },
+    {
+      "query_id": "RAG2_0063",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "設施番茄太晚太高不易採收 如何斜向牽引壓低結果位置",
+      "source_doc": "小果番茄設施栽培及健康管理技術.pdf",
+      "target_image_id": "OjqgeaQACA_image_0018",
+      "ground_truth": [
+        {
+          "image_id": "OjqgeaQACA_image_0018",
+          "relevance_score": 3,
+          "reason": "同時含雙幹整枝（留第一花序下側芽）與斜向誘引降低結果部位、延長採收期的作業示範圖。"
+        }
+      ],
+      "user_question": "溫室小果番茄才結六七串花就長到棚架頂端採不到，農改場有教怎麼斜著拉枝把植株壓低嗎？",
+      "rag_context_summary": "Text-RAG 已提供30~45度斜向誘引與雙幹整枝文字步驟，需搭配圖示讓農民看懂綁縛角度。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "missing_figure_title"
+      ]
+    },
+    {
+      "query_id": "RAG2_0064",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "長期不淋雨導致溫室表土鹽分累積泛白 淹水洗鹽改善作法",
+      "source_doc": "小果番茄設施栽培及健康管理技術.pdf",
+      "target_image_id": "OjqgeaQACA_image_0045",
+      "ground_truth": [
+        {
+          "image_id": "OjqgeaQACA_image_0045",
+          "relevance_score": 3,
+          "reason": "實景展示設施番茄園區土壤表面鹽害過度累積後灌水浸洗並攪動洗鹽的作業流程。"
+        },
+        {
+          "image_id": "OjqgeaQACA_image_0036",
+          "relevance_score": 2,
+          "reason": "土壤鹽類累積表面出現白色鹽斑的前因照"
+        }
+      ],
+      "user_question": "溫室蓋住沒淋到雨，土面越來越死鹹泛白，把園子灌滿水攪動洗鹽要做到什麼程度？",
+      "rag_context_summary": "Text-RAG 已講解毛細管上移致鹽分蓄積原理與洗鹽換水要領，需附田間淹水洗鹽示意圖。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "soil_remediation"
+      ]
+    },
+    {
+      "query_id": "RAG2_0065",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "小果番茄從綠到全紅何時摘最耐放 幾分熟採收標準",
+      "source_doc": "小果番茄設施栽培及健康管理技術.pdf",
+      "target_image_id": "OjqgeaQACA_image_0033",
+      "ground_truth": [
+        {
+          "image_id": "OjqgeaQACA_image_0033",
+          "relevance_score": 3,
+          "reason": "並排顯示10分熟至5分熟小果番茄色澤對照，說明設施栽培以8~9分熟採收為佳。"
+        }
+      ],
+      "user_question": "採收小果番茄寄宅配怕壓爛或還沒紅就不甜，五分熟到十分熟到底幾分熟顏色長怎樣？",
+      "rag_context_summary": "Text-RAG 已建議選8~9分熟連萼片摘下以兼顧糖度與櫥架壽命，需提供成熟度色卡對照。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "semantic_qa",
+        "missing_figure_title"
+      ]
+    },
+    {
+      "query_id": "RAG2_0066",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "番茄葉片背部長白色粉塵狀黴菌 高溫多濕防治",
+      "source_doc": "小果番茄設施栽培及健康管理技術.pdf",
+      "target_image_id": "OjqgeaQACA_image_0062",
+      "ground_truth": [
+        {
+          "image_id": "OjqgeaQACA_image_0062",
+          "relevance_score": 3,
+          "reason": "呈現番茄白粉病菌絲與分生孢子於葉表產生的白色粉狀斑特徵。"
+        },
+        {
+          "image_id": "OjqgeaQACA_image_0055",
+          "relevance_score": 2,
+          "reason": "葉表呈現黃斑而葉背生黴之番茄葉黴病鑑別"
+        }
+      ],
+      "user_question": "設施番茄葉面像是灑了一層白麵粉一樣白白的，是什麼真菌病害？看圖能認嗎？",
+      "rag_context_summary": "Text-RAG 已區分白粉病與葉黴病發病溼度條件並介紹亞磷酸誘導抗病，需附上白粉病症狀。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "semantic_qa",
+        "disease_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0067",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "洋香瓜留果太早掉在地上腐爛 如何用繩索掛勾把瓜吊起來維持水平",
+      "source_doc": "設施洋香瓜健康管理技術.pdf",
+      "target_image_id": "lU6Tcmmvrl_image_0027",
+      "ground_truth": [
+        {
+          "image_id": "lU6Tcmmvrl_image_0027",
+          "relevance_score": 3,
+          "reason": "三圖展示以簡易掛勾與繩索吊掛洋香瓜並維持留果蔓略呈水平狀的實務做法及網紋初現特徵。"
+        }
+      ],
+      "user_question": "洋香瓜越長越重會垂到地上爛掉或果形歪掉，要用掛勾和繩子怎麼把結果蔓水平吊好？",
+      "rag_context_summary": "Text-RAG 已解釋保持結果枝水平與吊瓜避免接觸土面濕氣的重要，需配上實際吊瓜綁法圖。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "missing_figure_title"
+      ]
+    },
+    {
+      "query_id": "RAG2_0068",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "洋香瓜果實生長勢好不好怎麼從上方葉片大小看 鐵尺量葉寬30公分",
+      "source_doc": "設施洋香瓜健康管理技術.pdf",
+      "target_image_id": "lU6Tcmmvrl_image_0040",
+      "ground_truth": [
+        {
+          "image_id": "lU6Tcmmvrl_image_0040",
+          "relevance_score": 3,
+          "reason": "透過實測工具量測生長勢強健洋香瓜的完整波浪掌狀大葉（葉寬逾30公分）以判別營養狀態。"
+        },
+        {
+          "image_id": "lU6Tcmmvrl_image_0041",
+          "relevance_score": 2,
+          "reason": "對照葉小且缺刻深的生長勢不良植株"
+        }
+      ],
+      "user_question": "有經驗的瓜農說看葉子就知道養分夠不夠，健康洋香瓜上位葉到底有多寬大？",
+      "rag_context_summary": "Text-RAG 已描述果實如拳頭大時正常葉寬可超30公分而弱株葉小缺刻深，需現場對照照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "semantic_qa",
+        "plant_vigor"
+      ]
+    },
+    {
+      "query_id": "RAG2_0069",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "農民誤施未腐熟雞糞導致溫室銨態氮太高 產生氨氣毒害或肥傷萎軟",
+      "source_doc": "設施洋香瓜健康管理技術.pdf",
+      "target_image_id": "lU6Tcmmvrl_image_0058",
+      "ground_truth": [
+        {
+          "image_id": "lU6Tcmmvrl_image_0058",
+          "relevance_score": 3,
+          "reason": "說明氮肥與銨態氮過量抑制鉀鈣吸收進而令洋香瓜呈現典型葉緣缺鉀黃化枯焦癥狀。"
+        }
+      ],
+      "user_question": "肥料下太多氮肥反而讓洋香瓜老葉缺鉀葉緣黃掉？養分拮抗造成的葉片表現有圖嗎？",
+      "rag_context_summary": "Text-RAG 已闡明銨態氮拮抗鉀離子吸收造成的二次缺肥症，需補上洋香瓜過氮缺鉀葉照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "semantic_qa",
+        "nutrient_antagonism"
+      ]
+    },
+    {
+      "query_id": "RAG2_0070",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "洋香瓜禮盒怎麼剪梗修出T字形蒂頭跟分級包裝",
+      "source_doc": "設施洋香瓜健康管理技術.pdf",
+      "target_image_id": "lU6Tcmmvrl_image_0034",
+      "ground_truth": [
+        {
+          "image_id": "lU6Tcmmvrl_image_0034",
+          "relevance_score": 3,
+          "reason": "展示留果蔓修剪與果橫徑等寬的T字蒂頭質感造型以及高經濟效益雙果提箱禮盒包裝。"
+        },
+        {
+          "image_id": "lU6Tcmmvrl_image_0035",
+          "relevance_score": 2,
+          "reason": "採收後入籃切勿接觸地面與12公斤紙箱裝箱規格"
+        }
+      ],
+      "user_question": "高端禮盒洋香瓜為什麼都有漂亮對稱的T字果梗？送禮包裝要怎麼修整枝蔓？",
+      "rag_context_summary": "Text-RAG 已介紹修剪留果蔓與拭除切口汁液的禮盒分級標準，需附上T字梗與禮盒圖。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "postharvest"
+      ]
+    },
+    {
+      "query_id": "RAG2_0071",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "颱風天溫室四周沒封閉只有屋頂遮雨棚 為什麼整座棚架被風從下面掀飛抬起",
+      "source_doc": "溫網室搭建要點與抗風措施.pdf",
+      "target_image_id": "EDr1Zaysrm_image_0069",
+      "ground_truth": [
+        {
+          "image_id": "EDr1Zaysrm_image_0069",
+          "relevance_score": 3,
+          "reason": "圖6.3圖解強風灌入開放側壁或破損塑膠布後產生內部正壓，導致屋架由下往上抬舉的上揚力破壞。"
+        }
+      ],
+      "user_question": "只有搭頂部遮雨棚四周沒封起來，結果颱風來整排骨架像雨傘一樣被往上連根拔起是為什麼？",
+      "rag_context_summary": "Text-RAG 已解釋開放式遮雨棚氣流灌入產生內壓上揚力遠大於結構自重，需附圖6.3原理圖。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "semantic_qa",
+        "wind_physics"
+      ]
+    },
+    {
+      "query_id": "RAG2_0072",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "好幾棟溫室緊鄰蓋在一起或連棟數很多 為什麼下風處中間棟屋頂被風壓塌",
+      "source_doc": "溫網室搭建要點與抗風措施.pdf",
+      "target_image_id": "EDr1Zaysrm_image_0078",
+      "ground_truth": [
+        {
+          "image_id": "EDr1Zaysrm_image_0078",
+          "relevance_score": 3,
+          "reason": "圖7.7繪出強風越過多連棟溫室屋頂加速後於下風側柱高15~20倍處下壓形成下降氣流破壞的氣流線。"
+        },
+        {
+          "image_id": "EDr1Zaysrm_image_0079",
+          "relevance_score": 2,
+          "reason": "圖7.8 棟間廊道風道效應導致鄰棟受災分布"
+        },
+        {
+          "image_id": "EDr1Zaysrm_image_0066",
+          "relevance_score": 2,
+          "reason": "圖6.4 單棟屋面下降氣流壓陷實例"
+        }
+      ],
+      "user_question": "蓋好幾連棟溫室時，迎風面那棟沒倒反而後方中間棟屋頂凹下去，氣流是怎麼繞的？",
+      "rag_context_summary": "Text-RAG 已說明氣流翻越前棟爬升收束後於後方沉降重壓屋面的空氣力學機制，需附流場圖。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "semantic_qa",
+        "airflow_diagram"
+      ]
+    },
+    {
+      "query_id": "RAG2_0073",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "想加固現有錏管溫室抗風 如何在側面打螺旋地錨和屋頂加橫樑斜撐",
+      "source_doc": "溫網室搭建要點與抗風措施.pdf",
+      "target_image_id": "EDr1Zaysrm_image_0076",
+      "ground_truth": [
+        {
+          "image_id": "EDr1Zaysrm_image_0076",
+          "relevance_score": 3,
+          "reason": "圖7.4明確標註於支柱上方屋頂面高1/4處增設水平橫樑的抗風補強實作位置。"
+        },
+        {
+          "image_id": "EDr1Zaysrm_image_0074",
+          "relevance_score": 2,
+          "reason": "圖7.5 以30公尺區間加設10公尺斜撐防止山牆面骨牌倒伏"
+        },
+        {
+          "image_id": "EDr1Zaysrm_image_0044",
+          "relevance_score": 2,
+          "reason": "圖2.13 螺旋地錨搭配地上樑加固方式"
+        }
+      ],
+      "user_question": "舊有的錏管塑膠布溫室想自己做防颱補強，屋頂上方加裝橫樑和兩側螺旋樁怎麼施工位置？",
+      "rag_context_summary": "Text-RAG 已提出橫樑加於屋頂高1/4處與每30公尺設斜撐等抗風措施，需圖解安裝點位。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "structural_retrofit"
+      ]
+    },
+    {
+      "query_id": "RAG2_0074",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "馬達抽水扇經常過載燒毀 要怎麼看懂積熱電驛旋鈕調整跳脫電流",
+      "source_doc": "溫網室搭建要點與抗風措施.pdf",
+      "target_image_id": "EDr1Zaysrm_image_0027",
+      "ground_truth": [
+        {
+          "image_id": "EDr1Zaysrm_image_0027",
+          "relevance_score": 3,
+          "reason": "圖1.21示範如何根據額定電流中心標示與刻度旋鈕正確調整積熱電驛過電流跳脫設定值。"
+        },
+        {
+          "image_id": "EDr1Zaysrm_image_0026",
+          "relevance_score": 2,
+          "reason": "圖1.20 積熱電驛控制說明"
+        }
+      ],
+      "user_question": "溫室水牆通風馬達的積熱電驛常常跳電，旋鈕上的百分率跟電流安培刻度要怎麼調才準？",
+      "rag_context_summary": "Text-RAG 已解說額定電流1.15~1.4倍安全設定算法與中心標示乘法，需附面板調整示意。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "semantic_qa",
+        "electrical_control"
+      ]
+    },
+    {
+      "query_id": "RAG2_0075",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "溫室連作土壤裡充滿病原菌跟線蟲 不用農藥用熱蒸氣消毒土地怎麼做",
+      "source_doc": "非化學農藥植物保護技術.pdf",
+      "target_image_id": "RaIFMzsdct_image_0025",
+      "ground_truth": [
+        {
+          "image_id": "RaIFMzsdct_image_0025",
+          "relevance_score": 3,
+          "reason": "現場實拍於設施內覆蓋帆布管線施作高溫土壤蒸氣消毒冒出大量水蒸氣的作業畫面。"
+        }
+      ],
+      "user_question": "不想一直換土或灌殺線蟲農藥，聽說可以用高溫蒸氣幫溫室田土殺菌消毒，現場怎麼架管子？",
+      "rag_context_summary": "Text-RAG 已介紹物理熱處理對土壤病原與線蟲之滅絕效益，需輔以實際設施蒸氣消毒情景。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "non_chemical"
+      ]
+    },
+    {
+      "query_id": "RAG2_0076",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "田裡看到綠色毛毛蟲在吃蚜蟲 農友差點以為是菜蟲殺錯 它其實是益蟲食蚜蠅嗎",
+      "source_doc": "非化學農藥植物保護技術.pdf",
+      "target_image_id": "RaIFMzsdct_image_0042",
+      "ground_truth": [
+        {
+          "image_id": "RaIFMzsdct_image_0042",
+          "relevance_score": 3,
+          "reason": "展示甘藍葉片上捕食蚜蟲的食蚜蠅幼蟲型態，並教導避免與紋白蝶或小菜蛾幼蟲誤認。"
+        },
+        {
+          "image_id": "RaIFMzsdct_image_0040",
+          "relevance_score": 2,
+          "reason": "特寫食蚜蠅幼蟲捕食蚜蟲左右對照圖"
+        }
+      ],
+      "user_question": "高麗菜葉背有一隻綠綠沒腳、頭部尖尖一直探頭的蟲在啃蚜蟲，會不會其實是我要殺的小菜蛾？",
+      "rag_context_summary": "Text-RAG 已強調食蚜蠅幼蟲為肉食性天敵不會嚼食葉片，需附上高麗菜葉上捕食實體供辨識。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "semantic_qa",
+        "beneficial_insect"
+      ]
+    },
+    {
+      "query_id": "RAG2_0077",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "菜園大豆葉背上出現一顆顆腫脹發亮的黑色空殼 為什麼這是益蟲幫忙防治的證據",
+      "source_doc": "非化學農藥植物保護技術.pdf",
+      "target_image_id": "RaIFMzsdct_image_0046",
+      "ground_truth": [
+        {
+          "image_id": "RaIFMzsdct_image_0046",
+          "relevance_score": 3,
+          "reason": "呈現大豆葉背同時存在黃色正常蚜蟲與已被蚜繭蜂寄生膨大硬化成黑色的僵蚜與羽化空殼。"
+        },
+        {
+          "image_id": "RaIFMzsdct_image_0056",
+          "relevance_score": 2,
+          "reason": "近拍被蚜繭蜂寄生的金屬光澤圓滾僵蚜"
+        }
+      ],
+      "user_question": "原本長滿黃色蚜蟲的大豆葉背後，突然出現很多圓滾滾黑亮硬殼，這也是害蟲嗎還是天敵寄生？",
+      "rag_context_summary": "Text-RAG 已說明蚜繭蜂將卵產於蚜蟲體內發育造成「僵蚜」現象，需圖示黑化空殼供確認。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "semantic_qa",
+        "parasitoid"
+      ]
+    },
+    {
+      "query_id": "RAG2_0078",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "不想抓到沒用的益蟲 怎麼從瓢蟲和金花蟲的觸角與食性分辨誰是益蟲誰是害蟲",
+      "source_doc": "非化學農藥植物保護技術.pdf",
+      "target_image_id": "RaIFMzsdct_image_0031",
+      "ground_truth": [
+        {
+          "image_id": "RaIFMzsdct_image_0031",
+          "relevance_score": 3,
+          "reason": "對照瓢蟲幼蟲在蚜蟲堆捕食以及易混淆之植食性大黑星龜金花蟲/藍金花蟲長觸角特徵。"
+        },
+        {
+          "image_id": "RaIFMzsdct_image_0030",
+          "relevance_score": 2,
+          "reason": "大黑星龜金花蟲幼蟲群集啃食葉片特寫"
+        }
+      ],
+      "user_question": "有些甲蟲圓圓的長得很像瓢蟲，到底哪些會幫忙吃蚜蟲，哪些長觸角的反而是啃葉子的害蟲？",
+      "rag_context_summary": "Text-RAG 已點出金花蟲觸角明顯較長且取食造成葉洞的判別要領，需搭配形態對照圖。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "semantic_qa",
+        "lookalike_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0079",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "臺灣花生以前都是平畦人工種 現在機械化配合做畦規格改了多少",
+      "source_doc": "臺灣花生栽培技術及收穫調製.pdf",
+      "target_image_id": "YzZ15GgEp8_image_0017",
+      "ground_truth": [
+        {
+          "image_id": "YzZ15GgEp8_image_0017",
+          "relevance_score": 3,
+          "reason": "整理臺灣花生播種從傳統人工到作畦每畦種兩行一次完成開溝覆土的機械化演進歷程圖。"
+        },
+        {
+          "image_id": "YzZ15GgEp8_image_0022",
+          "relevance_score": 2,
+          "reason": "現代曳引機牽引機械播種現場"
+        },
+        {
+          "image_id": "YzZ15GgEp8_image_0053",
+          "relevance_score": 2,
+          "reason": "花生機械播種田間作業照"
+        }
+      ],
+      "user_question": "為配合排濕防病害和機械採收，臺灣落花生從以前平畦人工播種演變到作畦雙行機播差在哪？",
+      "rag_context_summary": "Text-RAG 已給出1982年起推廣100公分畦寬、行距30公分標準參數，需提供演進圖表。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "mechanization"
+      ]
+    },
+    {
+      "query_id": "RAG2_0080",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "花生播種後剛出土就從近土表莖基部爛掉倒下枯死 如何認出冠腐病黑霉菌",
+      "source_doc": "臺灣花生栽培技術及收穫調製.pdf",
+      "target_image_id": "YzZ15GgEp8_image_0029",
+      "ground_truth": [
+        {
+          "image_id": "YzZ15GgEp8_image_0029",
+          "relevance_score": 3,
+          "reason": "展現花生苗期感染冠腐病（黑霉病）導致根冠與下胚軸水浸腐爛、幼苗萎凋的典型徵狀。"
+        }
+      ],
+      "user_question": "剛播種發芽的花生小苗一塊塊枯掉缺株，土表根頸處發黑腐爛是不是所謂的「黑霉病」？",
+      "rag_context_summary": "Text-RAG 已建議發病田區播種前以殺菌劑拌種消毒，需附上幼苗期冠腐病實拍作為排查。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "semantic_qa",
+        "disease_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0081",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "花生秋天新葉越長越小叢生像掃帚 又有葉面黑褐斑塊 哪個是蟲媒病哪個是真菌病",
+      "source_doc": "臺灣花生栽培技術及收穫調製.pdf",
+      "target_image_id": "YzZ15GgEp8_image_0043",
+      "ground_truth": [
+        {
+          "image_id": "YzZ15GgEp8_image_0043",
+          "relevance_score": 3,
+          "reason": "同頁對比植物菌質體引起的花生簇葉病（新葉變小密生）與真菌性花生葉燒病（胡椒狀暗斑）。"
+        },
+        {
+          "image_id": "YzZ15GgEp8_image_0038",
+          "relevance_score": 2,
+          "reason": "四格對照根瘤線蟲與三種花生葉斑病/褐斑病/黑澀病"
+        }
+      ],
+      "user_question": "花生田有株葉子縮得小小的像發瘋，另一塊葉尖卻有黑褐色胡椒狀圓斑，怎麼分辨簇葉病跟葉燒病？",
+      "rag_context_summary": "Text-RAG 已解釋葉蟬傳播之簇葉病需撲滅媒介昆蟲、葉燒病好發幼株五週，需並列兩病照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "semantic_qa",
+        "differential_diagnosis"
+      ]
+    },
+    {
+      "query_id": "RAG2_0082",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "胡麻什麼時候割下來綁捆最剛好 種籽不會太生也不會爆開掉光光",
+      "source_doc": "胡麻栽培管理技術.pdf",
+      "target_image_id": "WGGmmN1Z9M_image_0014",
+      "ground_truth": [
+        {
+          "image_id": "WGGmmN1Z9M_image_0014",
+          "relevance_score": 3,
+          "reason": "清楚示範掰開胡麻中上節位蒴果確認內部種子由乳白色轉為黑色即達最佳收穫時機。"
+        },
+        {
+          "image_id": "WGGmmN1Z9M_image_0040",
+          "relevance_score": 2,
+          "reason": "胡麻人工割取後交叉立於田間後熟乾燥的作業畫面"
+        }
+      ],
+      "user_question": "黑胡麻植株變黃落葉了，但怕再等下去蒴果爆開掉粒、太早割籽粒又不飽，要怎麼檢查裡面才準？",
+      "rag_context_summary": "Text-RAG 已解釋臺南1號由下往上黃熟落葉順序，需圖示掰開蒴果檢視種皮轉黑的特寫。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "harvest_timing"
+      ]
+    },
+    {
+      "query_id": "RAG2_0083",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "休耕水田轉作黑胡麻 為什麼田間出現整片植株矮化枯萎 莖組織還有黑小點",
+      "source_doc": "胡麻栽培管理技術.pdf",
+      "target_image_id": "WGGmmN1Z9M_image_0029",
+      "ground_truth": [
+        {
+          "image_id": "WGGmmN1Z9M_image_0029",
+          "relevance_score": 3,
+          "reason": "四分格揭示胡麻田間整片黃枯死苗實景，並特寫被害莖組織表面與內部生成的黑色菌核/分生孢子器結構。"
+        }
+      ],
+      "user_question": "這塊黑胡麻田排水不好，很多株莖葉發黃提早乾枯，撥開枯莖看到密密麻麻的小黑點是什麼病？",
+      "rag_context_summary": "Text-RAG 已討論土傳真菌性莖腐病與低窪排水不良誘因，需提供田間至微距四圖對比。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "semantic_qa",
+        "missing_figure_title",
+        "visual_verified"
+      ]
+    },
+    {
+      "query_id": "RAG2_0084",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "胡麻種子非常細小 出土密密麻麻不處理長不大 何時要做間苗與施肥作畦",
+      "source_doc": "胡麻栽培管理技術.pdf",
+      "target_image_id": "WGGmmN1Z9M_image_0013",
+      "ground_truth": [
+        {
+          "image_id": "WGGmmN1Z9M_image_0013",
+          "relevance_score": 3,
+          "reason": "對照長至2~3對真葉約播種後14天進行胡麻幼苗間苗作業的田間適當株距樣貌。"
+        },
+        {
+          "image_id": "WGGmmN1Z9M_image_0011",
+          "relevance_score": 2,
+          "reason": "曳引機條播與作畦溝施作業對照"
+        }
+      ],
+      "user_question": "黑胡麻種子太細每次撒播出來都擠成一團，長出幾片真葉大約第幾天要進去拔掉多餘小苗？",
+      "rag_context_summary": "Text-RAG 已說明種子細小發芽密，須於第14天2~3對真葉期定苗，需提供間苗標準照。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "missing_figure_title"
+      ]
+    },
+    {
+      "query_id": "RAG2_0085",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "菱角水田如果水質優養化發臭溶氧太低怎麼辦 益生菌有幫助嗎",
+      "source_doc": "菱角友善栽培管理.pdf",
+      "target_image_id": "xg4c25IDRi_image_0014",
+      "ground_truth": [
+        {
+          "image_id": "xg4c25IDRi_image_0014",
+          "relevance_score": 3,
+          "reason": "圖12現場量測展示施用有益微生物後菱角田水溶氧量達1.8 mg/L且水質清澈的友善成效。"
+        }
+      ],
+      "user_question": "夏天菱角池水一直腐敗缺氧導致根系發黑腐爛，用有益微生物改善水質溶氧能維持在標準以上嗎？",
+      "rag_context_summary": "Text-RAG 已指出水溶氧大於1 mg/L為健康基準並減少菱角裂莢爛果，需實測數據照片佐證。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "water_quality"
+      ]
+    },
+    {
+      "query_id": "RAG2_0086",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "推行綠色保育菱角田 不用農藥真的能讓水雉回來築巢嗎",
+      "source_doc": "菱角友善栽培管理.pdf",
+      "target_image_id": "xg4c25IDRi_image_0043",
+      "ground_truth": [
+        {
+          "image_id": "xg4c25IDRi_image_0043",
+          "relevance_score": 3,
+          "reason": "圖44實地記錄官田友善減藥菱角園區內凌波仙子（水雉）繁殖巢位大幅增加的生態實景。"
+        },
+        {
+          "image_id": "xg4c25IDRi_image_0047",
+          "relevance_score": 2,
+          "reason": "圖47 綠保田土壤改善後菱角生育蓬勃"
+        }
+      ],
+      "user_question": "官田推友善綠色保育菱角到底有沒有成功讓水雉棲息回來？報告裡有築巢紀錄照片嗎？",
+      "rag_context_summary": "Text-RAG 已列出109~112年水雉保育繁殖數據成果，需附上園區內實際水雉繁殖巢照。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "eco_farming"
+      ]
+    },
+    {
+      "query_id": "RAG2_0087",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "菱角葉片長褐色圓斑又在葉背附著白色發褐小顆粒 葉面整片乾枯怎麼分病害",
+      "source_doc": "菱角友善栽培管理.pdf",
+      "target_image_id": "xg4c25IDRi_image_0030",
+      "ground_truth": [
+        {
+          "image_id": "xg4c25IDRi_image_0030",
+          "relevance_score": 3,
+          "reason": "圖30對照菱角葉面早期受白絹病侵害徵狀與葉背沾附圓球形白絹病菌核之寫真。"
+        },
+        {
+          "image_id": "xg4c25IDRi_image_0029",
+          "relevance_score": 2,
+          "reason": "圖31 炭疽病典型葉斑"
+        },
+        {
+          "image_id": "xg4c25IDRi_image_0033",
+          "relevance_score": 2,
+          "reason": "圖33 複合感染造成整葉乾枯"
+        }
+      ],
+      "user_question": "夏天高溫高濕時菱角葉片一直枯死，翻開葉背看到一粒粒褐色小珠子，那是白絹病菌核嗎？",
+      "rag_context_summary": "Text-RAG 已區分白絹病與炭疽病發病習性，需附上圖30葉背菌核放大特徵對照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "semantic_qa",
+        "disease_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0088",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "有機水稻不能用除草劑 除了開插秧除草機 還有哪種生物和水草覆蓋除草法",
+      "source_doc": "有機水稻栽培管理技術.pdf",
+      "target_image_id": "gFilTqsquh_image_0020",
+      "ground_truth": [
+        {
+          "image_id": "gFilTqsquh_image_0020",
+          "relevance_score": 3,
+          "reason": "同時圖示田面鋪滿滿江紅遮光抑制雜草以及放養合鴨群踩踏除草的生態抑草方案。"
+        },
+        {
+          "image_id": "gFilTqsquh_image_0019",
+          "relevance_score": 2,
+          "reason": "機械中耕除草作業對照"
+        }
+      ],
+      "user_question": "有機稻田不噴藥要怎麼管雜草？除了機器跑過去，鴨稻共作和鋪滿水面的綠萍有效嗎？",
+      "rag_context_summary": "Text-RAG 已解釋滿江紅固氮遮光與鴨群混濁泥水機制，需附上現場放鴨與滿江紅圖片。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "organic_weed_control"
+      ]
+    },
+    {
+      "query_id": "RAG2_0089",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "有機水稻秧盤上看到局部一區塊苗枯黃還有白毛 為什麼會這樣",
+      "source_doc": "有機水稻栽培管理技術.pdf",
+      "target_image_id": "gFilTqsquh_image_0022",
+      "ground_truth": [
+        {
+          "image_id": "gFilTqsquh_image_0022",
+          "relevance_score": 3,
+          "reason": "並列秧苗盤上水稻立枯病典型塊狀枯黃分布以及近拍病株基部可見的白色菌絲特徵。"
+        }
+      ],
+      "user_question": "水稻插秧前育苗箱綠油油的，突然中間塌了一塊黃掉枯死，近看莖部還毛毛白白的？",
+      "rag_context_summary": "Text-RAG 已警告溫差與通氣不均常誘發立枯病並避免移入本田，需提供苗盤塊狀與菌絲圖。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "semantic_qa",
+        "seedling_disease"
+      ]
+    },
+    {
+      "query_id": "RAG2_0090",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "水稻收割機什麼時機下田最不會青米太多或過熟掉穀",
+      "source_doc": "有機水稻栽培管理技術.pdf",
+      "target_image_id": "gFilTqsquh_image_0052",
+      "ground_truth": [
+        {
+          "image_id": "gFilTqsquh_image_0052",
+          "relevance_score": 3,
+          "reason": "圖1-A、1-B比對展示全穗約八、九成穀粒轉金黃而穗軸基部尚餘少許微綠的最佳水稻收穫適期。"
+        }
+      ],
+      "user_question": "種有機稻什麼熟度叫「九分黃」該喊割稻機來割？太綠跟太黃的穀穗差別有照片看嗎？",
+      "rag_context_summary": "Text-RAG 已解釋過早影響精米率、過熟造成胴裂米之機制，需附上圖1標準稻穗熟度照。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "semantic_qa",
+        "harvest_timing"
+      ]
+    },
+    {
+      "query_id": "RAG2_0091",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "魚菜共生遇到夏天水溫超過30度或冬天寒流魚凍死 有什麼高溫打氣與養殖種類建議",
+      "source_doc": "魚菜共生系統原理與方法.pdf",
+      "target_image_id": "Wh13bSpYJn_image_0027",
+      "ground_truth": [
+        {
+          "image_id": "Wh13bSpYJn_image_0027",
+          "relevance_score": 3,
+          "reason": "實景紀錄寒流低溫未保溫造成系統魚隻大量凍斃損失，提醒選耐低溫魚種或加溫防寒。"
+        },
+        {
+          "image_id": "Wh13bSpYJn_image_0025",
+          "relevance_score": 2,
+          "reason": "較適合臺灣溫差與商用的大口鱸與觀賞錦鯉對照"
+        }
+      ],
+      "user_question": "聽說魚菜共生最怕寒流一來魚死光整池氨氮爆表壞掉，手冊裡真的有寒害凍死與耐寒魚種實照嗎？",
+      "rag_context_summary": "Text-RAG 已提醒吳郭魚不耐12℃以下低溫並比較鱸魚與錦鯉適溫，需補寒害案例與魚種圖。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "semantic_qa",
+        "aquaculture_management"
+      ]
+    },
+    {
+      "query_id": "RAG2_0092",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "魚菜共生系統種出來的香菜如果老葉發紫偏暗綠 是不是缺磷肥了",
+      "source_doc": "魚菜共生系統原理與方法.pdf",
+      "target_image_id": "Wh13bSpYJn_image_0034",
+      "ground_truth": [
+        {
+          "image_id": "Wh13bSpYJn_image_0034",
+          "relevance_score": 3,
+          "reason": "直觀呈現魚菜共生植栽槽內芫荽（香菜）表現典型缺磷紫化徵狀，便於補充有機液肥調整。"
+        }
+      ],
+      "user_question": "魚菜共生沒有另外加化肥，種出來的香菜葉子邊緣暗紅帶紫色是不是魚糞裡的磷不夠？",
+      "rag_context_summary": "Text-RAG 已指出魚飼料與水体常缺乏磷、鉀與鐵，需提供缺磷芫荽葉徵狀供比對。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "semantic_qa",
+        "nutrient_deficiency"
+      ]
+    },
+    {
+      "query_id": "RAG2_0093",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "想設計潮汐介質植床 把發泡煉石分成三個機能分區該怎麼鋪",
+      "source_doc": "魚菜共生系統原理與方法.pdf",
+      "target_image_id": "Wh13bSpYJn_image_0014",
+      "ground_truth": [
+        {
+          "image_id": "Wh13bSpYJn_image_0014",
+          "relevance_score": 3,
+          "reason": "剖面圖解說潮汐型介質植床由下至上「飽和淹水區、乾濕交替根區、表面乾燥阻光藻層」三大機能分區。"
+        },
+        {
+          "image_id": "Wh13bSpYJn_image_0008",
+          "relevance_score": 2,
+          "reason": "潮汐型系統整體水流循環設計圖"
+        }
+      ],
+      "user_question": "在潮汐式魚菜共生植床鋪發泡煉石，為什麼老師說上下濕度要分成三個區域才不會長綠藻又爛根？",
+      "rag_context_summary": "Text-RAG 已說明上層2~3公分乾燥層可防止青苔與紫外線降解養分，需附上分區圖。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "semantic_qa",
+        "system_diagram"
+      ]
+    },
+    {
+      "query_id": "RAG2_0094",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "丹參栽在黑雜草抑制蓆裡 沒有爛根特徵但整株軟軟葉緣焦枯萎凋",
+      "source_doc": "丹參病蟲害圖說.pdf",
+      "target_image_id": "bfEo6aZMJ3_image_0015",
+      "ground_truth": [
+        {
+          "image_id": "bfEo6aZMJ3_image_0015",
+          "relevance_score": 3,
+          "reason": "實拍丹參罹患青枯病地上部整體無生氣萎凋軟垂且下位葉褐化枯萎之田間實況。"
+        },
+        {
+          "image_id": "bfEo6aZMJ3_image_0009",
+          "relevance_score": 2,
+          "reason": "可對比疫病同樣出現地上部類似失水萎凋之外觀"
+        }
+      ],
+      "user_question": "田裡種的丹參早上大太陽一照就整個軟趴趴垂下來，但又還沒挖起來看根，有地上部病徵圖嗎？",
+      "rag_context_summary": "Text-RAG 已解釋丹參青枯病與疫病在地上部都會造成水分輸導受阻萎凋，需呈現全株軟垂照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "semantic_qa",
+        "visual_verified"
+      ]
+    },
+    {
+      "query_id": "RAG2_0095",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "丹參葉片背面吸滿白色粉粉小蟲 造成正面整片黃化怎麼看",
+      "source_doc": "丹參病蟲害圖說.pdf",
+      "target_image_id": "bfEo6aZMJ3_image_0026",
+      "ground_truth": [
+        {
+          "image_id": "bfEo6aZMJ3_image_0026",
+          "relevance_score": 3,
+          "reason": "微距展示美地棉粉介殼蟲成群聚集於丹參葉背刺吸汁液的形態與白色蠟粉特徵。"
+        },
+        {
+          "image_id": "bfEo6aZMJ3_image_0027",
+          "relevance_score": 2,
+          "reason": "受害葉片表面因大量吸食導致明顯退綠黃化照"
+        }
+      ],
+      "user_question": "種有機丹參葉子正面變得一片片黃黃的，翻開葉背全是白色綿絮狀的小蟲會動，是什麼害蟲？",
+      "rag_context_summary": "Text-RAG 已鑑別此為美地棉粉介殼蟲且易分泌蜜露，需提供葉背聚落特寫與葉面黃化對照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "semantic_qa",
+        "pest_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0096",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "夜裡有蝸牛爬上丹參基部咬嫩芽跟葉柄 造成一大堆大缺口傷口",
+      "source_doc": "丹參病蟲害圖說.pdf",
+      "target_image_id": "bfEo6aZMJ3_image_0039",
+      "ground_truth": [
+        {
+          "image_id": "bfEo6aZMJ3_image_0039",
+          "relevance_score": 3,
+          "reason": "清晰拍下蝸牛啃食丹參葉柄基部與新生嫩葉後留下的不規則嚴重啃食傷口，增加病菌入侵風險。"
+        }
+      ],
+      "user_question": "雨後看到蝸牛爬在丹參上面把心葉和葉柄咬出很大的傷口，有受害實拍照可以確認嗎？",
+      "rag_context_summary": "Text-RAG 已說明蝸牛危害除了減產還會替軟腐/疫病打開傷口通道，需輔以啃食畫面。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "semantic_qa",
+        "pest_damage"
+      ]
+    },
+    {
+      "query_id": "RAG2_0097",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "水平棚架網室周圍立柱如果直接插泥土 下沉生鏽容易垮掉該怎麼加強柱腳",
+      "source_doc": "加強型蔬果水平棚架網室搭建要點.pdf",
+      "target_image_id": "wr3hoLgUZh_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "wr3hoLgUZh_image_0003",
+          "relevance_score": 3,
+          "reason": "圖3示範於斜柱底部墊放水泥板分散載重防止立柱下陷，並可搭圖2入土段柏油塗裝防鏽法。"
+        },
+        {
+          "image_id": "wr3hoLgUZh_image_0004",
+          "relevance_score": 2,
+          "reason": "圖2 立柱入土基部先塗柏油防鏽保護"
+        }
+      ],
+      "user_question": "蓋水平棚架網室的錏管立柱直接打進田土裡怕久了生鏽或整根陷下去，水泥板墊底跟防鏽要怎麼做？",
+      "rag_context_summary": "Text-RAG 已說明沙質或軟土層應在斜柱下放墊塊且入土前防鏽處理，需附上圖3與圖2現場作法。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "construction"
+      ]
+    },
+    {
+      "query_id": "RAG2_0098",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "為什麼加強型網室不能只靠外圍拉一圈 要在網子上方交叉拉鋼索壓住防蟲網",
+      "source_doc": "加強型蔬果水平棚架網室搭建要點.pdf",
+      "target_image_id": "wr3hoLgUZh_image_0016",
+      "ground_truth": [
+        {
+          "image_id": "wr3hoLgUZh_image_0016",
+          "relevance_score": 3,
+          "reason": "圖13拍出強風造成寬幅防蟲網劇烈上下拍打波動而撕裂破損的實際災害主因。"
+        },
+        {
+          "image_id": "wr3hoLgUZh_image_0009",
+          "relevance_score": 2,
+          "reason": "圖8 交叉鋼索補強網室骨架結構"
+        }
+      ],
+      "user_question": "強風一來防蟲網上下一直拍打甩動沒幾次就破大洞，網室上面防拍動的固定與破網原因圖在哪？",
+      "rag_context_summary": "Text-RAG 已點明網面大幅波動碰撞鋼索摩擦是破網主因，需附上風吹波動與交叉鋼索固定圖。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "semantic_qa",
+        "wind_mitigation"
+      ]
+    },
+    {
+      "query_id": "RAG2_0099",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "不要露天燒稻草跟菇包被環保罰款 做成生物炭混進恆春黏重洋蔥田有什麼改善",
+      "source_doc": "生物炭於短期作物田間應用技術.pdf",
+      "target_image_id": "ttV6pKxDLX_image_0012",
+      "ground_truth": [
+        {
+          "image_id": "ttV6pKxDLX_image_0012",
+          "relevance_score": 3,
+          "reason": "展示恆春地區施用生物炭改良黏重、乾硬濕濘及易鹽化土壤後洋蔥生育良好的實田成果。"
+        },
+        {
+          "image_id": "ttV6pKxDLX_image_0014",
+          "relevance_score": 2,
+          "reason": "圖10 恆春未改良洋蔥田硬塊裂開與積水黏土對照"
+        }
+      ],
+      "user_question": "恆春種洋蔥的土壤乾時硬得像石頭、濕時又黏糊糊排水差，加入菇包或木炭等生物炭有差嗎？",
+      "rag_context_summary": "Text-RAG 已發表洋蔥產量與土壤孔隙度改善數據，需呈現施用生物炭田區對比照。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "semantic_qa",
+        "soil_amendment"
+      ]
+    },
+    {
+      "query_id": "RAG2_0100",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "農民在田邊直接點火燒掉廢棄菇包會造成空污被罰 原本的菇包廢棄物能循環做什麼",
+      "source_doc": "生物炭於短期作物田間應用技術.pdf",
+      "target_image_id": "ttV6pKxDLX_image_0002",
+      "ground_truth": [
+        {
+          "image_id": "ttV6pKxDLX_image_0002",
+          "relevance_score": 3,
+          "reason": "圖1揭示大量堆積的廢棄太空包菇包為大宗農業副產物原料，轉製生物炭可取代露天焚燒。"
+        }
+      ],
+      "user_question": "很多農民收成完直接燒掉棄置的廢棄菇包導致霧霾空污，手冊開頭介紹大宗農業廢料原料是哪些？",
+      "rag_context_summary": "Text-RAG 已闡明循環經濟將高碳廢棄物炭化還田取代焚燒之政策方向，需呈現原料實照。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "circular_agriculture"
+      ]
+    },
+    {
+      "query_id": "RAG2_0101",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "仙草田定植前不想一直灌藥殺土裡的切根蟲 撒石灰有用嗎要怎麼撒",
+      "source_doc": "仙草病蟲害防治安全生產技術.pdf",
+      "target_image_id": "1iVVB1gAQq_image_0008",
+      "ground_truth": [
+        {
+          "image_id": "1iVVB1gAQq_image_0008",
+          "relevance_score": 3,
+          "reason": "圖9示範於種植畦面定植前先撒布少量石灰形成鹼性不適環境以驅離躲藏土中的切根蟲（球菜夜蛾）。"
+        },
+        {
+          "image_id": "1iVVB1gAQq_image_0007",
+          "relevance_score": 2,
+          "reason": "圖8 躲在土中夜出咬斷仙草幼苗的切根蟲幼蟲"
+        }
+      ],
+      "user_question": "夜晚切根蟲會爬出來咬斷剛種的仙草小苗害我補植不完，農改場說定植前在畦面撒石灰要撒多少範圍？",
+      "rag_context_summary": "Text-RAG 已解釋石灰驅避切根蟲原理及減藥效果，需搭配畦面實地撒石灰作業照。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "pest_prevention"
+      ]
+    },
+    {
+      "query_id": "RAG2_0102",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "剛割下來準備曬乾儲藏的仙草枝葉裡面還藏著小蟲 怎麼不用藥把它們趕走",
+      "source_doc": "仙草病蟲害防治安全生產技術.pdf",
+      "target_image_id": "1iVVB1gAQq_image_0013",
+      "ground_truth": [
+        {
+          "image_id": "1iVVB1gAQq_image_0013",
+          "relevance_score": 3,
+          "reason": "圖14展示將剛收割之仙草移往日曬水泥地攤開曝曬，運用水泥地面高溫地熱自然驅離葉蚤等成蟲。"
+        }
+      ],
+      "user_question": "仙草收割後如果不噴藥怎麼趕走藏在葉叢裡的小甲蟲？搬去太陽下水泥地曝曬的作法有照片嗎？",
+      "rag_context_summary": "Text-RAG 已說明利用下午水泥地蓄熱物理驅離害蟲同時完成萎凋乾燥，需附上圖14作業照。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "postharvest"
+      ]
+    },
+    {
+      "query_id": "RAG2_0103",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "插秧後怎麼提早知道這期稻熱病孢子是不是開始飄過來了 田邊要看哪裡",
+      "source_doc": "水稻主要病蟲害整合性管理(IPM).pdf",
+      "target_image_id": "DgKQkCokZr_image_0000",
+      "ground_truth": [
+        {
+          "image_id": "DgKQkCokZr_image_0000",
+          "relevance_score": 3,
+          "reason": "圖一示範農民蹲在田埂邊撥開密集栽插於田角的「秧砧（感病指標區）」翻查最早發生的葉稻熱病病斑。"
+        }
+      ],
+      "user_question": "老農說田還沒病之前要先去田邊翻一搓特別密植的秧苗來看，就能搶先抓到稻熱病前兆？",
+      "rag_context_summary": "Text-RAG 已解釋田邊留「秧砧」模擬高濕密植環境提前發病的IPM預警制度，需補圖一示範照。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "ipm_monitoring"
+      ]
+    },
+    {
+      "query_id": "RAG2_0104",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "福壽螺卵是粉紅色的還是成螺比較好認 稻田田埂邊卵塊跟成螺圖在哪",
+      "source_doc": "水稻主要病蟲害整合性管理(IPM).pdf",
+      "target_image_id": "DgKQkCokZr_image_0015",
+      "ground_truth": [
+        {
+          "image_id": "DgKQkCokZr_image_0015",
+          "relevance_score": 3,
+          "reason": "圖十七清晰呈現福壽螺產於水稻葉鞘與田壁上方之鮮豔粉紅色卵塊，利於及早摘除毀滅。"
+        },
+        {
+          "image_id": "DgKQkCokZr_image_0016",
+          "relevance_score": 2,
+          "reason": "圖十八 福壽螺水中成體"
+        }
+      ],
+      "user_question": "下田巡水時看到水稻莖稈跟水閘壁上黏著一串串草莓色的東西，那是要趕快搓掉的福壽螺卵塊嗎？",
+      "rag_context_summary": "Text-RAG 已強調手工摘除卵塊與防逃網設置為有機/IPM控螺重點，需附上粉紅卵塊照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "semantic_qa",
+        "pest_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0105",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "草莓溫室裡如果濕度太高太久或日照累積不夠 怎麼用雲端平台看歷史曲線找原因",
+      "source_doc": "結合雲端服務平台之溫室無線通訊感測系統開發.pdf",
+      "target_image_id": "4wlUuxFmaH_image_0013",
+      "ground_truth": [
+        {
+          "image_id": "4wlUuxFmaH_image_0013",
+          "relevance_score": 3,
+          "reason": "圖12專為草莓溫室實際監測案例，並列四張歷史曲線分析相對濕度、葉溫、氣溫與PPFD光合有效輻射變化。"
+        },
+        {
+          "image_id": "4wlUuxFmaH_image_0014",
+          "relevance_score": 2,
+          "reason": "圖13 一週之PPFD日累積光量統計圖"
+        }
+      ],
+      "user_question": "種溫室草莓想查連續陰天那幾週的日累積光量子跟葉片溫度差，系統能產出這種曲線分析嗎？",
+      "rag_context_summary": "Text-RAG 已說明該雲端平台記錄PPFD積算對花芽分化與著色的輔助評估，需呈現圖12草莓實測圖。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "semantic_qa",
+        "iot_chart"
+      ]
+    },
+    {
+      "query_id": "RAG2_0106",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "田間的無線感測主機裡到底裝了哪些訊號轉換模組和保護外殼",
+      "source_doc": "結合雲端服務平台之溫室無線通訊感測系統開發.pdf",
+      "target_image_id": "4wlUuxFmaH_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "4wlUuxFmaH_image_0003",
+          "relevance_score": 3,
+          "reason": "圖4分別拆解並標示感測主機內部的線性類比訊號擷取模組、數位訊號擷取模組與無線通訊傳輸模組。"
+        },
+        {
+          "image_id": "4wlUuxFmaH_image_0002",
+          "relevance_score": 2,
+          "reason": "圖3 防水防塵感測主機整體機箱實體"
+        }
+      ],
+      "user_question": "掛在溫室柱子上的無線感測盒拆開來裡面長怎樣？怎麼同時接類比類跟RS-485數位類感測器？",
+      "rag_context_summary": "Text-RAG 已詳列多通道A/D類比與數位介面轉換硬體架構，需補圖4三大模組照片。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "semantic_qa",
+        "hardware"
+      ]
+    },
+    {
+      "query_id": "RAG2_0107",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "農民在電腦網頁登入雲端平台或機台本地畫面 要怎麼設定感測器警報與看到即時數值",
+      "source_doc": "結合雲端服務平台之溫室無線通訊感測系統開發.pdf",
+      "target_image_id": "4wlUuxFmaH_image_0006",
+      "ground_truth": [
+        {
+          "image_id": "4wlUuxFmaH_image_0006",
+          "relevance_score": 3,
+          "reason": "圖6展示人機介面中各感測器校正、警報參數設定及即時感測數值面板。"
+        },
+        {
+          "image_id": "4wlUuxFmaH_image_0011",
+          "relevance_score": 2,
+          "reason": "圖9 雲端服務平台網頁入口登入與選單畫面"
+        }
+      ],
+      "user_question": "架好溫室感測器之後，在人機介面上要把溫度跟類比探棒的參數設進去的畫面是長什麼樣子？",
+      "rag_context_summary": "Text-RAG 已說明使用者可透過本機觸控端或網頁雲端平台遠端調整感測參數，需出示UI截圖。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "semantic_qa",
+        "ui_screenshot"
+      ]
+    },
+    {
+      "query_id": "RAG2_0108",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "芒果在南台灣屏東枋山跟枋寮噴枯草桿菌KHY8液劑 防炭疽跟黑斑效果怎麼看",
+      "source_doc": "應用枯草桿菌KHY8菌株防治芒果重要病害.pdf",
+      "target_image_id": "k0x5glnUKN_image_0009",
+      "ground_truth": [
+        {
+          "image_id": "k0x5glnUKN_image_0009",
+          "relevance_score": 3,
+          "reason": "圖3實地於屏東縣枋寮鄉芒果園呈現KHY8處理組果面潔淨無斑與對照組明顯黑斑腐爛之強烈對比。"
+        },
+        {
+          "image_id": "k0x5glnUKN_image_0010",
+          "relevance_score": 2,
+          "reason": "圖2 屏東縣枋山鄉芒果園區KHY8處理 vs 對照"
+        }
+      ],
+      "user_question": "除了玉井之外，高屏產區像屏東枋寮或枋山芒果園實際測試噴KHY8微生物液劑，果實外觀差多少？",
+      "rag_context_summary": "Text-RAG 已報導屏東地區大果期定期施用能顯著降低黑斑病發生率，需出示枋寮/枋山對照照。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "semantic_qa",
+        "field_trial"
+      ]
+    },
+    {
+      "query_id": "RAG2_0109",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "枯草桿菌KHY8對稻穗上的穗稻熱病也有用嗎 粉劑田間試用長什麼樣",
+      "source_doc": "應用枯草桿菌KHY8菌株防治芒果重要病害.pdf",
+      "target_image_id": "k0x5glnUKN_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "k0x5glnUKN_image_0001",
+          "relevance_score": 3,
+          "reason": "實拍對比水稻應用枯草桿菌KHY8粉劑處理組與對照組減少穗稻熱病發生之稻穗穀粒差異。"
+        }
+      ],
+      "user_question": "除了噴在芒果樹上，KHY8做成粉劑也能防這幾年很嚴重的水稻穗稻熱病嗎？有實驗比較照片嗎？",
+      "rag_context_summary": "Text-RAG 已證實KHY8對多種植物病原具抗生活性並登記應用於稻熱病防治，需出示稻穗比較照。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "semantic_qa",
+        "biocontrol"
+      ]
+    },
+    {
+      "query_id": "RAG2_0110",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "青蔥剛買來的分株種苗怕裡面已經有甜菜夜蛾的卵塊 下田前怎麼冰掉卵塊",
+      "source_doc": "青蔥甜菜夜蛾綜合防治.pdf",
+      "target_image_id": "hKR8PRAB8Z_image_0005",
+      "ground_truth": [
+        {
+          "image_id": "hKR8PRAB8Z_image_0005",
+          "relevance_score": 3,
+          "reason": "實景指導農民於定植前將分株蔥苗送入低溫冷藏兩週，以凍殺或抑制潛伏於蔥管間的夜蛾殘存卵塊孵化。"
+        }
+      ],
+      "user_question": "別人分株來的青蔥苗常常上面早已沾滿夜蛾卵塊，定植前先丟進冷藏庫冰兩個禮拜抑制孵化怎麼放？",
+      "rag_context_summary": "Text-RAG 已建議低溫冷藏兩週作為清潔種苗切斷田間第一波蟲源之手段，需搭配實作圖片。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "nursery_sanitation"
+      ]
+    },
+    {
+      "query_id": "RAG2_0111",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "甜菜夜蛾幼蟲都鑽進中空的青蔥管裡面 農藥噴不到該怎麼摘除害蔥葉",
+      "source_doc": "青蔥甜菜夜蛾綜合防治.pdf",
+      "target_image_id": "hKR8PRAB8Z_image_0004",
+      "ground_truth": [
+        {
+          "image_id": "hKR8PRAB8Z_image_0004",
+          "relevance_score": 3,
+          "reason": "示範發現受損青蔥葉時應握住最基部連根拔除，避免只剪上方葉尖讓躲在基部蔥管內的幼蟲逃逸。"
+        }
+      ],
+      "user_question": "蟲鑽進蔥管裡面吃農藥噴不到，去田裡手摘「蟲葉」時要從上面剪掉還是從根基部整支拔掉？",
+      "rag_context_summary": "Text-RAG 已提醒幼蟲日間會下潛躲於蔥管基部，須連基部整片摘除帶出園外，需圖示手法。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "pest_removal"
+      ]
+    },
+    {
+      "query_id": "RAG2_0112",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "新鮮洛神葵去完籽為什麼要先泡1%淡鹽水一分鐘 它溶出的紫色液體是正常的嗎",
+      "source_doc": "洛神葵‘臺東6號’黑晶乾燥加工技術.pdf",
+      "target_image_id": "Juv2MM627M_image_0004",
+      "ground_truth": [
+        {
+          "image_id": "Juv2MM627M_image_0004",
+          "relevance_score": 3,
+          "reason": "展示洛神葵果萼以1%鹽水浸泡洗出塵土雜質與表面花青素時清洗槽呈現深紫色的正常製程現象。"
+        },
+        {
+          "image_id": "Juv2MM627M_image_0005",
+          "relevance_score": 2,
+          "reason": "秤量配製1%食鹽水浸泡1分鐘作業畫面"
+        }
+      ],
+      "user_question": "製作黑晶乾燥洛神花前，把去籽花萼泡進1%鹽水裡結果整盆水變得超深紫色，這沒洗壞吧？",
+      "rag_context_summary": "Text-RAG 已解釋淡鹽水短浸殺菌兼除雜蟲並略釋出水溶性花青素，需圖片讓加工者確認正常色澤。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "food_processing"
+      ]
+    },
+    {
+      "query_id": "RAG2_0113",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "烤乾後的黑晶洛神花要用透明PE厚塑膠袋還是不透光鋁箔袋包裝才不會退色受潮",
+      "source_doc": "洛神葵‘臺東6號’黑晶乾燥加工技術.pdf",
+      "target_image_id": "Juv2MM627M_image_0007",
+      "ground_truth": [
+        {
+          "image_id": "Juv2MM627M_image_0007",
+          "relevance_score": 3,
+          "reason": "展示阻光防潮性極佳、最適合保存乾燥洛神果萼花青素與酥脆口感的鋁箔積層袋包裝成品。"
+        },
+        {
+          "image_id": "Juv2MM627M_image_0008",
+          "relevance_score": 2,
+          "reason": "作為對照組之一般PE厚塑膠袋包裝"
+        }
+      ],
+      "user_question": "60度烘乾好的洛神葵成品想放久一點又怕照光變褐吸濕變軟，鋁箔袋跟厚PE袋實品怎麼選？",
+      "rag_context_summary": "Text-RAG 已比較兩種包材在儲藏期間的色澤L*a*b*及含水率變化，需搭配包裝袋實照。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "semantic_qa",
+        "packaging"
+      ]
+    },
+    {
+      "query_id": "RAG2_0114",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "紅龍果夏天太陽太大肉質莖一直曬傷變黃爛掉 遮光網要怎麼局部搭才不影響行光合作用",
+      "source_doc": "遮光處理對防範紅龍果肉質莖日燒傷害之研究.pdf",
+      "target_image_id": "OXYvWXKqGa_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "OXYvWXKqGa_image_0003",
+          "relevance_score": 3,
+          "reason": "圖1同框比較紅龍果田上方不同遮光率黑網搭設方式與無遮光CK對照，說明局部頂遮兼顧採光防曬。"
+        }
+      ],
+      "user_question": "紅龍果蓋整園全天候黑網怕太暗不結果，只遮正上方莖條防日燒的搭法在田裡是怎麼架的？",
+      "rag_context_summary": "Text-RAG 已説明遮光處理只遮植株上方高溫直曬部位以保留兩側散射光，需附圖1田間搭網照。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "shade_net"
+      ]
+    },
+    {
+      "query_id": "RAG2_0115",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "小米剛出苗就心葉枯死抽不出心 撥開看是不是有一種蒼蠅的幼蟲在咬心部",
+      "source_doc": "小米關鍵病蟲害整合管理模式建立.pdf",
+      "target_image_id": "UPYPvhqbFq_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "UPYPvhqbFq_image_0003",
+          "relevance_score": 3,
+          "reason": "圖6清晰呈現東方芒蠅幼蟲鑽蛀小米幼苗生長點引起心葉捲曲枯白死亡（枯心）的典型受害株。"
+        },
+        {
+          "image_id": "UPYPvhqbFq_image_0004",
+          "relevance_score": 2,
+          "reason": "圖4 東方芒蠅卵、幼蟲、蛹及成蟲生活史圖"
+        }
+      ],
+      "user_question": "部落小米才長十幾公分，心葉就乾乾黃白死掉拉不起來，聽說叫做「東方芒蠅」危害，長什麼樣子？",
+      "rag_context_summary": "Text-RAG 已解釋東方芒蠅成蟲產卵葉背並蛀食成長點導致枯心白化，需附上受害幼苗照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "semantic_qa",
+        "pest_damage"
+      ]
+    },
+    {
+      "query_id": "RAG2_0116",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "秋收前成群紅棕色、綠色的臭蟲爬在小米穗上吸漿害穀粒變空包彈",
+      "source_doc": "小米關鍵病蟲害整合管理模式建立.pdf",
+      "target_image_id": "UPYPvhqbFq_image_0007",
+      "ground_truth": [
+        {
+          "image_id": "UPYPvhqbFq_image_0007",
+          "relevance_score": 3,
+          "reason": "圖12特寫禾蛛緣椿象成蟲與若蟲群聚於小米穗部刺吸乳熟期穀粒汁液。"
+        },
+        {
+          "image_id": "UPYPvhqbFq_image_0008",
+          "relevance_score": 2,
+          "reason": "圖10 稻綠椿象危害小米穗部對照"
+        },
+        {
+          "image_id": "UPYPvhqbFq_image_0009",
+          "relevance_score": 2,
+          "reason": "圖11 稻赤曼椿象取食小米穗對照"
+        }
+      ],
+      "user_question": "小米快抽穗熟成的時候常有一大群臭青龜爬滿整條小米穗吸汁，研究裡有列出是哪幾種椿象嗎？",
+      "rag_context_summary": "Text-RAG 已歸納穗期三大吸汁性椿象（禾蛛緣椿象、稻綠椿象、稻赤曼椿象），需附上圖鑑照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "semantic_qa",
+        "pest_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0117",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "偏遠農田沒有插頭 拉電線很麻煩 雷射驅鳥器可以自己用太陽能供電嗎",
+      "source_doc": "農用雷射驅鳥器.pdf",
+      "target_image_id": "XbMCnI9yFR_image_0004",
+      "ground_truth": [
+        {
+          "image_id": "XbMCnI9yFR_image_0004",
+          "relevance_score": 3,
+          "reason": "實拍農用雷射驅鳥器頂部或旁側加裝的太陽能板輔助供電系統架構。"
+        }
+      ],
+      "user_question": "想把綠光雷射驅鳥機擺在離電表很遠的水田或豆園中間，機器有配太陽能板自給電源嗎？",
+      "rag_context_summary": "Text-RAG 已列出主機耗電與蓄電池搭配太陽能發電輔助系統規格，需提供供電模組照片。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "semantic_qa",
+        "power_supply"
+      ]
+    },
+    {
+      "query_id": "RAG2_0118",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "怎麼跟以前放鞭炮或噴藥相比 用影像辨識算綠葉缺株率真的準嗎",
+      "source_doc": "農用雷射驅鳥器.pdf",
+      "target_image_id": "XbMCnI9yFR_image_0002",
+      "ground_truth": [
+        {
+          "image_id": "XbMCnI9yFR_image_0002",
+          "relevance_score": 3,
+          "reason": "展示透過影像辨識自動計算試驗樣區內被鳥啄損後的剩餘綠葉面積比例以量化損害缺株率。"
+        }
+      ],
+      "user_question": "這篇報告怎麼客觀評估驅鳥器有沒有比稻草人有效？有用電腦影像辨識算田裡被吃掉幾%葉子嗎？",
+      "rag_context_summary": "Text-RAG 已提出以數位影像分析取樣框綠葉覆蓋率代替人工肉眼估計之研究方法，需附判定畫面。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "semantic_qa",
+        "evaluation_metric"
+      ]
+    },
+    {
+      "query_id": "RAG2_0119",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "想從雜草種源頭控制稻田長草 休耕種綠肥跟插秧完把水淹滿有用嗎",
+      "source_doc": "水稻田常見雜草及其管理技術.pdf",
+      "target_image_id": "1ETk3iqwvv_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "1ETk3iqwvv_image_0003",
+          "relevance_score": 3,
+          "reason": "實圖示範插秧後維持適當深度的湛水管理，隔絕空氣成功抑制水田雜草種子發芽出土。"
+        },
+        {
+          "image_id": "1ETk3iqwvv_image_0001",
+          "relevance_score": 2,
+          "reason": "休耕期種植綠肥輪作覆蓋壓制雜草相"
+        }
+      ],
+      "user_question": "不用化學萌前除草劑，只靠插秧完把水田水淹高起來悶住土表真的可以壓掉剛發芽的草嗎？",
+      "rag_context_summary": "Text-RAG 已解釋水層缺氧抑制稗草等好氣雜草發芽的生態機制，需呈現湛水田間實景。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "no_surrounding_text"
+      ]
+    },
+    {
+      "query_id": "RAG2_0120",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "如果水稻田旁邊的雜草長滿小株圓葉浮水植物 像青萍那種到底該留下還除掉",
+      "source_doc": "水稻田常見雜草及其管理技術.pdf",
+      "target_image_id": "1ETk3iqwvv_image_0008",
+      "ground_truth": [
+        {
+          "image_id": "1ETk3iqwvv_image_0008",
+          "relevance_score": 3,
+          "reason": "展現利用水生漂浮植物「青萍」佈滿田面形成天然遮光層從而物理抑制水底雜草萌長的共生技術。"
+        }
+      ],
+      "user_question": "水田水面上漂著一層密密麻麻細小的綠色青萍，農改場有推廣拿它遮住水面光線來防雜草嗎？",
+      "rag_context_summary": "Text-RAG 已介紹青萍漂浮遮光抑草且不與水稻競爭空間的原理，需附上田面實景對照。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "no_surrounding_text"
+      ]
+    },
+    {
+      "query_id": "RAG2_0121",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "機器手臂拿大蒜要往下插土裡時 如果大蒜方向倒掉就發不了芽 演算法怎麼算芽尖方向",
+      "source_doc": "蒜瓣樣態影像辨識之研究.pdf",
+      "target_image_id": "8M9x2bL3gH_image_0007",
+      "ground_truth": [
+        {
+          "image_id": "8M9x2bL3gH_image_0007",
+          "relevance_score": 3,
+          "reason": "Fig. 7以幾何向量示意圖解釋演算法如何根據最小外接矩形與蒜瓣形心位置推算芽尖方向角度。"
+        },
+        {
+          "image_id": "8M9x2bL3gH_image_0003",
+          "relevance_score": 2,
+          "reason": "圖5 外接矩形框選輔助判定"
+        }
+      ],
+      "user_question": "大蒜種植機在把蒜瓣抓起來之前，攝影機要怎麼透過形心跟外框幾何圖形判斷芽尖朝哪一邊？",
+      "rag_context_summary": "Text-RAG 已敘述形心偏離矩形中心判斷重端與尖端之原理，需呈現Fig. 7演算法幾何圖解。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "semantic_qa",
+        "algorithm_diagram"
+      ]
+    },
+    {
+      "query_id": "RAG2_0122",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "為什麼拍蒜瓣影像前要先轉灰階再做高斯模糊平滑 不能直接二值化取輪廓嗎",
+      "source_doc": "蒜瓣樣態影像辨識之研究.pdf",
+      "target_image_id": "8M9x2bL3gH_image_0005",
+      "ground_truth": [
+        {
+          "image_id": "8M9x2bL3gH_image_0005",
+          "relevance_score": 3,
+          "reason": "圖3對照經過模糊平滑去雜訊後的蒜瓣影像，與原圖/灰階圖銜接說明邊緣偵測前處理效益。"
+        },
+        {
+          "image_id": "8M9x2bL3gH_image_0004",
+          "relevance_score": 2,
+          "reason": "圖2 轉為灰階後之影像"
+        },
+        {
+          "image_id": "8M9x2bL3gH_image_0000",
+          "relevance_score": 2,
+          "reason": "圖4 擷取出之乾淨蒜瓣輪廓線"
+        }
+      ],
+      "user_question": "處理輸送帶上的大蒜照片前，為什麼要先做灰階和模糊平滑前處理？對抓外圍輪廓線有差嗎？",
+      "rag_context_summary": "Text-RAG 已指出表面鱗皮反光與破皮雜訊須平滑濾除才能取出完整輪廓，需呈現處理階段圖。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "semantic_qa",
+        "image_processing"
+      ]
+    },
+    {
+      "query_id": "RAG2_0123",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "開聯合收穫機採收綠豆時為什麼不要開太快或把風鼓吹太強 會損失多少豆子",
+      "source_doc": "綠豆機械化採收之注意要點.pdf",
+      "target_image_id": "HlCnkPfeka_image_0006",
+      "ground_truth": [
+        {
+          "image_id": "HlCnkPfeka_image_0006",
+          "relevance_score": 3,
+          "reason": "圖六實拍採收機過快或風速過強造成田面遺落大量未入倉綠豆籽粒與未脫粒莢果的耗損現場。"
+        },
+        {
+          "image_id": "HlCnkPfeka_image_0007",
+          "relevance_score": 2,
+          "reason": "圖八 綠豆機械採收正常作業情形"
+        }
+      ],
+      "user_question": "今年第一次用豆類聯合收穫機割綠豆，操作師傅開太快、鼓風機風速調太大會在田裡灑掉什麼情況？",
+      "rag_context_summary": "Text-RAG 已解釋滾筒轉速、前進速度與風量對田間夾雜及吹出損耗率之影響，需附現場圖。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "semantic_qa",
+        "harvest_loss"
+      ]
+    },
+    {
+      "query_id": "RAG2_0124",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "青梗白菜收割太慢才送去真空預冷機 對6天後在貨架上賣相影響大嗎",
+      "source_doc": "短期葉菜真空預冷技術應用之研究.pdf",
+      "target_image_id": "oUtBMuuNoB_image_0008",
+      "ground_truth": [
+        {
+          "image_id": "oUtBMuuNoB_image_0008",
+          "relevance_score": 3,
+          "reason": "圖17並列對比青梗白菜經不同延遲預冷時間處理後於10℃冷藏櫃第6天之黃化萎凋品質差異。"
+        },
+        {
+          "image_id": "oUtBMuuNoB_image_0005",
+          "relevance_score": 2,
+          "reason": "圖10 實際共同運銷北農批發市場貨架表現"
+        }
+      ],
+      "user_question": "青菜剛從田裡割下來若拖太久沒有趕快丟進真空預冷機，冰了一個禮拜後外觀真的差這麼多嗎？",
+      "rag_context_summary": "Text-RAG 已量化延遲預冷導致失水率與黃葉率遽增的調查數據，需呈現第6天實拍比較圖。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "semantic_qa",
+        "cold_chain"
+      ]
+    },
+    {
+      "query_id": "RAG2_0125",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "小白菜或芥藍用真空預冷到底要降溫到5℃還是10℃才最保鮮 冰一個月還有賣相嗎",
+      "source_doc": "短期葉菜真空預冷技術應用之研究.pdf",
+      "target_image_id": "oUtBMuuNoB_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "oUtBMuuNoB_image_0001",
+          "relevance_score": 3,
+          "reason": "圖3對比小白菜在5℃、10℃預冷終溫及未預冷對照組冷藏10~30天後具商品價值(M)與損耗(U)外觀。"
+        },
+        {
+          "image_id": "oUtBMuuNoB_image_0003",
+          "relevance_score": 2,
+          "reason": "圖4 芥藍不同預冷終溫冷藏10~30天外觀比較"
+        },
+        {
+          "image_id": "oUtBMuuNoB_image_0002",
+          "relevance_score": 2,
+          "reason": "圖2 葉萵苣不同預冷終溫比較"
+        }
+      ],
+      "user_question": "短期葉菜用真空預冷降到5度跟降到10度差在哪？沒預冷的話冷藏十到三十天菜葉變怎樣？",
+      "rag_context_summary": "Text-RAG 已指出5℃預冷終溫能大幅拉長小白菜、葉萵苣及芥藍2℃冷藏壽命，需附多組實圖。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "semantic_qa",
+        "no_surrounding_text"
+      ]
+    },
+    {
+      "query_id": "RAG2_0126",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "裝在梨園水平棚架上的微霧噴頭真的能把夏天果園溫度降下來嗎 到底降了幾度",
+      "source_doc": "噴霧降溫處理減緩高接梨梨蜜症栽培技術.pdf",
+      "target_image_id": "0P8kPnO5lR_image_0007",
+      "ground_truth": [
+        {
+          "image_id": "0P8kPnO5lR_image_0007",
+          "relevance_score": 3,
+          "reason": "實測圖表展示高接梨園於開啟微霧降溫前後環境與處理區溫度變化，證實約可降低4℃以上。"
+        }
+      ],
+      "user_question": "在高接梨棚架裝高壓噴霧設備號稱可以幫梨樹退燒預防梨蜜症，實驗測下來真的有降溫4度以上嗎？",
+      "rag_context_summary": "Text-RAG 已說明利用水分蒸發潛熱減少果實生理缺鈣與山梨醇累積障礙，需呈現溫降實測對照圖。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "semantic_qa",
+        "missing_figure_title"
+      ]
+    },
+    {
+      "query_id": "RAG2_0127",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "高接梨噴霧管路如果不用的時候裡面一直積水生青苔塞住噴頭 管尾要加裝什麼零件排水",
+      "source_doc": "噴霧降溫處理減緩高接梨梨蜜症栽培技術.pdf",
+      "target_image_id": "0P8kPnO5lR_image_0005",
+      "ground_truth": [
+        {
+          "image_id": "0P8kPnO5lR_image_0005",
+          "relevance_score": 3,
+          "reason": "特寫噴霧主支管末端加裝的手動/自動開關閥設計，說明方便沖洗管內雜質與排空積水。"
+        },
+        {
+          "image_id": "0P8kPnO5lR_image_0004",
+          "relevance_score": 2,
+          "reason": "結合水平棚架固定的噴霧管路與噴頭配置"
+        }
+      ],
+      "user_question": "高壓微霧管路末端如果密封死死的，沒開機時管裡殘留積水長藻或堵住噴頭怎麼辦？",
+      "rag_context_summary": "Text-RAG 已叮嚀設計管線末端必須設置排水排雜質閥門，需呈現該元件安裝實景照。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "semantic_qa",
+        "irrigation_hardware"
+      ]
+    },
+    {
+      "query_id": "RAG2_0128",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "傳統人工挖柚子肉又要刮精油太慢還容易被精油苦到 農改場開發的自動化機械能做幾道工",
+      "source_doc": "文旦全果加工素材量產技術.pdf",
+      "target_image_id": "HQpd4vJip4_image_0005",
+      "ground_truth": [
+        {
+          "image_id": "HQpd4vJip4_image_0005",
+          "relevance_score": 3,
+          "reason": "組圖展示機械化文旦頭尾切除機、去皮分切機以及整合兩機功能的全自動去皮分切機實體設備。"
+        },
+        {
+          "image_id": "HQpd4vJip4_image_0003",
+          "relevance_score": 2,
+          "reason": "大型削皮機、柚肉分離機及精油刮取整合過程與產值試算"
+        }
+      ],
+      "user_question": "加工一公噸大果文旦人工去皮剝柚肉速度太慢，改良場開發了哪些切頭尾跟自動削皮分離的機器？",
+      "rag_context_summary": "Text-RAG 已整理全果加工從精油、中果皮到果肉可創6萬元產值模式，需呈現關鍵加工機械照。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "semantic_qa",
+        "food_machinery"
+      ]
+    },
+    {
+      "query_id": "RAG2_0129",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "超商喝到的濃醇豆漿跟傳統早餐店做法哪裡不同 為什麼製程B濃又廢棄豆渣少",
+      "source_doc": "豆漿風味大不同～撇步在製程.pdf",
+      "target_image_id": "Q67qOBQPVi_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "Q67qOBQPVi_image_0001",
+          "relevance_score": 3,
+          "reason": "圖3對比實驗結果顯示特定加工製程B所獲得的豆漿白利糖度濃度最高且廢棄副產物率最低。"
+        },
+        {
+          "image_id": "Q67qOBQPVi_image_0003",
+          "relevance_score": 2,
+          "reason": "圖4 相應製程A與製程B的商用豆漿生產機型"
+        }
+      ],
+      "user_question": "同樣一斤黃豆，為什麼「製程B」做出來的豆漿特別濃郁而且剩下的廢豆渣比例比較低？",
+      "rag_context_summary": "Text-RAG 已解釋生漿先煮後濾（熟漿法）與先濾後煮（生漿法）得率差異，需附圖3/圖4結果。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "semantic_qa",
+        "food_science"
+      ]
+    },
+    {
+      "query_id": "RAG2_0130",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "自己在家煮豆漿快滾的時候總是突然大爆發湧出鍋外 是到了幾度才會這樣",
+      "source_doc": "豆漿風味大不同～撇步在製程.pdf",
+      "target_image_id": "Q67qOBQPVi_image_0004",
+      "ground_truth": [
+        {
+          "image_id": "Q67qOBQPVi_image_0004",
+          "relevance_score": 3,
+          "reason": "圖5展示豆漿加熱逼近70℃左右因皂素與蛋白質受熱產生大量假沸氣泡的實況。"
+        },
+        {
+          "image_id": "Q67qOBQPVi_image_0006",
+          "relevance_score": 2,
+          "reason": "圖6 提醒煮豆漿須預留足夠鍋緣起泡防溢空間"
+        }
+      ],
+      "user_question": "每次煮豆漿大概溫度才到70度左右就猛冒大泡泡溢滿整張瓦斯爐，這是皂素假沸現場照片嗎？",
+      "rag_context_summary": "Text-RAG 已提醒約70℃大量起泡常被誤判為煮熟，需以高溫完全煮沸消除抗營養因子，需附圖證。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "semantic_qa",
+        "cooking_tip"
+      ]
+    },
+    {
+      "query_id": "RAG2_0131",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "八八風災復耕地的新種鳳梨釋迦葉子整片黃掉怎麼救 一年後有恢復綠油油嗎",
+      "source_doc": "番荔枝果園健康管理之研究.pdf",
+      "target_image_id": "JRcJPSGsXC_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "JRcJPSGsXC_image_0001",
+          "relevance_score": 3,
+          "reason": "對照同一處嚴重黃化之鳳梨釋迦果園經健康管理施肥土壤改良前後（2013年vs2014年）綠意復甦景觀。"
+        }
+      ],
+      "user_question": "太麻里風災後新種的鳳梨釋迦園先前黃化萎縮得很嚴重，透過土壤與健康管理一年後恢復成什麼樣？",
+      "rag_context_summary": "Text-RAG 已列出表13/14土壤及葉片養分調整前後對比，需搭配2013與2014果園實景對照照。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "semantic_qa",
+        "orchard_rehab"
+      ]
+    },
+    {
+      "query_id": "RAG2_0132",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "百香果夏天連下好幾天大雨就爆發疫病 噴波爾多液配合亞磷酸對減產有效嗎",
+      "source_doc": "百香果疫病之發生與防治對策.pdf",
+      "target_image_id": "OrKdPXbaY7_image_0004",
+      "ground_truth": [
+        {
+          "image_id": "OrKdPXbaY7_image_0004",
+          "relevance_score": 3,
+          "reason": "圖五對照僅全株定期噴亞磷酸+氟比拔克(CK)與在雨季前加噴一次土壤表面波爾多液(T)的果園健康度差距。"
+        },
+        {
+          "image_id": "OrKdPXbaY7_image_0002",
+          "relevance_score": 2,
+          "reason": "圖四 各藥劑人工接種防治效果篩選盆栽對照"
+        }
+      ],
+      "user_question": "除了整棵樹噴亞磷酸誘導抗病，梅雨季前在果園泥土表面多噴一次波爾多液防百香果疫病有差嗎？",
+      "rag_context_summary": "Text-RAG 已解釋地面澆灌波爾多液能阻斷雨滴飛濺土表疫病菌孢子傳播，需出示圖五田間試驗照。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "semantic_qa",
+        "field_trial"
+      ]
+    },
+    {
+      "query_id": "RAG2_0133",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "專業番茄嫁接育苗場門口設計成兩道門或像轉彎L字通道 怎麼防銀葉粉蝨跟人一起飛進去",
+      "source_doc": "適用番茄嫁接育苗場的銀葉粉蝨防治建議.pdf",
+      "target_image_id": "QbIQoekna4_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "QbIQoekna4_image_0001",
+          "relevance_score": 3,
+          "reason": "圖二明確繪示結合垂直往下吹拂之空氣門與曲折L型緩衝通道，有效阻隔人員進出氣流夾帶粉蝨入侵。"
+        },
+        {
+          "image_id": "QbIQoekna4_image_0003",
+          "relevance_score": 2,
+          "reason": "圖五 嫁接室工作燈光旁懸掛黃色黏蟲紙進一步攔截驚飛成蟲"
+        }
+      ],
+      "user_question": "防蟲網明明用很細的目數，為什麼育苗場開門拿苗進出還是常讓銀葉粉蝨溜進來？有門禁通道設計圖嗎？",
+      "rag_context_summary": "Text-RAG 已解釋粉蝨多屬外來隨人流氣流侵入而非種苗繁衍，需提供圖二防侵入出入口平面設計。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "semantic_qa",
+        "biosecurity"
+      ]
+    },
+    {
+      "query_id": "RAG2_0134",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "紅豆才播種下土不久苗就萎凋枯死 拔起來發現在豆臍或胚根變黑長小顆粒菌核",
+      "source_doc": "造成紅豆種子腐敗及幼苗立枯之炭腐病菌(Macrophomina phaseolina).pdf",
+      "target_image_id": "UqF9t8Eeon_image_0004",
+      "ground_truth": [
+        {
+          "image_id": "UqF9t8Eeon_image_0004",
+          "relevance_score": 3,
+          "reason": "圖5特寫炭腐病菌感染紅豆種子後造成種臍黑褐化且表面遍生黑色菌核與柄子殼之微距診斷特徵。"
+        },
+        {
+          "image_id": "UqF9t8Eeon_image_0002",
+          "relevance_score": 2,
+          "reason": "圖3 接種7日齡紅豆幼苗出現立枯萎凋病徵"
+        }
+      ],
+      "user_question": "高屏地區紅豆剛發芽缺株嚴重，檢查種子種臍那邊褐化而且上面長了一點一點黑黑的小顆粒是什麼菌？",
+      "rag_context_summary": "Text-RAG 已鑑定病原為炭腐病菌 Macrophomina phaseolina 並可經帶菌種子傳播，需顯微照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "semantic_qa",
+        "seed_pathology"
+      ]
+    },
+    {
+      "query_id": "RAG2_0135",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "大量生產生物農藥真菌時 為什麼不直接在液態發酵槽做出最終粉劑 要先液態養菌絲再鋪米飯上",
+      "source_doc": "蟲生真菌之大量培養技術.pdf",
+      "target_image_id": "VcP1En3moI_image_0000",
+      "ground_truth": [
+        {
+          "image_id": "VcP1En3moI_image_0000",
+          "relevance_score": 3,
+          "reason": "圖1展現「雙相培養生產系統」第一階段：於液態培養基震盪發酵快速擴增白殭菌與黑殭菌菌絲量。"
+        },
+        {
+          "image_id": "VcP1En3moI_image_0004",
+          "relevance_score": 2,
+          "reason": "圖3 白殭菌接上米飯固態培養2週長滿白色分生孢子"
+        },
+        {
+          "image_id": "VcP1En3moI_image_0003",
+          "relevance_score": 2,
+          "reason": "圖4 黑殭菌米飯固態培養2週覆滿墨綠色分生孢子"
+        }
+      ],
+      "user_question": "白殭菌和黑殭菌做蟲生真菌農藥，怎麼從搖晃的液態培養基再轉去米飯上面長出噴灑用的孢子粉末？",
+      "rag_context_summary": "Text-RAG 已比較液態芽生孢子不耐環境逆境而氣生厚壁分生孢子穩定性佳，需附第一與二階段照。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "semantic_qa",
+        "bioprocess"
+      ]
+    },
+    {
+      "query_id": "RAG2_0136",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "噴水溶性肥料時用帶電的靜電噴霧器跟傳統噴頭比 甘藍菜長大剖開有比較紮實嗎",
+      "source_doc": "手持式靜電噴霧器應用性之探討.pdf",
+      "target_image_id": "ZlnrLHZ9nf_image_0002",
+      "ground_truth": [
+        {
+          "image_id": "ZlnrLHZ9nf_image_0002",
+          "relevance_score": 3,
+          "reason": "圖5並列比較傳統噴霧器（左）與靜電噴霧器（右）施用台肥43號肥料後春作甘藍縱剖球葉緊實度外觀。"
+        },
+        {
+          "image_id": "ZlnrLHZ9nf_image_0000",
+          "relevance_score": 2,
+          "reason": "圖2 水試紙測試霧滴背面覆蓋分級準則"
+        }
+      ],
+      "user_question": "聽說靜電噴霧帶電荷可以吸在葉背節省藥水又均勻，同肥量噴甘藍切開來的菜心尺寸真的有比傳統噴法大顆嗎？",
+      "rag_context_summary": "Text-RAG 已提供甘藍地上部平均重2,216g等產量調查，需直接出示圖5傳統vs靜電甘藍剖面照。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "semantic_qa",
+        "spray_tech"
+      ]
+    },
+    {
+      "query_id": "RAG2_0137",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "新育成適合有機栽培的桃園6號水稻稻株會容易倒嗎 米粒糙米白米晶瑩剔透長什麼樣",
+      "source_doc": "水稻新品種桃園6號特性與栽培要點.pdf",
+      "target_image_id": "lcpDvs2uVj_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "lcpDvs2uVj_image_0003",
+          "relevance_score": 3,
+          "reason": "同頁並置展示水稻新品種桃園6號稻穀、糙米與白米的外觀尺寸（附0.5cm比例尺）以及整株外觀。"
+        },
+        {
+          "image_id": "lcpDvs2uVj_image_0001",
+          "relevance_score": 2,
+          "reason": "桃園6號於新屋停灌期田間觀摩示範表現"
+        }
+      ],
+      "user_question": "桃園場新推出的耐熱抗病水稻桃園6號，稻穀、糙米還有碾出來白米的米粒實際形狀跟株型如何？",
+      "rag_context_summary": "Text-RAG 已強調桃園6號適應少肥與停灌耐旱特性及優良食味，需補米粒外觀與植株圖對照。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "semantic_qa",
+        "missing_figure_title"
+      ]
+    },
+    {
+      "query_id": "RAG2_0138",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "金門酒廠契作省水的臺南7號、8號高粱收割期 用一般種紅豆或水稻的聯合收穫機能直接割嗎",
+      "source_doc": "釀酒用高粱栽培技術.pdf",
+      "target_image_id": "snJXLbrOj4_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "snJXLbrOj4_image_0003",
+          "relevance_score": 3,
+          "reason": "同圖呈現成熟高粱穗株、豆類聯合收穫機採收高粱作業，以及水稻稻穀收穫機跨界採收高粱的實機照。"
+        },
+        {
+          "image_id": "snJXLbrOj4_image_0002",
+          "relevance_score": 2,
+          "reason": "苗期追肥培土作業與秋行軍蟲幼苗危害照"
+        }
+      ],
+      "user_question": "轉作金門酒廠高粱不需要特地買昂貴高粱專用割稻機嗎？改用常見的水稻收穫機或豆類機也能收？",
+      "rag_context_summary": "Text-RAG 已說明子粒轉紅硬無汁時調校現有大豆或水稻聯合收穫機即可作業，需出示兩款實機圖。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "semantic_qa",
+        "crop_machinery"
+      ]
+    },
+    {
+      "query_id": "RAG2_0139",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "鄉下灌溉水圳水流很快但常在不同時期水位高低差很多 水輪微水力發電機怎麼適應水位",
+      "source_doc": "農村水圳應用水輪式微水力發電機初探.pdf",
+      "target_image_id": "G4HQcCtia5_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "G4HQcCtia5_image_0001",
+          "relevance_score": 3,
+          "reason": "圖二展示於試驗田旁灌溉水圳固定架設的具備手動旋轉升降機構水輪式微水力發電儲能設備現場照。"
+        },
+        {
+          "image_id": "G4HQcCtia5_image_0002",
+          "relevance_score": 2,
+          "reason": "圖四 微水力發電儲能機組實體架構"
+        },
+        {
+          "image_id": "G4HQcCtia5_image_0003",
+          "relevance_score": 2,
+          "reason": "圖三 發電設備機械設計圖"
+        }
+      ],
+      "user_question": "農田旁邊沒有電網，把小水輪機放進水圳發電的話，水深變低或變高怎麼調整高度讓葉輪吃得到水？",
+      "rag_context_summary": "Text-RAG 已說明設計手動旋轉升降機構克服農圳高低水位落差以維持發電效率，需出示實裝照。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "semantic_qa",
+        "renewable_energy"
+      ]
+    },
+    {
+      "query_id": "RAG2_0140",
+      "difficulty_level": 2,
+      "level_name": "level2_semantic_qa",
+      "query": "想計算外銷金鑽鳳梨農場端到底在哪個步驟排碳最高 有整套碳盤查生命週期邊界圖嗎",
+      "source_doc": "台農17號金鑽鳳梨台灣生產碳足跡盤查.pdf",
+      "target_image_id": "3PteYkSaI3_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "3PteYkSaI3_image_0001",
+          "relevance_score": 3,
+          "reason": "圖二明確界定臺農17號金鑽鳳梨從種苗、整地、肥培、用藥、採收到包裝之農場碳足跡盤查流程邊界。"
+        },
+        {
+          "image_id": "3PteYkSaI3_image_0000",
+          "relevance_score": 2,
+          "reason": "圖一 生鮮水果產品類別規則五階段架構"
+        }
+      ],
+      "user_question": "算出每公斤金鑽鳳梨排碳0.182公斤CO2e，其中肥料佔了七成，到底從耕犁、催花到採收的盤查流程圖是什麼？",
+      "rag_context_summary": "Text-RAG 已拆解氮肥製造與田間N2O佔比，需直接附上圖二專屬於金鑽鳳梨的生命週期邊界圖。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "semantic_qa",
+        "carbon_footprint"
+      ]
+    },
+    {
+      "query_id": "RAG2_0141",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "透明膠條與白色繩網攀附番茄枝幹 葉片深綠且下方老葉已修除通風的溫室設施景觀",
+      "source_doc": "小果番茄設施栽培及健康管理技術.pdf",
+      "target_image_id": "OjqgeaQACA_image_0022",
+      "ground_truth": [
+        {
+          "image_id": "OjqgeaQACA_image_0022",
+          "relevance_score": 3,
+          "reason": "視覺清晰呈現果實轉色期下方老葉已摘除、通道開闊整潔的設施小果番茄株叢外觀。"
+        }
+      ],
+      "user_question": "這段栽培作業提醒適度疏葉提升採光通風，能配一張設施番茄下方老葉已經修剪乾淨、露出一串串番茄的照片嗎？",
+      "rag_context_summary": "Text-RAG 已建議進入轉色期後摘除下位老葉，適合補上清楚對比修葉通風後的植株視野。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "visual_symptom_match",
+        "clip_visual"
+      ]
+    },
+    {
+      "query_id": "RAG2_0142",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "綠葉背面上長出很多微小凸起小水泡 甚至破裂流出水狀汁液乾掉破洞的生理障礙特寫",
+      "source_doc": "小果番茄設施栽培及健康管理技術.pdf",
+      "target_image_id": "OjqgeaQACA_image_0102",
+      "ground_truth": [
+        {
+          "image_id": "OjqgeaQACA_image_0102",
+          "relevance_score": 3,
+          "reason": "四分格中包含葉背因高濕發生水腫組織（浮腫病）及組織破裂乾枯破孔的明確微距影像。"
+        }
+      ],
+      "user_question": "有張圖好像拍番茄葉背冒出很多奇怪的綠色小水泡破掉，另一角還有花蕾變乾褐掉下來，這幾格病徵照能拿出來嗎？",
+      "rag_context_summary": "Text-RAG 已討論設施高濕引發葉背水腫與高溫落蕾等非傳染性障害，需以多格微距症狀照協助判讀。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "visual_symptom_match",
+        "missing_figure_title"
+      ]
+    },
+    {
+      "query_id": "RAG2_0143",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "成熟紅番茄頂端出現大面積不正常黃綠交界褪色環區甚至微微乾扁的轉色失敗果實",
+      "source_doc": "小果番茄設施栽培及健康管理技術.pdf",
+      "target_image_id": "OjqgeaQACA_image_0108",
+      "ground_truth": [
+        {
+          "image_id": "OjqgeaQACA_image_0108",
+          "relevance_score": 3,
+          "reason": "特寫展示番茄頂果肩部位呈大片鮮黃不轉紅的「黃肩果」典型外觀異常。"
+        }
+      ],
+      "user_question": "番茄整顆大部份都紅了，只有靠果蒂肩膀那一圈死都不轉紅而且黃黃硬硬乾乾的，這種視覺對照照片在哪？",
+      "rag_context_summary": "Text-RAG 已說明光溫異常與鉀鈣失衡造成的黃肩果現象，需對應視覺外觀照片供分級剔除。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "visual_symptom_match",
+        "missing_figure_title"
+      ]
+    },
+    {
+      "query_id": "RAG2_0144",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "深綠色心形洋香瓜大葉子覆蓋溫室手拿不鏽鋼鐵尺橫著測量寬度超過三十公分特寫",
+      "source_doc": "設施洋香瓜健康管理技術.pdf",
+      "target_image_id": "lU6Tcmmvrl_image_0040",
+      "ground_truth": [
+        {
+          "image_id": "lU6Tcmmvrl_image_0040",
+          "relevance_score": 3,
+          "reason": "完全吻合實景畫面：溫室背景下農人手持銀色鐵尺橫貼於展開的巨型洋香瓜葉片上測量超過30cm寬。"
+        }
+      ],
+      "user_question": "課本裡面有一張人手拿著長長的銀色鐵尺在溫室棚架前直接量一張大綠葉寬度，表示長勢很壯的照片是哪張？",
+      "rag_context_summary": "Text-RAG 已指出功能葉寬超過30公分象徵肥水管理成功，需提取該張鐵尺實測視覺圖。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "clip_visual",
+        "no_caption_entity"
+      ]
+    },
+    {
+      "query_id": "RAG2_0145",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "果皮還沒長好網紋卻出現局部深色暗綠斑駁、凹凸畸形不長網的洋香瓜病果特寫",
+      "source_doc": "設施洋香瓜健康管理技術.pdf",
+      "target_image_id": "lU6Tcmmvrl_image_0039",
+      "ground_truth": [
+        {
+          "image_id": "lU6Tcmmvrl_image_0039",
+          "relevance_score": 3,
+          "reason": "同組含網紋形成期感染病毒病造成果皮局部分色暗綠、網紋發育停滯之病果與施設滴灌圖。"
+        }
+      ],
+      "user_question": "在網室土耕滴灌那章節，有沒有拍到一顆網紋沒長出來、表面一塊塊深綠斑駁受傷的畸形瓜照片？",
+      "rag_context_summary": "Text-RAG 已提及病毒病於網紋形成期侵染會阻礙果皮龜裂癒合網紋形成，需圖示病果表面紋理。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "visual_symptom_match",
+        "missing_figure_title"
+      ]
+    },
+    {
+      "query_id": "RAG2_0146",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "兩個銀色金屬手搖轉動器材並排 左邊是專業帶水槽右邊用塑膠水管與棉球自製的濕度計",
+      "source_doc": "溫網室搭建要點與抗風措施.pdf",
+      "target_image_id": "EDr1Zaysrm_image_0062",
+      "ground_truth": [
+        {
+          "image_id": "EDr1Zaysrm_image_0062",
+          "relevance_score": 3,
+          "reason": "圖5.3將專業手搖式乾濕球溫度計（左）與自製簡易型手搖感測器材（右）並排對比，視覺極度鮮明。"
+        }
+      ],
+      "user_question": "我記得裡面有一張左邊擺專業銀色手搖儀、右邊自己土炮組裝的簡易搖動乾濕球溫度計對照圖？",
+      "rag_context_summary": "Text-RAG 已說明農民可自製手搖乾濕球校正廉價電子濕度計誤差，需出示對比實體照。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "clip_visual",
+        "hardware_comparison"
+      ]
+    },
+    {
+      "query_id": "RAG2_0147",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "灰色方盒外殼上面有黃黑或紅黑按鈕與旋鈕標尺 旁邊還有電磁線圈拆解與接點圖號",
+      "source_doc": "溫網室搭建要點與抗風措施.pdf",
+      "target_image_id": "EDr1Zaysrm_image_0028",
+      "ground_truth": [
+        {
+          "image_id": "EDr1Zaysrm_image_0028",
+          "relevance_score": 3,
+          "reason": "圖1.22與圖1.23組圖同時呈現金屬電磁開關外盒接點配電結構及三相逆相保護器外觀。"
+        }
+      ],
+      "user_question": "電氣安全那幾頁裡有電磁開關搭配逆相保護器的實際配電開關器外觀照片，幫我調出來給電工看。",
+      "rag_context_summary": "Text-RAG 已解析三相動力電源防欠相逆轉保護概念，需呈現實體開關與保護器元件照。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "clip_visual",
+        "electrical"
+      ]
+    },
+    {
+      "query_id": "RAG2_0148",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "黑色塑膠護套把熱燙的金屬彎曲錏管緊緊包住再用壓條與S型鐵絲固定塑膠布的節點照",
+      "source_doc": "溫網室搭建要點與抗風措施.pdf",
+      "target_image_id": "EDr1Zaysrm_image_0057",
+      "ground_truth": [
+        {
+          "image_id": "EDr1Zaysrm_image_0057",
+          "relevance_score": 3,
+          "reason": "四張拼貼特寫（圖4.3~4.6）完整展示壓條、S線、塑膠膜夾固及用絕緣護套隔熱保護塑膠膜的工法。"
+        }
+      ],
+      "user_question": "夏天鐵管被太陽曬到爆燙常把溫室塑膠布燙破，那組把黑色保護套包在鐵架跟壓條槽旁邊的細節照在哪？",
+      "rag_context_summary": "Text-RAG 已指出應在錏管與塑膠膜接觸處加裝絕緣護套防止高熱老化裂解，需補上施工特寫。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "clip_visual",
+        "installation_detail"
+      ]
+    },
+    {
+      "query_id": "RAG2_0149",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "藍黑色塑膠盤裝水插在綠色水田邊 以及在柚子樹下疊放好幾層厚木板誘蟲的田間裝置",
+      "source_doc": "非化學農藥植物保護技術.pdf",
+      "target_image_id": "RaIFMzsdct_image_0009",
+      "ground_truth": [
+        {
+          "image_id": "RaIFMzsdct_image_0009",
+          "relevance_score": 3,
+          "reason": "並列水稻田設置黃色水盤與設施內吊掛顏色黏板實照（並接續0011水盤/黏板/木板誘卵）。"
+        },
+        {
+          "image_id": "RaIFMzsdct_image_0011",
+          "relevance_score": 2,
+          "reason": "包含疊木板產卵與省電燈泡的完整物理誘殺四格照"
+        }
+      ],
+      "user_question": "有一張是黃色大盤子直接裝水放在綠油油稻秧旁誘殺飛蟲，旁邊配設施裡吊著黏蟲板的照片對嗎？",
+      "rag_context_summary": "Text-RAG 已論及免用藥黃色水盤與黏板密度監測之雙重用途，需匹配這張田間雙景色照。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "clip_visual",
+        "field_setup"
+      ]
+    },
+    {
+      "query_id": "RAG2_0150",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "透明大寶特瓶裡面裝著洗碗精、金色葵花油跟清水 農人正拿起來搖晃混勻乳化油劑",
+      "source_doc": "非化學農藥植物保護技術.pdf",
+      "target_image_id": "RaIFMzsdct_image_0061",
+      "ground_truth": [
+        {
+          "image_id": "RaIFMzsdct_image_0061",
+          "relevance_score": 3,
+          "reason": "步驟性實拍如何將洗碗精與葵花油置入透明寶特瓶中劇烈搖晃配製自製乳化防蟲液。"
+        }
+      ],
+      "user_question": "有沒有一張手把葵花油跟洗碗精裝在透明寶特瓶裡用力搖晃成白色乳液的照片？書上說居家很實用！",
+      "rag_context_summary": "Text-RAG 已分享葵花油與介面活性劑自製物理窒息殺蟲劑配製步驟，需搭配居家混勻實景。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "clip_visual",
+        "missing_figure_title"
+      ]
+    },
+    {
+      "query_id": "RAG2_0151",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "像八隻腳的大蜘蛛趴在葉片上身上的條紋像錨 旁邊寫說要放過牠們不要誤殺",
+      "source_doc": "非化學農藥植物保護技術.pdf",
+      "target_image_id": "RaIFMzsdct_image_0045",
+      "ground_truth": [
+        {
+          "image_id": "RaIFMzsdct_image_0045",
+          "relevance_score": 3,
+          "reason": "清晰微距拍攝田間益蟲「錨紋貓蛛」停棲於作物枝葉伺機伏擊害蟲的畫面。"
+        }
+      ],
+      "user_question": "田裡面有一種長腿不結網、腳上長毛像蜘蛛的貓蛛，照片裡近拍牠整隻的模樣能看清楚不要被當成紅蜘蛛噴掉嗎？",
+      "rag_context_summary": "Text-RAG 已澄清蜘蛛與紅蜘蛛（葉蟎）天差地遠且捕食效率高，需附上貓蛛辨識高畫質圖。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "clip_visual",
+        "lookalike_clarification"
+      ]
+    },
+    {
+      "query_id": "RAG2_0152",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "各種彩色鮮豔的花生米排開 有深紫黑、亮紅、淺粉與條紋花紋多種種皮色彩",
+      "source_doc": "臺灣花生栽培技術及收穫調製.pdf",
+      "target_image_id": "YzZ15GgEp8_image_0023",
+      "ground_truth": [
+        {
+          "image_id": "YzZ15GgEp8_image_0023",
+          "relevance_score": 3,
+          "reason": "聚集呈現多種紅、紫黑、乳白及斑紋種皮的豐富色彩花生種子圖譜。"
+        }
+      ],
+      "user_question": "報告裡面有一張把黑、紅、斑紋等好幾種不同顏色種皮的花生仁擺在一起展現遺傳多樣性的圖在哪？",
+      "rag_context_summary": "Text-RAG 已探討本土加工區隔化選育彩色花生新品種趨勢，需呈現該張多色彩種仁合集照。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "clip_visual",
+        "color_variation"
+      ]
+    },
+    {
+      "query_id": "RAG2_0153",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "大叢綠葉上滿佈細小白色點點 背面卻群集紅色小小蜘蛛在爬動結網的受害狀四格照",
+      "source_doc": "臺灣花生栽培技術及收穫調製.pdf",
+      "target_image_id": "YzZ15GgEp8_image_0051",
+      "ground_truth": [
+        {
+          "image_id": "YzZ15GgEp8_image_0051",
+          "relevance_score": 3,
+          "reason": "四格對照花生小綠葉蟬成蟲、赤葉蟎成蟎、葉背群集危害狀以及造成的葉面密集白斑點。"
+        }
+      ],
+      "user_question": "花生葉片正面看起來密密麻麻一點一點白白的像被細針扎，但把葉子翻過來卻是一堆暗紅色小蟎蟲在爬？",
+      "rag_context_summary": "Text-RAG 已區分小綠葉蟬造成葉緣焦黃與赤葉蟎造成葉面密集小白斑之徵狀，需四格圖比對。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "visual_symptom_match",
+        "missing_figure_title"
+      ]
+    },
+    {
+      "query_id": "RAG2_0154",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "褐色枯死植物組織裡面包著一顆一顆烏黑小圓球 四格對照旱田一整片變枯與小黑點顯微圖",
+      "source_doc": "胡麻栽培管理技術.pdf",
+      "target_image_id": "WGGmmN1Z9M_image_0029",
+      "ground_truth": [
+        {
+          "image_id": "WGGmmN1Z9M_image_0029",
+          "relevance_score": 3,
+          "reason": "精準對應四格實拍照（全區萎凋枯死田景＋乾燥組織表面與內部嵌入之黑色菌核微小黑點放大鏡）。"
+        }
+      ],
+      "user_question": "我記得書上有張四格圖：上面是大片乾枯掉的黑胡麻田跟矮小病株，下面兩格是近拍枯褐色莖裡面卡著一顆黑黑的核！",
+      "rag_context_summary": "Text-RAG 已敘述嚴重土傳枯萎後期莖表出現黑色微粒的病程，需找出該四格巨細靡遺對照照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "clip_visual",
+        "visual_verified",
+        "missing_figure_title"
+      ]
+    },
+    {
+      "query_id": "RAG2_0155",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "收割下來的長條胡麻一把一把綁起來 十幾束交叉靠在一起立在泥土上曬乾",
+      "source_doc": "胡麻栽培管理技術.pdf",
+      "target_image_id": "WGGmmN1Z9M_image_0040",
+      "ground_truth": [
+        {
+          "image_id": "WGGmmN1Z9M_image_0040",
+          "relevance_score": 3,
+          "reason": "雙格照展示人工收割胡麻綁成束後於田間數捆交叉斜立堆疊通風乾燥的傳統農法現場。"
+        }
+      ],
+      "user_question": "以前看長輩採完黑胡麻會捆成一束束然後像搭帳篷一樣交叉立在田裡面曬太陽後熟，手冊裡有拍出來嗎？",
+      "rag_context_summary": "Text-RAG 已說明利用割捆後直立交叉日曬完成蒴果乾燥及拍打落粒步驟，需呈現傳統曬麻景觀。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "clip_visual",
+        "traditional_farming"
+      ]
+    },
+    {
+      "query_id": "RAG2_0156",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "綠綠的葉片在水中浮起來展開排成一整朵 還有長在水裡的白色帶黃點菱角花",
+      "source_doc": "菱角友善栽培管理.pdf",
+      "target_image_id": "xg4c25IDRi_image_0007",
+      "ground_truth": [
+        {
+          "image_id": "xg4c25IDRi_image_0007",
+          "relevance_score": 3,
+          "reason": "並陳圖3菱角小花以及圖4簇生浮葉向外展延形成漂亮幾何排列「菱盤」的水面特寫。"
+        }
+      ],
+      "user_question": "菱角在池塘水面上葉片一圈圈像萬花筒排成一盤一盤的，還有剛開出的小型白色菱角花長什麼樣？",
+      "rag_context_summary": "Text-RAG 已說明浮水葉葉柄具氣囊助浮力並形成主要光合作用單元，需呈現菱花與菱盤特寫。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "clip_visual",
+        "botanical_photo"
+      ]
+    },
+    {
+      "query_id": "RAG2_0157",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "白色麻布袋裝得滿滿的 旁邊水槽泡著剛撈起選洗完的黑色菱角在挑壞果分級",
+      "source_doc": "菱角友善栽培管理.pdf",
+      "target_image_id": "xg4c25IDRi_image_0016",
+      "ground_truth": [
+        {
+          "image_id": "xg4c25IDRi_image_0016",
+          "relevance_score": 3,
+          "reason": "圖15呈現採收後將大量菱角泡在水槽裡手工漂洗浮水壞果與分級選別作業，搭配圖16麻袋裝包。"
+        },
+        {
+          "image_id": "xg4c25IDRi_image_0018",
+          "relevance_score": 2,
+          "reason": "圖16 裝入麻布袋打包出貨情形"
+        }
+      ],
+      "user_question": "菱角從水池拔起來滿身淤泥怎麼洗乾淨分好壞？有沒有在水池邊搓洗選別跟裝進麻布袋出貨的現場照？",
+      "rag_context_summary": "Text-RAG 已概述採收後利用浮水汰除空果並水洗入袋保鮮程序，需配合實際洗選裝袋作業照。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "clip_visual",
+        "postharvest"
+      ]
+    },
+    {
+      "query_id": "RAG2_0158",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "寬闊水田被耙土機打得平滑如鏡面 稍微沉澱兩三天準備插秧的整地景象",
+      "source_doc": "有機水稻栽培管理技術.pdf",
+      "target_image_id": "gFilTqsquh_image_0006",
+      "ground_truth": [
+        {
+          "image_id": "gFilTqsquh_image_0006",
+          "relevance_score": 3,
+          "reason": "前後對照表現水田整地要求平整以及整平沉澱2~3天土表稍硬即可插秧的標準水田鏡面狀態。"
+        }
+      ],
+      "user_question": "插秧機進場前把水田翻泥磨平，到底要平整到水有多淺多鏡面才不算陷機也不會積水爛秧？",
+      "rag_context_summary": "Text-RAG 已叮嚀整地力求水準平坦並靜置沉澱泥漿防幼秧滅頂，需附上標準整平後等待插秧水田。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "clip_visual",
+        "missing_figure_title"
+      ]
+    },
+    {
+      "query_id": "RAG2_0159",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "綠油油稻葉邊緣出現一整條乾白像波浪一樣的長斑 與另一張透明油漬條紋葉片並比",
+      "source_doc": "有機水稻栽培管理技術.pdf",
+      "target_image_id": "gFilTqsquh_image_0028",
+      "ground_truth": [
+        {
+          "image_id": "gFilTqsquh_image_0028",
+          "relevance_score": 3,
+          "reason": "展現水稻白葉枯病沿葉緣呈波浪狀擴展之灰白色條紋，可搭配圖29細菌性條斑病水浸透明斑比對。"
+        },
+        {
+          "image_id": "gFilTqsquh_image_0029",
+          "relevance_score": 2,
+          "reason": "同頁之細菌性條斑病半透明水浸斑點對比"
+        }
+      ],
+      "user_question": "水稻葉片邊緣變灰白又起波浪狀條紋枯掉，是不是常在颱風暴雨吹傷葉緣後發生的那個病？",
+      "rag_context_summary": "Text-RAG 已解釋白葉枯病病原菌經強風雨傷口入侵葉緣維管束擴散，需呈現經典波浪條斑照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "visual_symptom_match",
+        "disease_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0160",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "溫室內部並排兩條超長的高架方形床架 裡面鋪著深綠色配亮橘色邊緣的防水布條",
+      "source_doc": "魚菜共生系統原理與方法.pdf",
+      "target_image_id": "Wh13bSpYJn_image_0012",
+      "ground_truth": [
+        {
+          "image_id": "Wh13bSpYJn_image_0012",
+          "relevance_score": 3,
+          "reason": "精準對應已實圖檢查過之畫面：溫室內兩條長條高架深水栽培(DWC)植床鋪設綠橘雙色防水布。"
+        }
+      ],
+      "user_question": "要自己DIY做長條深水培（DWC）高架魚菜槽，書裡有那張綠底橘邊長條防滲帆布已經架在鐵架上的照片嗎？",
+      "rag_context_summary": "Text-RAG 已介紹DWC水槽內襯無毒防水布與保麗龍浮板結構，需提取該張綠橘槽體完成照。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "clip_visual",
+        "visual_verified"
+      ]
+    },
+    {
+      "query_id": "RAG2_0161",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "魚菜共生溫室裡 老闆站在一整排養殖池和浮板生菜架旁講解的場域綜合照片組",
+      "source_doc": "魚菜共生系統原理與方法.pdf",
+      "target_image_id": "Wh13bSpYJn_image_0054",
+      "ground_truth": [
+        {
+          "image_id": "Wh13bSpYJn_image_0054",
+          "relevance_score": 3,
+          "reason": "六格全場域全景（農場外觀、老闆講解、DWC萵苣、循環水導入、FAD栽培及養殖魚種銀鱸）。"
+        }
+      ],
+      "user_question": "想知道真正商業化運作的魚菜共生觀光農場裡面整區長什麼樣子，從養銀鱸魚池到浮板萵苣一整組實景照有嗎？",
+      "rag_context_summary": "Text-RAG 已收錄實際農場範例運作規模與產出蔬菜魚種案例，需呈現多格實地參訪總覽。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "clip_visual",
+        "case_study"
+      ]
+    },
+    {
+      "query_id": "RAG2_0162",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "整株草藥突然萎軟垂頭倒在黑色塑膠抑草蓆上面 底層葉片變咖啡色乾皺",
+      "source_doc": "丹參病蟲害圖說.pdf",
+      "target_image_id": "bfEo6aZMJ3_image_0015",
+      "ground_truth": [
+        {
+          "image_id": "bfEo6aZMJ3_image_0015",
+          "relevance_score": 3,
+          "reason": "實圖核對之影像：黑地膜田埂上植株中心蓮座頂芽軟垂、外圍老葉褐化乾枯萎凋，呈現典型丹參青枯病徵。"
+        }
+      ],
+      "user_question": "在鋪滿黑抑草蓆的田裡，有株綠葉莖梗整個從中心塌軟倒下去、外葉還焦黑的植株近拍照是對應哪種萎凋病？",
+      "rag_context_summary": "Text-RAG 已分析細菌阻塞導管造成急遽失水萎凋機制，需直接對應此張視覺徵狀明顯照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "clip_visual",
+        "visual_verified"
+      ]
+    },
+    {
+      "query_id": "RAG2_0163",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "把泥土翻起來 看到紅棕色像小蘿蔔一樣粗壯的肥大中藥根系表面整段黑爛腐壞",
+      "source_doc": "丹參病蟲害圖說.pdf",
+      "target_image_id": "bfEo6aZMJ3_image_0008",
+      "ground_truth": [
+        {
+          "image_id": "bfEo6aZMJ3_image_0008",
+          "relevance_score": 3,
+          "reason": "清晰呈現丹參罹患疫病後地下肥厚紅色藥用主根表面呈黑褐色水浸腐爛的損害外觀。"
+        }
+      ],
+      "user_question": "採收挖土時看到原本應該橘紅健康的丹參根條外表全爛得黑黑爛爛的，這是疫病感染地下根系的樣子嗎？",
+      "rag_context_summary": "Text-RAG 已區分疫病引起外皮褐腐與青枯病維管束內部褐化的剖面差異，需附根表腐爛實照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "visual_symptom_match",
+        "root_disease"
+      ]
+    },
+    {
+      "query_id": "RAG2_0164",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "對照兩種不同網子織法 左邊大孔、右邊密密麻麻 刻度尺寫0.1英吋旁邊標著6針跟9針",
+      "source_doc": "加強型蔬果水平棚架網室搭建要點.pdf",
+      "target_image_id": "wr3hoLgUZh_image_0013",
+      "ground_truth": [
+        {
+          "image_id": "wr3hoLgUZh_image_0013",
+          "relevance_score": 3,
+          "reason": "圖12實拍並排顯示6針（左）與9針（右）針織網的不規則彈性網孔與0.1英吋標尺對照。"
+        }
+      ],
+      "user_question": "除了一目一目的平織防蟲網，有一種紋路不太規則的「針織網」也有放進刻度尺旁邊嗎？想看6針跟9針差別。",
+      "rag_context_summary": "Text-RAG 已補充針織網與平織網的網格形態與抗風張力差異，需抽出圖12特寫樣本照。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "clip_visual",
+        "material_comparison"
+      ]
+    },
+    {
+      "query_id": "RAG2_0165",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "一片農田泥土乾得裂開變成硬塊 旁邊像灰白硬石 另一塊卻看起來很潮濕爛泥巴",
+      "source_doc": "生物炭於短期作物田間應用技術.pdf",
+      "target_image_id": "ttV6pKxDLX_image_0014",
+      "ground_truth": [
+        {
+          "image_id": "ttV6pKxDLX_image_0014",
+          "relevance_score": 3,
+          "reason": "圖10生動呈現恆春地區洋蔥黏重土壤旱時龜裂堅硬如石塊、雨時泥濘積水阻礙鱗莖擴大的田況。"
+        },
+        {
+          "image_id": "ttV6pKxDLX_image_0015",
+          "relevance_score": 2,
+          "reason": "圖11 展示同樣黏土表土乾燥鹽化泛白現象"
+        }
+      ],
+      "user_question": "為什麼書裡特別說恆春種洋蔥的泥巴地「乾時硬、濕時濘」很傷根系？田現場真的龜裂那麼誇張嗎？",
+      "rag_context_summary": "Text-RAG 已論述極端物理粘土限制球莖膨大，需出示圖10原圖讓讀者體會土壤劣化嚴重性。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "clip_visual",
+        "soil_problem"
+      ]
+    },
+    {
+      "query_id": "RAG2_0166",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "一整條田埂從土壤上方一公分處莖桿整個發黑變暗褐色 植株看起來沒力垂倒",
+      "source_doc": "仙草病蟲害防治安全生產技術.pdf",
+      "target_image_id": "1iVVB1gAQq_image_0005",
+      "ground_truth": [
+        {
+          "image_id": "1iVVB1gAQq_image_0005",
+          "relevance_score": 3,
+          "reason": "圖5呈現仙草遭受疫病侵襲導致莖基部全面黑化壞死的典型徵狀（可對比圖6高畦排水對照）。"
+        },
+        {
+          "image_id": "1iVVB1gAQq_image_0006",
+          "relevance_score": 2,
+          "reason": "圖6 高畦整地促進排水減輕疫病田間照"
+        }
+      ],
+      "user_question": "仙草莖部靠近地面的那一節變成黑褐色乾癟，上面枝葉就跟著名垂枯死，圖集裡有莖部發黑特寫照嗎？",
+      "rag_context_summary": "Text-RAG 已強調雨後排水不良最易讓疫病菌侵入莖基部，需呈現圖5典型黑莖徵狀。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "visual_symptom_match",
+        "stem_rot"
+      ]
+    },
+    {
+      "query_id": "RAG2_0167",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "好幾隻白白胖胖軟軟的米蟲樣大肥蟲 鑽進切開的中空稻稈莖裡面在咬組織",
+      "source_doc": "水稻主要病蟲害整合性管理(IPM).pdf",
+      "target_image_id": "DgKQkCokZr_image_0011",
+      "ground_truth": [
+        {
+          "image_id": "DgKQkCokZr_image_0011",
+          "relevance_score": 3,
+          "reason": "圖十剖開稻莖暴露正在稻稈內部蛀食的大螟幼蟲肥厚蟲體與通道褐變組織。"
+        },
+        {
+          "image_id": "DgKQkCokZr_image_0010",
+          "relevance_score": 2,
+          "reason": "圖十一 蛀食後切斷養分造成田間散生零星白穗"
+        }
+      ],
+      "user_question": "田裡看到一根一根零散的白穗，把稻稈拿刀剖開裡面竟然有隻粗粗粉紅米白色的蛀心大蟲，圖十就是嗎？",
+      "rag_context_summary": "Text-RAG 已介紹螟蟲（二化螟、三化螟、大螟）蛀食節間導致死心或白穗，需附上剖莖見蟲照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "clip_visual",
+        "pest_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0168",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "畫有彩色線條跟灰底的網頁系統畫面 最上方分項選單旁邊列著即時氣象、二氧化碳跟感測數據卡片",
+      "source_doc": "結合雲端服務平台之溫室無線通訊感測系統開發.pdf",
+      "target_image_id": "4wlUuxFmaH_image_0011",
+      "ground_truth": [
+        {
+          "image_id": "4wlUuxFmaH_image_0011",
+          "relevance_score": 3,
+          "reason": "圖9完整截圖雲端服務平台之Web UI入口介面及各場域即時環境數據瀏覽視窗。"
+        },
+        {
+          "image_id": "4wlUuxFmaH_image_0004",
+          "relevance_score": 2,
+          "reason": "圖5 本機參數設定子頁面介面"
+        }
+      ],
+      "user_question": "使用者用電腦打開這個農業物聯網系統的網頁平台時，第一眼看到的雲端入口介面截圖長怎樣？",
+      "rag_context_summary": "Text-RAG 已介紹本雲端平台支援跨場域瀏覽與帳號授權監控，需提供實際前端畫面圖證。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "clip_visual",
+        "ui_screenshot"
+      ]
+    },
+    {
+      "query_id": "RAG2_0169",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "深黑色圓形培養皿裡面長滿一團一團乳白色邊緣起皺紋放射狀的不規則細菌菌落",
+      "source_doc": "應用枯草桿菌KHY8菌株防治芒果重要病害.pdf",
+      "target_image_id": "k0x5glnUKN_image_0005",
+      "ground_truth": [
+        {
+          "image_id": "k0x5glnUKN_image_0005",
+          "relevance_score": 3,
+          "reason": "直接驗證過圖片內容：深色培養基平皿上呈放射狀皺摺白霧邊緣的典型枯草桿菌KHY8菌落單株特寫。"
+        }
+      ],
+      "user_question": "報告裡面有一張單獨拍在深黑洋菜膠培養皿上、白色周緣有點皺摺像小絨球一樣的菌落特寫照是在哪頁？",
+      "rag_context_summary": "Text-RAG 已說明分離純化後的枯草桿菌KHY8菌落生長型態與高活力特徵，需提取該菌落單照。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "clip_visual",
+        "visual_verified",
+        "missing_figure_title"
+      ]
+    },
+    {
+      "query_id": "RAG2_0170",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "白色三角網罩或誘蟲盒掛在青蔥綠油油的畦面上方竹竿 用來吸引抓公的夜蛾",
+      "source_doc": "青蔥甜菜夜蛾綜合防治.pdf",
+      "target_image_id": "hKR8PRAB8Z_image_0008",
+      "ground_truth": [
+        {
+          "image_id": "hKR8PRAB8Z_image_0008",
+          "relevance_score": 3,
+          "reason": "實景拍攝青蔥田區內懸掛於恰當離地高度的性費洛蒙誘殺器作業場景。"
+        },
+        {
+          "image_id": "hKR8PRAB8Z_image_0010",
+          "relevance_score": 2,
+          "reason": "被誘殺或作為對象之甜菜夜蛾成蟲近拍"
+        }
+      ],
+      "user_question": "在青蔥田裡懸掛性費洛蒙誘蟲盒進行共同防治時，高度和位置在田埂上實際架起來長怎樣？",
+      "rag_context_summary": "Text-RAG 已建議每分地均勻吊掛並迎風擺放誘捕雄蛾減少交配，需補田間吊掛高度範例圖。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "clip_visual",
+        "ipm_field"
+      ]
+    },
+    {
+      "query_id": "RAG2_0171",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "一堆去籽後的暗紅色厚肉洛神花萼倒進不鏽鋼洗滌水槽 旁邊水龍頭開著流動清水沖洗",
+      "source_doc": "洛神葵‘臺東6號’黑晶乾燥加工技術.pdf",
+      "target_image_id": "Juv2MM627M_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "Juv2MM627M_image_0003",
+          "relevance_score": 3,
+          "reason": "清楚記錄使用流動清水反覆漂洗新鮮去籽洛神葵果萼以去除殘留土塵與微蟲的前處理畫面。"
+        },
+        {
+          "image_id": "Juv2MM627M_image_0006",
+          "relevance_score": 2,
+          "reason": "剛去掉種籽的新鮮整顆紅色洛神果萼特寫"
+        }
+      ],
+      "user_question": "黑晶洛神在泡鹽水之前的第一道前置作業，去完籽用流動清水洗花萼的實景圖在哪一格？",
+      "rag_context_summary": "Text-RAG 已詳述清洗去雜確保食品衛生安全步驟，需抽取對應流水漂洗作業實拍圖。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "clip_visual",
+        "food_processing"
+      ]
+    },
+    {
+      "query_id": "RAG2_0172",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "一條綠色三稜狀肉質莖上出現一大塊發白枯乾凹陷腐爛的面積幾乎超過三分之二的焦痕",
+      "source_doc": "遮光處理對防範紅龍果肉質莖日燒傷害之研究.pdf",
+      "target_image_id": "OXYvWXKqGa_image_0006",
+      "ground_truth": [
+        {
+          "image_id": "OXYvWXKqGa_image_0006",
+          "relevance_score": 3,
+          "reason": "Level 4展示日燒傷害已蔓延大半條紅龍果肉質莖、組織褪綠褐腐壞死的嚴重等級實證。"
+        },
+        {
+          "image_id": "OXYvWXKqGa_image_0009",
+          "relevance_score": 2,
+          "reason": "Level 5 最末端全枯白腐極嚴重級對照"
+        }
+      ],
+      "user_question": "紅龍果莖被太陽曬傷到幾乎整條面都潰爛變黃白的「4級重度日燒」跟正常綠莖看圖差距多大？",
+      "rag_context_summary": "Text-RAG 已區分輕度黃化(1~2級)與大面積壞疽影響產量開花(4~5級)，需高階日燒分級圖。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "visual_symptom_match",
+        "severity_scale"
+      ]
+    },
+    {
+      "query_id": "RAG2_0173",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "棕色小米幼嫩葉背長出一層白粉粉黴狀物 正面則變成一條一條淡黃白相間的長條紋",
+      "source_doc": "小米關鍵病蟲害整合管理模式建立.pdf",
+      "target_image_id": "UPYPvhqbFq_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "UPYPvhqbFq_image_0001",
+          "relevance_score": 3,
+          "reason": "圖1對照呈現小米露菌病早期在葉片正面出現的黃白縱向條斑以及葉背密生白色孢子囊黴層。"
+        }
+      ],
+      "user_question": "除了後面穗子長成掃把狀之外，小時候小米葉面上出現長長黃白條斑、葉背發白毛的初期感染照片有嗎？",
+      "rag_context_summary": "Text-RAG 已描述露菌病先從葉條斑發展至系統性侵害抽穗，需輔以圖1初期葉部雙面徵狀。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "visual_symptom_match",
+        "early_symptom"
+      ]
+    },
+    {
+      "query_id": "RAG2_0174",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "三張並列展示綠色青花菜、大豆嫩苗跟紅番茄被鳥類啄出缺口或吃光嫩芽的受害慘狀",
+      "source_doc": "農用雷射驅鳥器.pdf",
+      "target_image_id": "XbMCnI9yFR_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "XbMCnI9yFR_image_0003",
+          "relevance_score": 3,
+          "reason": "三合一對照展現台灣農田常見鳥害損失現場（由左至右為大豆、青花菜葉片被啄碎與番茄果實啄洞）。"
+        }
+      ],
+      "user_question": "這報告開頭說鳥類超愛吃不同蔬菜和水果，裡面有把大豆、花椰菜還有番茄被鳥啄爛的照片排一起嗎？",
+      "rag_context_summary": "Text-RAG 已列舉豆苗、花菜、茄果等多樣作物面臨麻雀與鳩鴿啃啄風險，需附上該組受災三格照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "clip_visual",
+        "pest_damage"
+      ]
+    },
+    {
+      "query_id": "RAG2_0175",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "農夫開著一台有遮陽頂棚的四輪小型水田機械在插好秧的水稻行間行駛進行物理除草",
+      "source_doc": "水稻田常見雜草及其管理技術.pdf",
+      "target_image_id": "1ETk3iqwvv_image_0006",
+      "ground_truth": [
+        {
+          "image_id": "1ETk3iqwvv_image_0006",
+          "relevance_score": 3,
+          "reason": "實拍乘坐式水田除草機在已插秧之稻田行株間進行機械中耕除草之機身外觀與作業情形。"
+        },
+        {
+          "image_id": "1ETk3iqwvv_image_0005",
+          "relevance_score": 2,
+          "reason": "有機水田常伴生之畔茅雜草外觀"
+        },
+        {
+          "image_id": "1ETk3iqwvv_image_0002",
+          "relevance_score": 2,
+          "reason": "田埂邊死角配合人工補除雜草"
+        }
+      ],
+      "user_question": "大面積有機稻作如果手推除草機太累，有開著像迷你農耕車一樣「人坐上去開」的水田除草機圖片嗎？",
+      "rag_context_summary": "Text-RAG 已介紹乘坐式動力除草機大幅降低勞力成本與除草效率，需提供實機作業圖。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "clip_visual",
+        "no_surrounding_text"
+      ]
+    },
+    {
+      "query_id": "RAG2_0176",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "黑底圖片上有顆白色大蒜瓣被畫歪了方向箭頭 表示電腦演算法判別錯哪邊是芽尖的失敗圖",
+      "source_doc": "蒜瓣樣態影像辨識之研究.pdf",
+      "target_image_id": "8M9x2bL3gH_image_0008",
+      "ground_truth": [
+        {
+          "image_id": "8M9x2bL3gH_image_0008",
+          "relevance_score": 3,
+          "reason": "圖9清楚呈現因蒜瓣形狀不對稱或陰影干擾導致系統將芽尖方向標定錯誤的失敗分析個案。"
+        }
+      ],
+      "user_question": "做機械視覺研究都要檢討失敗案例，文章最後「圖9」拍大蒜瓣芽尖判斷搞反方向的錯誤圖片在哪？",
+      "rag_context_summary": "Text-RAG 已討論部分鈍形蒜瓣造成主軸距判誤差需改良演算法之瓶頸，需補上圖9誤差個案。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "clip_visual",
+        "error_analysis"
+      ]
+    },
+    {
+      "query_id": "RAG2_0177",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "同一株綠豆上面有的豆莢已經變黑成熟爆開 有的卻還青綠色甚至同時在開黃色花",
+      "source_doc": "綠豆機械化採收之注意要點.pdf",
+      "target_image_id": "HlCnkPfeka_image_0000",
+      "ground_truth": [
+        {
+          "image_id": "HlCnkPfeka_image_0000",
+          "relevance_score": 3,
+          "reason": "圖二直擊綠豆植株因無限生長習性導致同株同時存在黑熟莢、綠未熟莢與新花朵的成熟期不一致問題。"
+        },
+        {
+          "image_id": "HlCnkPfeka_image_0001",
+          "relevance_score": 2,
+          "reason": "圖一 綠豆莢果從開花到完全成熟約19天的連續發育紀錄"
+        }
+      ],
+      "user_question": "開收割機進去割綠豆最怕上面還綠綠濕濕的、下面已經熟透裂掉，這篇有拍到同株熟度差很多的困擾圖嗎？",
+      "rag_context_summary": "Text-RAG 已解釋綠豆無限花序造成批次收穫夾雜率升高問題，需配圖二實株熟期落差照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "clip_visual",
+        "crop_maturity"
+      ]
+    },
+    {
+      "query_id": "RAG2_0178",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "溫室內站滿戴口罩農友正在聽穿著深色Polo衫研究員手比黑色大水塔跟過濾設備現場教學",
+      "source_doc": "智慧監控系統於溫室草莓栽培管理應用.pdf",
+      "target_image_id": "MUMthefkJK_image_0004",
+      "ground_truth": [
+        {
+          "image_id": "MUMthefkJK_image_0004",
+          "relevance_score": 3,
+          "reason": "與視覺檢查完全一致：圖5為溫室現場觀摩會實景，講師指著牆邊自動化水肥黑色儲桶與過濾管閥系統解說。"
+        }
+      ],
+      "user_question": "我有看到一張好多穿便服跟戴口罩的農民擠在草莓高架溫室裡，聽專家指著黑大水塔和管線解說的照片！",
+      "rag_context_summary": "Text-RAG 已報導改良場辦理草苺智慧灌溉場域推廣觀摩會成果，需配出該張實地教學場景。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "clip_visual",
+        "visual_verified"
+      ]
+    },
+    {
+      "query_id": "RAG2_0179",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "一盒一盒裝著綠色葉萵苣在冷藏櫃放十天二十天三十天 旁邊標U代表黃爛掉標M代表還可以賣",
+      "source_doc": "短期葉菜真空預冷技術應用之研究.pdf",
+      "target_image_id": "oUtBMuuNoB_image_0002",
+      "ground_truth": [
+        {
+          "image_id": "oUtBMuuNoB_image_0002",
+          "relevance_score": 3,
+          "reason": "圖2展示葉萵苣經5℃、10℃真空預冷與CK未預冷三處理後於2℃儲藏10~30天，明確加註M/U品質分級。"
+        },
+        {
+          "image_id": "oUtBMuuNoB_image_0000",
+          "relevance_score": 2,
+          "reason": "圖1 青梗白菜預冷儲藏10~30天M與U分級對比"
+        },
+        {
+          "image_id": "oUtBMuuNoB_image_0007",
+          "relevance_score": 2,
+          "reason": "圖16 葉萵苣送北農二市場批發實照"
+        }
+      ],
+      "user_question": "這份葉菜冷鏈試驗裡面每張表格樣本圖底下都寫M跟U，我想先看脆嫩葉萵苣冰滿一個月後到底剩多少還寫M能賣？",
+      "rag_context_summary": "Text-RAG 已解說圖說代碼 M（具商品價值）與 U（損耗植株），需提供葉萵苣30天完整比較面板。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "clip_visual",
+        "no_surrounding_text"
+      ]
+    },
+    {
+      "query_id": "RAG2_0180",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "綠色格子切割墊上面擺著四根亮晶晶銀色跟金色銅製六角霧化噴嘴與黑橡膠管組裝前後分解零件",
+      "source_doc": "噴霧降溫處理減緩高接梨梨蜜症栽培技術.pdf",
+      "target_image_id": "0P8kPnO5lR_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "0P8kPnO5lR_image_0003",
+          "relevance_score": 3,
+          "reason": "實圖核對確認：綠色方格墊上展示不鏽鋼銀色鎖螺絲式噴座與黃銅六角逼緊螺帽組裝件細節。"
+        },
+        {
+          "image_id": "0P8kPnO5lR_image_0006",
+          "relevance_score": 2,
+          "reason": "多款不同長短構造防滴漏微霧噴頭排排站比較"
+        }
+      ],
+      "user_question": "在綠色方格桌墊上拍給農民挑管件那張！有銀色不鏽鋼接頭跟黃銅螺帽套著黑水管拆開比較的照片是哪張？",
+      "rag_context_summary": "Text-RAG 已指導依PE管或高壓尼龍管選配不漏水接頭類型，需提供綠切割墊硬體近拍對比。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "clip_visual",
+        "visual_verified"
+      ]
+    },
+    {
+      "query_id": "RAG2_0181",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "圓形彩色大圓盤上面分好多格標出焦糖、花香、堅果等各種咖啡香味分類的官方圖卡",
+      "source_doc": "專屬臺灣特色茶與咖啡風味大解密－本場以科技開發感官新體驗.pdf",
+      "target_image_id": "JNXaZC3io9_image_0007",
+      "ground_truth": [
+        {
+          "image_id": "JNXaZC3io9_image_0007",
+          "relevance_score": 3,
+          "reason": "圖7清楚展示茶改場首度正式發表的臺灣本土專屬「臺灣咖啡風味輪」高解析全圓盤視覺分類表。"
+        },
+        {
+          "image_id": "JNXaZC3io9_image_0006",
+          "relevance_score": 2,
+          "reason": "圖6 首度發表風味輪發布現場合影"
+        }
+      ],
+      "user_question": "這篇文章不只聊茶葉還首次做了一個「臺灣咖啡風味輪」，直接把那張彩色的咖啡風味輪圓形大圖調出來！",
+      "rag_context_summary": "Text-RAG 已介紹本土精品咖啡從花果到可可堅果香氣的感官輪結構，需直接附上圖7原圖。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "clip_visual",
+        "no_surrounding_text"
+      ]
+    },
+    {
+      "query_id": "RAG2_0182",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "整片灰色泥土整出高高直直的一條條土壟 上面每隔一段插著一株一株甘藷苗的機械插植測試",
+      "source_doc": "曳引機附掛式甘藷苗插植機之研製.pdf",
+      "target_image_id": "5mdxmUTD7w_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "5mdxmUTD7w_image_0001",
+          "relevance_score": 3,
+          "reason": "圖2呈現曳引機附掛式甘藷苗插植機於田間實際開行作畦插植（A）及機械插植完工整齊試驗田全貌（B）。"
+        },
+        {
+          "image_id": "5mdxmUTD7w_image_0003",
+          "relevance_score": 2,
+          "reason": "圖3 插植後1個月與收穫時田間生長比較"
+        }
+      ],
+      "user_question": "甘藷苗插植機真的實際在農地跑完之後，田裡面一行一行種好地瓜藤的試驗田景觀照長怎樣？",
+      "rag_context_summary": "Text-RAG 已評量機械漏插率與覆土密實表現，需搭配圖2機具實走與種畢試驗田前後實景。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "clip_visual",
+        "field_trial"
+      ]
+    },
+    {
+      "query_id": "RAG2_0183",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "兩條深綠色香莢蘭果莢掛在藤蔓上卻從頂部變黃變黑提早爛掉掉下來 示範什麼叫生理落莢",
+      "source_doc": "香莢蘭栽培管理技術.pdf",
+      "target_image_id": "7nmt7kRjID_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "7nmt7kRjID_image_0001",
+          "relevance_score": 3,
+          "reason": "特寫示範香莢蘭常見的生理性落莢徵狀，幫助產區與炭疽病腐爛區分及提早檢查授粉留果負擔。"
+        },
+        {
+          "image_id": "7nmt7kRjID_image_0002",
+          "relevance_score": 2,
+          "reason": "開花期控制結果量的疏花作業對照"
+        }
+      ],
+      "user_question": "香莢蘭授粉成功後掛著一串長長的豆莢，可是沒成熟就整根變黃提早掉下來，這篇有生理落莢的特寫嗎？",
+      "rag_context_summary": "Text-RAG 已建議人工授粉每花序適度疏花留果避免養分競爭導致落莢，需提供生理落莢與疏花照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "visual_symptom_match",
+        "no_surrounding_text"
+      ]
+    },
+    {
+      "query_id": "RAG2_0184",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "一隻手拿著小竹籤小心撥開黃綠色的香莢蘭花瓣進行人工授粉把花粉壓進柱頭",
+      "source_doc": "香莢蘭栽培管理技術.pdf",
+      "target_image_id": "7nmt7kRjID_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "7nmt7kRjID_image_0003",
+          "relevance_score": 3,
+          "reason": "實拍香莢蘭花朵盛開當日上午利用細竹籤撥開唇瓣蕊喙薄膜完成人工授粉的關鍵手法。"
+        },
+        {
+          "image_id": "7nmt7kRjID_image_0005",
+          "relevance_score": 2,
+          "reason": "栽培香莢蘭所需之半遮陰黑色遮陰網棚架環境"
+        }
+      ],
+      "user_question": "臺灣沒有墨西哥那種專屬無刺蜂幫忙授粉，必須趁早上開花用小籤子一朵一朵幫香莢蘭人工授粉怎麼弄？",
+      "rag_context_summary": "Text-RAG 已介紹香莢蘭花朵壽命僅半天必須人工撥開蕊喙授粉的獨特性，需附特寫手法圖。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "clip_visual",
+        "no_surrounding_text"
+      ]
+    },
+    {
+      "query_id": "RAG2_0185",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "一整排從左邊手動轉把削青柚子皮 到大型不鏽鋼機器分離柚肉 最後右邊算出產值六萬元的拼圖流程",
+      "source_doc": "文旦全果加工素材量產技術.pdf",
+      "target_image_id": "HQpd4vJip4_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "HQpd4vJip4_image_0003",
+          "relevance_score": 3,
+          "reason": "視覺比對完全相符：整合大水果削皮機調校、自動柚肉分離機、精油提取過程，並於右欄計算一公噸產值合計60,000元。"
+        }
+      ],
+      "user_question": "記得以文旦一公噸果實成本三萬元去加工成精油、果皮跟果肉變六萬元產值那張橫幅機器對照+試算圖在哪？",
+      "rag_context_summary": "Text-RAG 已條列全果加工產值倍增經濟效益，需調出這張整合實機操作與產值算式的總圖。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "clip_visual",
+        "visual_verified"
+      ]
+    },
+    {
+      "query_id": "RAG2_0186",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "拿著像單眼望遠鏡一樣的黑色手持小棒對著燈光看 裡面測出豆漿甜濃度的簡單檢驗工具",
+      "source_doc": "豆漿風味大不同～撇步在製程.pdf",
+      "target_image_id": "Q67qOBQPVi_image_0005",
+      "ground_truth": [
+        {
+          "image_id": "Q67qOBQPVi_image_0005",
+          "relevance_score": 3,
+          "reason": "圖7展示使用手持式光學糖度計滴一滴豆漿即可快速估測豆漿固形物濃度（Brix）的實用技巧。"
+        },
+        {
+          "image_id": "Q67qOBQPVi_image_0002",
+          "relevance_score": 2,
+          "reason": "圖2 乾燥黃豆浸泡吸水膨潤體積明顯變大比較"
+        }
+      ],
+      "user_question": "想現場一秒鐘粗略測量這鍋現煮豆漿濃度夠不夠濃，文章裡教農產加工廠拿出哪支手持小管工具來量？",
+      "rag_context_summary": "Text-RAG 已介紹可溶性固形物與糖度計讀值之正相關便攜檢測法，需附上圖7手持測棒實景。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "clip_visual",
+        "instrument"
+      ]
+    },
+    {
+      "query_id": "RAG2_0187",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "高倍顯微鏡底下 原本細長正常的白色真菌孢子被三種不同殺菌劑浸泡後 變成畸形泡狀或斷裂",
+      "source_doc": "番荔枝果園健康管理之研究.pdf",
+      "target_image_id": "JRcJPSGsXC_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "JRcJPSGsXC_image_0003",
+          "relevance_score": 3,
+          "reason": "圖3高解析顯微攝影對比撲克拉錳(A)、鋅錳乃浦(B)與免得爛(C)三種農藥如何抑制或破壞番荔枝炭疽病孢子。"
+        }
+      ],
+      "user_question": "為什麼輪用不同機制的藥劑可以抑制釋迦炭疽病？研究裡在顯微鏡下看到孢子發芽被壓扁破壞的照片是哪張？",
+      "rag_context_summary": "Text-RAG 已定量不同藥劑對炭疽病菌孢子發芽之抑制效果，需出示圖3顯微形態差異圖。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "clip_visual",
+        "microscopy"
+      ]
+    },
+    {
+      "query_id": "RAG2_0188",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "果實表面鱗目凹陷縫裡黏著白色粉狀長了細長兩條尾巴的小害蟲 旁邊對比剛長出翅膀的雄成蟲",
+      "source_doc": "番荔枝果園健康管理之研究.pdf",
+      "target_image_id": "JRcJPSGsXC_image_0005",
+      "ground_truth": [
+        {
+          "image_id": "JRcJPSGsXC_image_0005",
+          "relevance_score": 3,
+          "reason": "圖5放大鏡檢展示番荔枝最常見「太平洋臀紋粉介殼蟲」之雌成蟲/若蟲(A)及甫羽化有翅雄蟲(B)。"
+        },
+        {
+          "image_id": "JRcJPSGsXC_image_0004",
+          "relevance_score": 2,
+          "reason": "圖6 偶見拖著長白蠟絲之絲粉介殼蟲為害果實"
+        }
+      ],
+      "user_question": "釋迦果皮鱗目凹縫最愛卡一堆白粉扁扁的小蟲（太平洋臀紋粉介殼蟲），連長翅膀公蟲的顯微圖有嗎？",
+      "rag_context_summary": "Text-RAG 已提供賜派滅2,000倍防治時期與種類鑑別特徵，需呈現雌若蟲與雄成蟲對照寫真。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "clip_visual",
+        "entomology"
+      ]
+    },
+    {
+      "query_id": "RAG2_0189",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "把茶葉泡出來的湯色擺兩杯 上排綠色跟下排琥珀紅茶 旁邊擺乾燥茶葉樣子作對比",
+      "source_doc": "臺灣第一個商用茶新品種「臺茶26號」.pdf",
+      "target_image_id": "OMVEmiNlyA_image_0002",
+      "ground_truth": [
+        {
+          "image_id": "OMVEmiNlyA_image_0002",
+          "relevance_score": 3,
+          "reason": "圖4將「臺茶26號」用商用速萃製程分別製作出的綠茶（上）與紅茶（下）乾茶外觀及清澈茶湯並排呈現。"
+        },
+        {
+          "image_id": "OMVEmiNlyA_image_0001",
+          "relevance_score": 2,
+          "reason": "圖2 臺茶26號茶芽直立利於乘坐式機械採收照"
+        }
+      ],
+      "user_question": "強調「高適製性、紅茶綠茶都能做」的商用新品種臺茶26號，乾茶外觀和泡出來茶湯水色實際比對長怎樣？",
+      "rag_context_summary": "Text-RAG 已解釋臺茶26號總兒茶素與商用速萃技術適應性，需直接提供圖4茶菁與茶湯對照。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "clip_visual",
+        "beverage"
+      ]
+    },
+    {
+      "query_id": "RAG2_0190",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "一串百香果紫皮與青綠色未熟果上面出現水浸大片淡褐腐爛斑塊 旁邊枝條也乾枯死亡",
+      "source_doc": "百香果疫病之發生與防治對策.pdf",
+      "target_image_id": "OrKdPXbaY7_image_0000",
+      "ground_truth": [
+        {
+          "image_id": "OrKdPXbaY7_image_0000",
+          "relevance_score": 3,
+          "reason": "圖一完整四分格(A~D)收錄百香果疫病感染枝葉枯褐、幼果落果、未熟青果病斑及成熟紫果大面積腐斑。"
+        },
+        {
+          "image_id": "OrKdPXbaY7_image_0001",
+          "relevance_score": 2,
+          "reason": "圖二 不同百香果品種套袋保濕接種抗感病測試"
+        }
+      ],
+      "user_question": "夏秋颱風大雨後果園裡的青果跟成熟紫皮百香果都出現軟軟的水浸狀灰褐大爛斑，整個園區落果，圖一是嗎？",
+      "rag_context_summary": "Text-RAG 已紀錄疫病菌於48小時連續陰雨暴發造成全期枝果腐爛特徵，需附上圖一全套症狀照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "visual_symptom_match",
+        "disease_id"
+      ]
+    },
+    {
+      "query_id": "RAG2_0191",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "番茄嫁接工作室天花板發亮的日光燈管正下方吊著好幾片鮮黃色正方形沾滿飛蟲的黏板",
+      "source_doc": "適用番茄嫁接育苗場的銀葉粉蝨防治建議.pdf",
+      "target_image_id": "QbIQoekna4_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "QbIQoekna4_image_0003",
+          "relevance_score": 3,
+          "reason": "圖五特寫示範在番茄嫁接作業室內燈光照射正下方吊掛黃色黏蟲紙以精準誘殺趨光驚飛的銀葉粉蝨成蟲。"
+        },
+        {
+          "image_id": "QbIQoekna4_image_0000",
+          "relevance_score": 2,
+          "reason": "圖一 茄子根砧先行去葉以降低隱匿病蟲機率"
+        },
+        {
+          "image_id": "QbIQoekna4_image_0004",
+          "relevance_score": 2,
+          "reason": "圖三 清除苗床下方龍葵野莧等雜草減少粉蝨躲藏"
+        }
+      ],
+      "user_question": "工人在室內把小苗拿起來做番茄嫁接切接的時候粉蝨受驚亂飛，利用光源加黃黏紙擺在燈底下實照有嗎？",
+      "rag_context_summary": "Text-RAG 已說明嫁接室逐株檢視搭配光源趨性最能根除潛伏粉蝨，需呈現燈光與黃紙位置照。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "clip_visual",
+        "biosecurity"
+      ]
+    },
+    {
+      "query_id": "RAG2_0192",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "一顆黑色扁圓微生物構造切開露出無數橢圓形單細胞透明薄鞘孢子的高清顯微攝影排版",
+      "source_doc": "造成紅豆種子腐敗及幼苗立枯之炭腐病菌(Macrophomina phaseolina).pdf",
+      "target_image_id": "UqF9t8Eeon_image_0000",
+      "ground_truth": [
+        {
+          "image_id": "UqF9t8Eeon_image_0000",
+          "relevance_score": 3,
+          "reason": "圖1顯微多格組圖完整記錄 Macrophomina phaseolina 炭腐病菌柄子殼開口溢流孢子泥及附透明鞘胞子。"
+        },
+        {
+          "image_id": "UqF9t8Eeon_image_0001",
+          "relevance_score": 2,
+          "reason": "圖2 接種於不同日齡紅豆之內外莖部受損對比"
+        }
+      ],
+      "user_question": "從紅豆枯死株上分離出來的炭腐病菌，在顯微鏡底下長出瓶子一樣的柄子殼還有抱子泥外溢是這張嗎？",
+      "rag_context_summary": "Text-RAG 已詳列柄子殼尺度(63~166μm)與角狀薄壁細胞鑑定特徵，需附上圖1標準菌株微結構板。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "clip_visual",
+        "microscopy"
+      ]
+    },
+    {
+      "query_id": "RAG2_0193",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "顯微鏡下面對比兩種蟲生真菌的孢子 左邊圓圓一粒一粒 右邊卻是長條橢圓像米粒形狀",
+      "source_doc": "蟲生真菌之大量培養技術.pdf",
+      "target_image_id": "VcP1En3moI_image_0002",
+      "ground_truth": [
+        {
+          "image_id": "VcP1En3moI_image_0002",
+          "relevance_score": 3,
+          "reason": "圖5透過顯微放大並列區分於米飯上產生的圓球形白殭菌分生孢子(A)與長橢圓形黑殭菌分生孢子(B)。"
+        },
+        {
+          "image_id": "VcP1En3moI_image_0001",
+          "relevance_score": 2,
+          "reason": "圖2 液態發酵中產生的薄壁出芽酵母型芽生孢子"
+        }
+      ],
+      "user_question": "白殭菌跟黑殭菌從米飯固態基質刮下來在顯微鏡下觀察，圓球型跟長橢圓型的氣生分生孢子差別在哪張？",
+      "rag_context_summary": "Text-RAG 已解釋不同物種分生孢子幾何形態與製劑劑型配方關係，需直接出示圖5雙菌顯微板。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "clip_visual",
+        "microscopy"
+      ]
+    },
+    {
+      "query_id": "RAG2_0194",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "黃色正方形小試紙貼在葉背上 面上面被藍色噴霧水點噴出分級的藍點覆蓋面積",
+      "source_doc": "手持式靜電噴霧器應用性之探討.pdf",
+      "target_image_id": "ZlnrLHZ9nf_image_0000",
+      "ground_truth": [
+        {
+          "image_id": "ZlnrLHZ9nf_image_0000",
+          "relevance_score": 3,
+          "reason": "圖2定義水試紙遇水霧變藍後的霧滴附著覆蓋分級檢核基準圖卡，用來評估藥液穿透葉背成效。"
+        },
+        {
+          "image_id": "ZlnrLHZ9nf_image_0001",
+          "relevance_score": 2,
+          "reason": "圖3 直立栽培小胡瓜溫室對比試驗田配置平面圖"
+        }
+      ],
+      "user_question": "試驗裡面怎麼證明靜電噴霧真的比較容易飄到葉子背面？那張由少到多把藍色霧滴附著力分等級的「水試紙」圖表呢？",
+      "rag_context_summary": "Text-RAG 已記載噴藥時於葉片正反面貼水試紙定量評估著藥覆蓋率，需附上圖2分級標準卡。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "clip_visual",
+        "calibration_chart"
+      ]
+    },
+    {
+      "query_id": "RAG2_0195",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "停水乾旱的桃園新屋田區地板龜裂得一塊一塊 但上面種的桃園6號水稻卻沒有乾枯太慘的現場",
+      "source_doc": "水稻新品種桃園6號特性與栽培要點.pdf",
+      "target_image_id": "lcpDvs2uVj_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "lcpDvs2uVj_image_0001",
+          "relevance_score": 3,
+          "reason": "展示109年二期作停灌缺水嚴重田塊仍展現較佳環境耐受力的水稻桃園6號田間示範觀摩實景。"
+        }
+      ],
+      "user_question": "遇上停灌缺水大旱那一年，新屋田區土地乾裂之下種的水稻「桃園6號」實際現場長什麼樣子？",
+      "rag_context_summary": "Text-RAG 已比較109年二期作新屋龜裂與竹東濕潤試區之產量耐旱差異，需搭配田間觀摩照。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "clip_visual",
+        "drought_tolerance"
+      ]
+    },
+    {
+      "query_id": "RAG2_0196",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "大片已經轉紅褐色高大的高粱穗頭實景 以及旁邊幼苗葉心被秋行軍蟲啃得破破爛爛對照",
+      "source_doc": "釀酒用高粱栽培技術.pdf",
+      "target_image_id": "snJXLbrOj4_image_0002",
+      "ground_truth": [
+        {
+          "image_id": "snJXLbrOj4_image_0002",
+          "relevance_score": 3,
+          "reason": "並列示範高粱栽培追肥培土除草作業以及嫩苗階段遭受秋行軍蟲啃食心葉孔洞的典型蟲害現場。"
+        },
+        {
+          "image_id": "snJXLbrOj4_image_0003",
+          "relevance_score": 2,
+          "reason": "第4頁收穫成熟高粱植株與收穫機照片"
+        }
+      ],
+      "user_question": "旱田剛長出來的高粱小苗芯被咬出一堆窗戶狀洞洞跟蟲糞是不是秋行軍蟲？中耕培土與蟲害現場照有嗎？",
+      "rag_context_summary": "Text-RAG 已指出台灣高粱首要防治蟲害即為秋行軍蟲與潛莖蠅，需附上苗期危害圖示警。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "clip_visual",
+        "pest_damage"
+      ]
+    },
+    {
+      "query_id": "RAG2_0197",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "架在水圳溝渠岸邊、下方水輪浸入急流旋轉發電並接著上方白色控制鐵箱的架構設計圖",
+      "source_doc": "農村水圳應用水輪式微水力發電機初探.pdf",
+      "target_image_id": "G4HQcCtia5_image_0003",
+      "ground_truth": [
+        {
+          "image_id": "G4HQcCtia5_image_0003",
+          "relevance_score": 3,
+          "reason": "圖三繪製清楚的水輪式微水力發電儲能設備機械三視/立體架構設計圖，與圖四實體遙相呼應。"
+        },
+        {
+          "image_id": "G4HQcCtia5_image_0000",
+          "relevance_score": 2,
+          "reason": "圖一 設置位址南投名間鄉同源圳實景"
+        }
+      ],
+      "user_question": "水利會水圳裝的那組水輪微水力發電機，除了現場照片外有沒有一張標出支撐座、齒輪與發電主機的結構設計圖？",
+      "rag_context_summary": "Text-RAG 已詳述裝置緊固與手搖升降機構配合水圳構造設計，需提供圖三設計圖輔以理解。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "clip_visual",
+        "engineering_drawing"
+      ]
+    },
+    {
+      "query_id": "RAG2_0198",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "陡峭山坡柑橘果園裡整排果樹葉子垂軟捲曲快乾枯 旁邊另有結實稀少抽不出穗的荔枝與香蕉園",
+      "source_doc": "探討乾旱對農業生產的影響及因應調適措施-以中部果樹及茶樹為例.pdf",
+      "target_image_id": "GRbeqaSXhR_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "GRbeqaSXhR_image_0001",
+          "relevance_score": 3,
+          "reason": "圖二記錄110年百年大旱期間南投中寮無灌溉水源山坡地柑桔園嚴重葉片萎凋受災實景。"
+        },
+        {
+          "image_id": "GRbeqaSXhR_image_0000",
+          "relevance_score": 2,
+          "reason": "圖一 彰化芬園乾旱導致荔枝抽穗延遲且著果低落"
+        },
+        {
+          "image_id": "GRbeqaSXhR_image_0003",
+          "relevance_score": 2,
+          "reason": "圖三 南投香蕉宿根生長停滯且果房稀疏"
+        }
+      ],
+      "user_question": "110年春季大旱時中部缺乏水圳的山坡柑橘園跟荔枝園乾旱失水有多慘？有沒有那幾張現地勘災葉子萎凋的實照？",
+      "rag_context_summary": "Text-RAG 已總結南投與臺中破億元旱災災損作物統計，需附上圖一/二實勘受災視覺實照。",
+      "rag_intent": "diagnostic_id",
+      "challenge_tags": [
+        "clip_visual",
+        "drought_impact"
+      ]
+    },
+    {
+      "query_id": "RAG2_0199",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "葡萄棚架底下的地面不把草除光 留著一層綠草同時還有紅色微噴頭從水管往上噴水降溫省水",
+      "source_doc": "探討乾旱對農業生產的影響及因應調適措施-以中部果樹及茶樹為例.pdf",
+      "target_image_id": "GRbeqaSXhR_image_0002",
+      "ground_truth": [
+        {
+          "image_id": "GRbeqaSXhR_image_0002",
+          "relevance_score": 3,
+          "reason": "圖四展示彰化埔心葡萄園採用草生栽培配合以色列微噴灌系統抗旱節水的典範栽培現場。"
+        }
+      ],
+      "user_question": "旱災時期彰化葡萄農採用在棚下保留地被雜草覆蓋兼以色列省水噴頭的「草生+微噴灌」實際現場長什麼樣？",
+      "rag_context_summary": "Text-RAG 已推薦以草生栽培降低地表蒸發並搭微噴灌增加水分利用率，需附上圖四示範園照片。",
+      "rag_intent": "agronomy_workflow",
+      "challenge_tags": [
+        "clip_visual",
+        "drought_adaptation"
+      ]
+    },
+    {
+      "query_id": "RAG2_0200",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "從空中俯瞰一大片綠油油稻田中間突然出現好幾個紅橘色的熱點區塊 旁邊另有深藍冷色熱顯圖",
+      "source_doc": "無人飛行載具應用於水稻田區管理之展望.pdf",
+      "target_image_id": "UYiZln63Rq_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "UYiZln63Rq_image_0001",
+          "relevance_score": 3,
+          "reason": "圖2顯示UAV搭載多光譜拍攝稻熱病圃罹病9天後，罹病度逾7%區域清楚顯現異於健株的標準植被指數色彩差異。"
+        },
+        {
+          "image_id": "UYiZln63Rq_image_0002",
+          "relevance_score": 2,
+          "reason": "圖3 水稻43公頃大田區空拍熱顯像圖資對照"
+        }
+      ],
+      "user_question": "無人機飛過整大片稻田拍出來的假色光譜地圖裡，怎麼從顏色變化的區塊提前抓到感染7%稻熱病的爆發區與降溫熱點？",
+      "rag_context_summary": "Text-RAG 已解析稻株罹病後氣孔導度與葉片溫度的連動光譜變化，需出示圖2/圖3遙測假色圖。",
+      "rag_intent": "conceptual_diagram_lab",
+      "challenge_tags": [
+        "clip_visual",
+        "remote_sensing"
+      ]
+    },
+    {
+      "query_id": "RAG2_0201",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "溫室內透明塑膠蘭花盆底墊著深色導水條 盆介質裡插著白色電線感測器旁邊還裝了電磁閥",
+      "source_doc": "物聯網在蝴蝶蘭智慧底部灌溉栽培之應用.pdf",
+      "target_image_id": "ZEVy96QcoU_image_0001",
+      "ground_truth": [
+        {
+          "image_id": "ZEVy96QcoU_image_0001",
+          "relevance_score": 3,
+          "reason": "圖2實拍蝴蝶蘭網床端實際架設水苔濕度計、底部穩壓滴頭導水裝置與電磁閥控制管路細節。"
+        },
+        {
+          "image_id": "ZEVy96QcoU_image_0000",
+          "relevance_score": 2,
+          "reason": "圖1 養液桶、定比稀釋器與繼電器控制盒"
+        },
+        {
+          "image_id": "ZEVy96QcoU_image_0002",
+          "relevance_score": 2,
+          "reason": "圖4 中間栽培床運作全區景觀"
+        }
+      ],
+      "user_question": "蝴蝶蘭做底部吸水防染病灌溉時，透明花盆下面那條導水裝置跟插在水苔裡測量含水量的濕度感測棒實際擺法看得到嗎？",
+      "rag_context_summary": "Text-RAG 已解釋水苔含水量達設定閾值時自動開啟電磁閥並由盆底孔回吸養液，需附圖2細節圖。",
+      "rag_intent": "machinery_iot_ui",
+      "challenge_tags": [
+        "clip_visual",
+        "iot_setup"
+      ]
+    },
+    {
+      "query_id": "RAG2_0202",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "兩顆長條型翠綠色山苦瓜放在黑色底色或尺旁邊 左邊瘤突飽滿的是花蓮8號 右邊是花蓮6號對照",
+      "source_doc": "苦瓜新品種‘花蓮8號’之育成.pdf",
+      "target_image_id": "LYSCGC544P_image_0000",
+      "ground_truth": [
+        {
+          "image_id": "LYSCGC544P_image_0000",
+          "relevance_score": 3,
+          "reason": "圖一清楚並列比較苦瓜新品種「花蓮8號」（左）與對照「花蓮6號」（右）在果型、果皮瘤突及長度外觀之差異。"
+        },
+        {
+          "image_id": "LYSCGC544P_image_0001",
+          "relevance_score": 2,
+          "reason": "圖二 花蓮8號(左)與花蓮6號(右)種子外觀大小比對"
+        }
+      ],
+      "user_question": "新品種苦瓜「花蓮8號」和以前的「花蓮6號」長在一起比對，果實條紋大小跟種籽外觀差在哪裡？",
+      "rag_context_summary": "Text-RAG 已整理花蓮8號高雌花率與早熟豐產特性，需附上圖一與圖二新品種vs對照品種並排寫真。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "clip_visual",
+        "cultivar_comparison"
+      ]
+    },
+    {
+      "query_id": "RAG2_0203",
+      "difficulty_level": 3,
+      "level_name": "level3_visual_description",
+      "query": "新鮮飽滿棕褐色傘蓋肉厚的乾香菇 還有旁邊一朵朵深黑亮膠質狀木耳作為植物肉原料實照",
+      "source_doc": "菇類作為植物肉原料之可行性.pdf",
+      "target_image_id": "jtezClxzRm_image_0000",
+      "ground_truth": [
+        {
+          "image_id": "jtezClxzRm_image_0000",
+          "relevance_score": 3,
+          "reason": "圖一展示適合作為素食植物肉原料提供纖維感與鮮味胺基酸的香菇實體。"
+        },
+        {
+          "image_id": "jtezClxzRm_image_0001",
+          "relevance_score": 2,
+          "reason": "圖二 同樣應用於增強植物肉多汁彈性的黑木耳原料"
+        }
+      ],
+      "user_question": "研究把台灣養殖的香菇跟木耳絞進大豆蛋白植物肉裡增加咬感與保水性，文中給哪兩張食材代表照片？",
+      "rag_context_summary": "Text-RAG 已闡明香菇提供類似肉類氨基酸鮮味與木耳多醣保水效果，需附上圖一/二對應照片。",
+      "rag_intent": "visual_grading_comparison",
+      "challenge_tags": [
+        "clip_visual",
+        "alternative_protein"
+      ]
+    },
+    {
+      "query_id": "RAG2_0204",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "表1 不同土壤體積含水量處理 2016與2017年 茂谷柑裂果率 落果率",
+      "source_doc": "土壤水分狀態對茂谷柑裂果及落果之影響.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "我想查2016和2017年不同土壤水分控制下，茂谷柑裂果率與累積落果率的精確統計表1數據，系統抓得出圖表嗎？",
+      "rag_context_summary": "Text-RAG 已引用「表1」數值比較20%-25%與對照組裂落果百分比；因本論文圖表為純文字排版與向量繪圖未產出影像，不應附圖。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "numeric_table_lookup",
+        "zero_image_doc"
+      ]
+    },
+    {
+      "query_id": "RAG2_0205",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "表2 表3 茂谷柑 果實品質 性狀 糖度 酸度 果皮厚度",
+      "source_doc": "土壤水分狀態對茂谷柑裂果及落果之影響.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "把第10頁寫的2016跟2017年水分管理對茂谷柑單果重、糖度與果皮厚度影響的「表2」跟「表3」抓出來！",
+      "rag_context_summary": "Text-RAG 已從純文字表2、表3擷取果重、可溶性固形物與酸度顯著性差異，無提取圖片存在。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "numeric_table_lookup",
+        "zero_image_doc"
+      ]
+    },
+    {
+      "query_id": "RAG2_0206",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "圖1 圖2 茂谷柑 土壤體積含水量變化 每日降雨量 曲線圖",
+      "source_doc": "土壤水分狀態對茂谷柑裂果及落果之影響.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "論文第5、6頁有「圖1」與「圖2」比較9至11月新埔測站每天降雨量跟盆土體積含水量的折線圖，能貼給我看嗎？",
+      "rag_context_summary": "PDF原文含向量繪製之圖1、圖2折線圖，但知識庫尚未抽取出對應影像檔案，應坦白回報無圖而勿張冠李戴。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "unextracted_chart_gap",
+        "zero_image_doc"
+      ]
+    },
+    {
+      "query_id": "RAG2_0207",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "圖3 水分管理對茂谷柑裂果影響 誤差線 標準差",
+      "source_doc": "土壤水分狀態對茂谷柑裂果及落果之影響.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "我要看2016和2017年各處理組茂谷柑裂果發生累積曲線的「圖3」統計折線圖！",
+      "rag_context_summary": "文中雖記載圖3裂果於9月15日開始發生，但無抽出向量折線圖檔，不可誤抓其他果樹（如柑橘或荔枝旱害）圖片充數。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "unextracted_chart_gap",
+        "zero_image_doc"
+      ]
+    },
+    {
+      "query_id": "RAG2_0208",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "圖4 茂谷柑 累積落果率 9.1% 變化趨勢折線圖",
+      "source_doc": "土壤水分狀態對茂谷柑裂果及落果之影響.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "能幫我把至12月7日VWC處理累積落果率達9.1%的那張「圖4 落果率影響趨勢圖」找出來嗎？",
+      "rag_context_summary": "該文圖4向量數據圖未存在於圖像索引中，Text-RAG僅憑文字數據回答即可，無須硬抓錯圖。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "unextracted_chart_gap",
+        "zero_image_doc"
+      ]
+    },
+    {
+      "query_id": "RAG2_0209",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "茂谷柑盆土配製比例 陽明山土 田尾土 蔗渣堆肥 赤玉土 pH EC值",
+      "source_doc": "土壤水分狀態對茂谷柑裂果及落果之影響.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "作者幫茂谷柑盆栽調配的5種土壤配比（40:20:20:10:10）與鎂鈣肥pH調整法，有配土過程照片或圖解嗎？",
+      "rag_context_summary": "材料與方法純粹以文字敘述配土組成與最終pH 6.9、EC 0.35 dS/m，無任何實作配土照片。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "pure_text_no_image",
+        "zero_image_doc"
+      ]
+    },
+    {
+      "query_id": "RAG2_0210",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "表一 小果番茄施肥時期與分配量 氮磷鉀 公斤公頃",
+      "source_doc": "小果番茄設施栽培及健康管理技術.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "我想直接看到小果番茄從基肥到採收期五次追肥分配幾公斤氮磷鉀的「表一」肥料明細圖！",
+      "rag_context_summary": "Text-RAG 已直接摘要第15頁「表一」各生育期三要素分配量(kg/ha)，該表格為純文字無獨立圖片。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "numeric_table_lookup"
+      ]
+    },
+    {
+      "query_id": "RAG2_0211",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "表2.1 表2.2 溫室規格 錏管尺寸 圓拱力霸型溫室材料表 mm",
+      "source_doc": "溫網室搭建要點與抗風措施.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "把第25和33頁寫的錏管管徑厚度與圓拱力霸型鋼材規格的「表2.1」、「表2.2」清單圖抓出來給我核對採購！",
+      "rag_context_summary": "Text-RAG 已列出管徑與規格尺寸表數據，該技術手冊表格未轉出成圖檔，應避免回傳溫室建築圖冒充數據表。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "numeric_table_lookup"
+      ]
+    },
+    {
+      "query_id": "RAG2_0212",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "表4.1 表4.2 塑膠被覆材料 直射光 散射光 透光率 耐候性比較表",
+      "source_doc": "溫網室搭建要點與抗風措施.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "第40頁針對PE、PVC、PO膜與PC板整理直射透光率及耐候壽命年數的「表4.1與表4.2」有圖卡嗎？",
+      "rag_context_summary": "被覆資材光學與耐候數據均以文字表格呈現於第40頁，不可誤返圖4.5貼膜操作照片代替。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "numeric_table_lookup"
+      ]
+    },
+    {
+      "query_id": "RAG2_0213",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "表1 表2 生物炭 紅豆 播種與收穫時期 試驗田土壤分析結果",
+      "source_doc": "生物炭於短期作物田間應用技術.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "幫我抓出紅豆試驗田施用生物炭前後第10與11頁土壤pH、有機質與EC數值的「表1」與「表2」表格截圖。",
+      "rag_context_summary": "Text-RAG 已讀出土壤理化數值變化，該表1、表2屬文字表格而圖8(0010)是收穫株叢合影，兩者不可混用。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "numeric_table_lookup"
+      ]
+    },
+    {
+      "query_id": "RAG2_0214",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "表3 表5 表6 洋蔥 生物炭 採收產量調查 土壤理化性質",
+      "source_doc": "生物炭於短期作物田間應用技術.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "報告裡面第14到16頁列舉洋蔥施用木炭後產量每分地增加幾公斤與養分吸收差異的「表3到表6」數字表圖在哪？",
+      "rag_context_summary": "洋蔥產量與土壤植體成分數據皆在純文字表格內，圖資料庫內無表格截圖存在。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "numeric_table_lookup"
+      ]
+    },
+    {
+      "query_id": "RAG2_0215",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "表1 表3 表5 遮光處理 紅龍果 肉質莖平均溫度 日燒率 果實品質",
+      "source_doc": "遮光處理對防範紅龍果肉質莖日燒傷害之研究.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "請給我第8到13頁對比不同遮光處理紅龍果莖溫、平均日燒率跟果實糖度重量的表1、表3與表5表格照片！",
+      "rag_context_summary": "試驗統計表為文字排版，不應誤以日燒等級枝條照(Level 0~5)或黑網照片(圖1)替代統計表。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "numeric_table_lookup"
+      ]
+    },
+    {
+      "query_id": "RAG2_0216",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "表一 表二 表三 胡麻 種植面積前10大鄉鎮 栽培管理作業曆 病蟲害藥劑",
+      "source_doc": "胡麻栽培管理技術.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "我想把臺南善化西港占全台面積比「表一」、全年農時「表一作業曆」跟「表二藥劑表」的圖片貼給產銷班。",
+      "rag_context_summary": "產量面積統計、月曆作業曆及登記農藥表皆屬純文字表單，無相應圖檔可搭配。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "numeric_table_lookup"
+      ]
+    },
+    {
+      "query_id": "RAG2_0217",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "表一 適合有機栽培的水稻品種 各改良場育成特性列表",
+      "source_doc": "有機水稻栽培管理技術.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "哪裡有列出適合有機農法的稻米品種生育日數、倒伏抗性跟米質等級的「表一」品種彙整圖表？",
+      "rag_context_summary": "第4頁「表一、適合有機栽培的水稻品種」以純文字表呈現各品種抗病性，系統無截取成影像。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "numeric_table_lookup"
+      ]
+    },
+    {
+      "query_id": "RAG2_0218",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "表一 表二 臺灣花生 生產面積產量統計 春秋作最適播種期",
+      "source_doc": "臺灣花生栽培技術及收穫調製.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "可以把近十年台灣落花生總種植面積與雲林彰化春秋兩季最適合播種月日的「表一」、「表二」圖卡抓給我嗎？",
+      "rag_context_summary": "第5、16頁兩張統計與農時曆表格為文字編排，並非圖像索引項目。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "numeric_table_lookup"
+      ]
+    },
+    {
+      "query_id": "RAG2_0219",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "表一 表二 表三 臺農17號 金鑽鳳梨 受訪農戶肥料農藥 碳排放盤查表",
+      "source_doc": "台農17號金鑽鳳梨台灣生產碳足跡盤查.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "已經拿到碳足跡流程圖了，現在要把最關鍵精算出0.182 kgCO2e明細的「表二碳排盤查表」和「表三施肥比較表」圖片秀出來！",
+      "rag_context_summary": "Text-RAG 已摘要氮肥與氧化亞氮佔比70%數據；文中表一至表三未作為圖片提取，不可誤拿流程圖二充當數據表。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "numeric_table_lookup"
+      ]
+    },
+    {
+      "query_id": "RAG2_0220",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "表1 感測器型號與規格 溫度 相對濕度 PPFD 測定範圍與解析度",
+      "source_doc": "結合雲端服務平台之溫室無線通訊感測系統開發.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "採購感測器需要照著第6頁「表1. 感測器規格」買完全一樣型號與誤差精度的儀器，幫我找這張規格表圖。",
+      "rag_context_summary": "第6頁感測器型號、量測範圍與準確度清單屬文字型表格，無提取影像圖檔。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "numeric_table_lookup"
+      ]
+    },
+    {
+      "query_id": "RAG2_0221",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "小果番茄 128格穴盤 104格嫁接苗 每公頃所需種子公克數與穴盤數量計算",
+      "source_doc": "小果番茄設施栽培及健康管理技術.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "每公頃農地種自根苗要買幾克種子跟141~188盤128格穴盤？這個種子用量計算公式有流程圖解嗎？",
+      "rag_context_summary": "Text-RAG 可精確回答每公頃種子50~60g與盤數換算文字，該段落僅以純文字公式說明，無相對計算圖表。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "pure_text_no_image",
+        "dosage_text_query"
+      ]
+    },
+    {
+      "query_id": "RAG2_0222",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "洋香瓜 蜜蜂授粉 每分地蜂箱數 盛花前放置位置 高溫對花粉活性限制",
+      "source_doc": "設施洋香瓜健康管理技術.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "租蜜蜂箱幫溫室洋香瓜授粉要每分地放幾箱？幾度以上授粉會失敗？書上有畫蜜蜂箱擺放設計位置平面圖嗎？",
+      "rag_context_summary": "每分地1~2箱（4~6蜂片）、25~30℃適溫及墊水盤防螞蟻僅記載於第12頁純文字中，並無示意圖。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "pure_text_no_image"
+      ]
+    },
+    {
+      "query_id": "RAG2_0223",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "非化學農藥 溫湯浸種 溫度與時間對照 種球 根莖 線蟲防除條件",
+      "source_doc": "非化學農藥植物保護技術.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "書裡提到用50~55℃溫水泡種子、50~52℃泡根莖2.5~10分鐘殺線蟲，有畫出溫度與浸泡時間條形圖嗎？",
+      "rag_context_summary": "第16頁溫湯浸種殺菌滅線蟲參數為純文字說明（該頁圖片僅有蒸氣消毒照0025），無對應曲線或表格圖。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "pure_text_no_image",
+        "dosage_text_query"
+      ]
+    },
+    {
+      "query_id": "RAG2_0224",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "苦茶粕 皂素 防治水稻田福壽螺 每分地用量公斤數 推薦稀釋倍率",
+      "source_doc": "非化學農藥植物保護技術.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "稻田用苦茶粕毒殺福壽螺每分地要用10公斤左右，這個施藥量與作用機制說明有實拍灑苦茶粕圖嗎？",
+      "rag_context_summary": "苦茶粕皂素防治劑量寫於第37頁正文旁邊，該頁圖片僅為蟹殼粉(0066)，不可誤將蟹殼粉照片配給苦茶粕問題。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "pure_text_no_image",
+        "dosage_text_query"
+      ]
+    },
+    {
+      "query_id": "RAG2_0225",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "花生 黃麴毒素 生鮮花生保存 含水量低於10% 冰箱冷藏溫度條件",
+      "source_doc": "臺灣花生栽培技術及收穫調製.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "為什麼有油耗味不等於黃麴毒素？買回來的生花生乾燥至含水率低於10%冷藏要幾年不壞，Q&A有配圖嗎？",
+      "rag_context_summary": "第32頁花生油脂氧化與黃麴毒素Q&A欄為純文字問答（旁邊裝飾頭像/版權不代表內容），無對應實物或圖示。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "pure_text_no_image"
+      ]
+    },
+    {
+      "query_id": "RAG2_0226",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "丹參 中草藥進口重金屬與農藥殘留檢測法規標準 衛生福利部規範",
+      "source_doc": "丹參病蟲害圖說.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "丹參圖說前言提到進口藥材常見重金屬與農藥殘留超標問題，有台灣中藥材農藥殘留容許量標準圖表嗎？",
+      "rag_context_summary": "第2頁背景緒論純以文字引言說明產業痛點，無任何法規數值圖表。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "pure_text_no_image"
+      ]
+    },
+    {
+      "query_id": "RAG2_0227",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "仙草 全年發生期日曆 月份 農藥安全採收期天數表",
+      "source_doc": "仙草病蟲害防治安全生產技術.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "仙草幾種推薦殺蟲劑的安全採收期各是幾天？裡面有各藥劑化學成分與採收天數對照圖表嗎？",
+      "rag_context_summary": "圖16(0016)為綜合害物發生時期概覽表而非個別推薦化學農藥之天數配藥標籤明細，無逐藥劑天數表格圖片。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "pure_text_no_image",
+        "dosage_text_query"
+      ]
+    },
+    {
+      "query_id": "RAG2_0228",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "番茄嫁接 速殺氟 賽安勃 農藥稀釋倍數 輪用抗藥性天數",
+      "source_doc": "適用番茄嫁接育苗場的銀葉粉蝨防治建議.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "在育苗場噴速殺氟或賽安勃毒殺剛飛進來的銀葉粉蝨成蟲，手冊有拍噴藥工人穿防護衣調配藥劑倍數的示範照嗎？",
+      "rag_context_summary": "第3頁僅以文字建議選用速殺氟與賽安勃防治，五張提取圖(圖一至圖五)皆無農藥調配或穿防護裝施藥畫面。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "pure_text_no_image",
+        "dosage_text_query"
+      ]
+    },
+    {
+      "query_id": "RAG2_0229",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "高粱 循環式乾燥機乾燥至含水率13%以下 夾雜物小於2%進倉儲藏標準",
+      "source_doc": "釀酒用高粱栽培技術.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "高粱採收後烘乾到13%以下不能有任何柴油異味、夾雜物不超過2%才能讓金酒收購，文章有乾燥機與倉庫實照嗎？",
+      "rag_context_summary": "第4頁儲藏驗收規定純為文字陳述，全文五張圖涵蓋深耕、蟲害與田間收割機，無乾燥機或糧倉照片。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "pure_text_no_image"
+      ]
+    },
+    {
+      "query_id": "RAG2_0230",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "手搖靜電噴霧器 每公頃用藥減量比率 甘藍地上部總重平均2216克 統計顯著性柱狀圖",
+      "source_doc": "手持式靜電噴霧器應用性之探討.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "報告說用靜電噴霧春作甘藍平均重達2,216克，有畫傳統與靜電兩組各重複樣本產量比較的長條統計圖(柱狀圖)嗎？",
+      "rag_context_summary": "第10頁是以文字摘要春作重2,216g及統計差異，實拍照僅甘藍全株外觀與剖面，並無統計柱狀圖檔。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "unextracted_chart_gap"
+      ]
+    },
+    {
+      "query_id": "RAG2_0231",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "豆漿 黃豆浸泡水溫時間比 消泡劑添加比例法規 食品安全檢驗條文",
+      "source_doc": "豆漿風味大不同～撇步在製程.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "工業化做超商豆漿會加規定限量的食品級消泡劑嗎？文中關於浸泡水質軟硬度與浸泡小時數有溫度時間曲線圖嗎？",
+      "rag_context_summary": "豆漿浸泡與製程細節屬文字與簡略圖片對比，七張圖片中沒有浸泡時間溫度曲線或消泡劑法規圖。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "pure_text_no_image"
+      ]
+    },
+    {
+      "query_id": "RAG2_0232",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "魚菜共生系統 水體硝化菌把氨轉亞硝酸再轉硝酸鹽之化學反應方程式",
+      "source_doc": "魚菜共生系統原理與方法.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "能幫我把書中「氨(NH3) -> 亞硝酸(NO2-) -> 硝酸(NO3-)」那張畫有亞硝化單胞菌和硝化細菌立體示意圖調出來嗎？",
+      "rag_context_summary": "書中有以純文字與比色試劑實照說明三者指標意義，並未繪製獨立的硝化細菌生物化學途徑圖解。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "pure_text_no_image"
+      ]
+    },
+    {
+      "query_id": "RAG2_0233",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "芒果 炭疽病菌 電子顯微鏡 SEM 孢子附著器侵入果皮切面圖",
+      "source_doc": "應用枯草桿菌KHY8菌株防治芒果重要病害.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "在枯草桿菌KHY8那篇文章裡，有沒有用高倍率電子顯微鏡拍芒果炭疽病分生孢子發芽伸出附著器鑽進果皮的影像？",
+      "rag_context_summary": "雖有KHY8菌株對峙培養皿及田間芒果比較照，但全篇完全沒有電子顯微鏡(SEM)孢子侵入果皮組織切面照片。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "in_corpus_near_miss"
+      ]
+    },
+    {
+      "query_id": "RAG2_0234",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "無人機 多光譜 玉米園 甜玉米NDVI 氮肥追肥試驗圖",
+      "source_doc": "無人飛行載具應用於水稻田區管理之展望.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "茶改場或改良場那篇UAV無人機航拍論文裡，有沒有附一張空拍「甜玉米」不同施氮肥的標準植生指數圖資？",
+      "rag_context_summary": "庫中UAV多光譜NDVI與熱顯像圖資全數針對「水稻田」（稻熱病與氮肥），沒有玉米田空拍遙測圖。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "in_corpus_near_miss"
+      ]
+    },
+    {
+      "query_id": "RAG2_0235",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "草莓 溫室 物聯網 手機LINE 控制介面自動推播警訊截圖",
+      "source_doc": "智慧監控系統於溫室草莓栽培管理應用.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "在《智慧監控系統於溫室草莓栽培管理應用》那篇裡，有截圖拍農夫打開手機LINE收到草莓棚太熱警報的通知畫面嗎？",
+      "rag_context_summary": "陷阱負例：手機LINE推播介面截圖存在於「蝴蝶蘭底部灌溉(ZEVy96QcoU)」一文中，而草莓溫室一文僅有現地設備與農友參訪照。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "in_corpus_near_miss",
+        "cross_doc_trap"
+      ]
+    },
+    {
+      "query_id": "RAG2_0236",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "紅豆 炭腐病 造成不同播種期產量減產損失折線統計圖",
+      "source_doc": "造成紅豆種子腐敗及幼苗立枯之炭腐病菌(Macrophomina phaseolina).pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "《造成紅豆種子腐敗及幼苗立枯之炭腐病菌》裡面有統計屏東萬丹各月份紅豆因炭腐病減產幾成的柱狀統計圖嗎？",
+      "rag_context_summary": "該文僅五張病菌形態、接種病徵與種子感病顯微寫真，並未包含田間月份減產調查統計圖表。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "in_corpus_near_miss"
+      ]
+    },
+    {
+      "query_id": "RAG2_0237",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "水稻 田間常見 百日草 福壽螺 天敵鴨群 產卵孵化週期時間軸圖表",
+      "source_doc": "水稻主要病蟲害整合性管理(IPM).pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "水稻IPM這份講義裡，有沒有畫一張褐飛蝨卵期、一到五齡若蟲跟成蟲壽命天數的生活史環狀時間圖？",
+      "rag_context_summary": "《水稻主要病蟲害整合性管理(IPM)》僅收錄褐飛蝨成蟲、若蟲微距照與田間蝨燒照片，無生活史週期圖表。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "in_corpus_near_miss"
+      ]
+    },
+    {
+      "query_id": "RAG2_0238",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "百香果 病毒病 嵌紋 畸形果 蚜蟲傳播 病徵對照組圖",
+      "source_doc": "百香果疫病之發生與防治對策.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "《百香果疫病之發生與防治對策》這篇文章裡面有拍到被蚜蟲傳染「病毒病」導致百香果果皮木栓化皺縮硬化畸形的圖片嗎？",
+      "rag_context_summary": "該文章專注於真菌類「疫病(Phytophthora)」枝枯與濕腐果斑及藥劑試驗，不包含百香果病毒木質化病果照。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "in_corpus_near_miss"
+      ]
+    },
+    {
+      "query_id": "RAG2_0239",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "蒜瓣 影像辨識 深度學習 YOLOv5 訓練損失曲線 Loss Curve 與混淆矩陣圖",
+      "source_doc": "蒜瓣樣態影像辨識之研究.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "《蒜瓣樣態影像辨識之研究》報告裡有沒有附上類神經網路訓練時的Loss下降曲線或Confusion Matrix統計圖？",
+      "rag_context_summary": "該研究採用傳統形態學灰階、高斯平滑、外接矩形與形心幾何法(圖1~9)，並非深度學習且無訓練Loss曲線圖。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "in_corpus_near_miss"
+      ]
+    },
+    {
+      "query_id": "RAG2_0240",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "高接梨 梨蜜症 果肉切開水浸透明果心切面病徵寫真照",
+      "source_doc": "噴霧降溫處理減緩高接梨梨蜜症栽培技術.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "在《噴霧降溫處理減緩高接梨梨蜜症栽培技術》裡，有把得梨蜜症的高接梨橫切開看果肉呈現半透明水浸斑塊的照片嗎？",
+      "rag_context_summary": "現有抽取影像皆集中於第2頁微霧噴頭接頭、管路與降溫曲線，缺少梨蜜症內部果肉橫切面病理寫真。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "in_corpus_near_miss"
+      ]
+    },
+    {
+      "query_id": "RAG2_0241",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "水蜜桃 吸果夜蛾 幼蟲寄主植物與羽化時程 夜間防蟲黃色高壓鈉燈實測光譜圖",
+      "source_doc": "水蜜桃吸果夜蛾種類調查及防治初探.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "在《水蜜桃吸果夜蛾種類調查及防治初探》這篇研究中有附上不同波長防蛾黃光燈泡之實測光譜曲線分布圖嗎？",
+      "rag_context_summary": "該PDF僅抽出三張高畫質夜蛾標本正反面與口喙電子顯微圖板(圖1~3)，沒有包含任何物理燈光光譜分布圖。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "in_corpus_near_miss"
+      ]
+    },
+    {
+      "query_id": "RAG2_0242",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "小果番茄 根瘤線蟲 顯微鏡底下二齡幼蟲口針形態放大微距照",
+      "source_doc": "小果番茄設施栽培及健康管理技術.pdf",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "在《小果番茄設施栽培及健康管理技術》裡面，有沒有拍顯微鏡下正在用口針刺入番茄根尖的線蟲本體放大特寫圖？",
+      "rag_context_summary": "番茄手冊僅提供肉眼可見之根系腫脹結瘤（根瘤線蟲病徵0067），顯微鏡線蟲雌/幼蟲照屬「丹參(bfEo6aZMJ3_0016)」而非番茄。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "in_corpus_near_miss",
+        "cross_doc_trap"
+      ]
+    },
+    {
+      "query_id": "RAG2_0243",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "臺灣高山烏龍茶 茶園防霜害 風扇系統與灑水防寒運作配置圖",
+      "source_doc": "Out_of_Corpus_Agri_OOD",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "梨山或阿里山高山茶園遇到寒流結霜時，高架「防霜風扇」把上空暖空氣往下吹的氣流示意圖在哪一篇？",
+      "rag_context_summary": "整個50份文獻僅涵蓋臺茶26號及茶風味輪2.0與旱害，完全未包含高山茶園大型機械防霜風扇系統。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "out_of_corpus_agri_ood"
+      ]
+    },
+    {
+      "query_id": "RAG2_0244",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "鳳梨釋迦 外銷冷鏈 氣調貨櫃 CA container O2 CO2氣體設定曲線",
+      "source_doc": "Out_of_Corpus_Agri_OOD",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "想查鳳梨釋迦海運外銷時，氣調貨櫃(CA櫃)抑制後熟呼吸率的氧氣與二氧化碳濃度監測曲線圖，資料庫找得到嗎？",
+      "rag_context_summary": "庫中番荔枝研究聚焦於風災果園復耕健康施肥與介殼蟲/炭疽病田間防治，不包含遠洋CA氣調貨櫃氣體曲線圖。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "out_of_corpus_agri_ood"
+      ]
+    },
+    {
+      "query_id": "RAG2_0245",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "酪梨 根腐病 疫病 樹幹注射 亞磷酸鉀 治療操作示意圖",
+      "source_doc": "Out_of_Corpus_Agri_OOD",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "農民種的酪梨得疫病根腐病快枯死，要用電鑽在樹幹打洞用針筒把亞磷酸鉀注入木質部的操作步驟圖有嗎？",
+      "rag_context_summary": "50篇語料庫並無任何酪梨栽培或果樹樹幹高壓注射亞磷酸之主題文件。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "out_of_corpus_agri_ood"
+      ]
+    },
+    {
+      "query_id": "RAG2_0246",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "植物工廠 室內水耕 紅藍LED補光光譜波長配比 對葉萵苣花青素累積影響圖",
+      "source_doc": "Out_of_Corpus_Agri_OOD",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "密閉型植物工廠室內種生菜時，調整LED紅光與藍光450nm/660nm比例的光譜儀曲線圖可以調出來嗎？",
+      "rag_context_summary": "雖有魚菜共生DWC浮水種萵苣，但50份文獻全無全環控植物工廠LED人工光源紅藍光譜調控實驗。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "out_of_corpus_agri_ood"
+      ]
+    },
+    {
+      "query_id": "RAG2_0247",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "養豬場 廢水厭氧發酵 沼氣發電 生物脫硫塔 硫化氫去除設備結構圖",
+      "source_doc": "Out_of_Corpus_Agri_OOD",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "畜牧場利用豬糞尿沼氣發電時，前面去除腐蝕性硫化氫的「生物脫硫塔」系統內部流程圖是哪張？",
+      "rag_context_summary": "整個文獻集皆為園藝農藝作物、農機與微水力/水質題材，完全未涉獵畜牧養豬沼氣脫硫工程。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "out_of_corpus_agri_ood"
+      ]
+    },
+    {
+      "query_id": "RAG2_0248",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "沿海淺海養殖 嘉義牡蠣 浮筏式蚵棚 抗風浪錨定繩索配置圖",
+      "source_doc": "Out_of_Corpus_Agri_OOD",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "把嘉義東石外海養蚵仔的抗颱浮筏式蚵棚底部沉石與浮筒拉繩配置圖找出來給我看！",
+      "rag_context_summary": "本資料庫雖含溫網室抗風設計及淡水魚菜共生，但完全無海洋漁業牡蠣養殖浮筏工程檔案。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "out_of_corpus_agri_ood"
+      ]
+    },
+    {
+      "query_id": "RAG2_0249",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "文心蘭 切花外銷 採後瓶插保鮮劑 蔗糖與殺菌劑濃度測試對照圖",
+      "source_doc": "Out_of_Corpus_Agri_OOD",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "外銷日本文心蘭切花為了延長花瓶觀賞壽命，浸泡不同濃度8-HQC殺菌劑跟蔗糖保鮮液的花序萎凋對比照在哪？",
+      "rag_context_summary": "庫中蘭花僅涉「蝴蝶蘭智慧底部灌溉栽培(ZEVy96QcoU)」，並無文心蘭切花採後保鮮劑配方測試圖。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "out_of_corpus_agri_ood"
+      ]
+    },
+    {
+      "query_id": "RAG2_0250",
+      "difficulty_level": 4,
+      "level_name": "level4_hard_negative",
+      "query": "愛文芒果 外銷日本 蒸熱檢疫殺蟲處理 果心溫度升溫曲線與冷卻表",
+      "source_doc": "Out_of_Corpus_Agri_OOD",
+      "target_image_id": null,
+      "ground_truth": [],
+      "user_question": "檢疫場把外銷日本愛文芒果送進高濕蒸熱殺果實蠅系統時，果心到達46.5℃維持30分鐘的標準升溫曲線圖有嗎？",
+      "rag_context_summary": "雖有枯草桿菌KHY8芒果田間防病文件，但完全不包含出口檢疫蒸熱廠果心測溫物理熱處理曲線。",
+      "rag_intent": "pure_text_no_image",
+      "challenge_tags": [
+        "out_of_corpus_agri_ood"
+      ]
+    }
+  ]
+}

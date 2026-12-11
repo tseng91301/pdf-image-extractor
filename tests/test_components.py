@@ -148,3 +148,84 @@ def test_engine_end_to_end(sample_documents):
     assert response.results[0].image_id == "doc_001_img_0"
     assert response.results[0].scores.rerank_score is not None
     assert response.latency_ms > 0
+
+
+def test_two_route_cross_verification_logic(sample_documents):
+    """Tests strict title separation, table modality guard, and Route 2 text verification."""
+    doc0 = sample_documents[0]
+    # Strict title_only_text must NOT contain raw surrounding_texts prose
+    assert "塊莖" in doc0.title_only_text
+    assert "避開盛產期" not in doc0.title_only_text
+    # full_text DOES carry topic + title + surrounding context
+    assert "山藥桃園4號栽培手冊" in doc0.full_text
+    assert "避開盛產期" in doc0.full_text
+
+    # Modality conflict: table query must reject figure/photo captions not starting with 表/Table
+    assert HybridSearchEngine._is_modality_conflict("表一 山藥桃園4號產量明細", doc0) is True
+    assert HybridSearchEngine._is_modality_conflict("山藥桃園4號地下塊莖外觀", doc0) is False
+
+    # Synthetic visual similarity injection for bidirectional route testing
+    eng = HybridSearchEngine()
+    docs = list(sample_documents)
+    # Add an image with NO title whose surrounding text talks about rice water dosage (FP trap)
+    trap_doc = ImageDocument(
+        image_id="doc_004_img_0",
+        uid="uid_004",
+        doc_name="有機水稻栽培管理技術.pdf",
+        image_name="image_0003",
+        file_path="nonexistent_trap.png",
+        page=4,
+        figure_title="",
+        surrounding_texts=["每公頃氮肥分配量計算公式與水田管理要點。"],
+    ).build_text_representations()
+    docs.append(trap_doc)
+
+    eng.documents = docs
+    eng.doc_id_to_index = {d.image_id: i for i, d in enumerate(docs)}
+    eng._build_topic_vocabulary()
+    eng.bm25_retriever.fit(docs)
+    eng.dense_retriever.fit(docs)
+    # Mock normalized visual embeddings (4 docs x 4 dims)
+    eng.vision_retriever.num_documents = len(docs)
+    eng.vision_retriever.embedding_dim = 4
+    eng.vision_retriever.image_embeddings = np.eye(4, dtype=np.float32)
+    eng.vision_retriever.valid_mask = np.ones(4, dtype=bool)
+    # Encode query to favor doc 2 visuals while doc 3 has zero visual match
+    eng.model_manager.encode_visual = lambda inputs, **kw: np.array([[0.0, 0.0, 1.0, 0.0]], dtype=np.float32)
+    eng.is_indexed = True
+
+    # Subject-conflict detection (domain-agnostic IDF from doc_topic)
+    assert eng._has_subject_conflict("水稻葉片病害", doc0) is True
+    assert eng._has_subject_conflict("山藥栽培管理", doc0) is False
+    assert eng._has_subject_conflict("自行車夾器扭力", doc0) is True
+
+    # Trap query matching trap_doc's surrounding prose ONLY -> empty title + low visual score => blocked!
+    res_trap = eng.search(
+        SearchQuery(query="氮肥分配量計算公式", top_n=5, recall_k=4, enable_rerank=True, enable_vision=True)
+    )
+    returned_ids = [r.image_id for r in res_trap.results]
+    assert "doc_004_img_0" not in returned_ids
+
+    # Route 2 visual hit (doc_003_img_0) with matching topic & surrounding text => accepted!
+    res_vis = eng.search(
+        SearchQuery(query="水稻葉片紡錘斑病害", top_n=5, recall_k=4, enable_rerank=True, enable_vision=True)
+    )
+    assert any(r.image_id == "doc_003_img_0" for r in res_vis.results)
+
+    # Pure Vision-Only mode respects vision_recall_threshold and bypasses text ranking
+    res_vo = eng.search(
+        SearchQuery(query="任意純視覺查詢", search_mode="vision_only", top_n=4, visual_k=4, vision_recall_threshold=0.5)
+    )
+    assert [r.image_id for r in res_vo.results] == ["doc_003_img_0"]
+    assert res_vo.results[0].scores.matched_route == "vision_only"
+
+    # Single-route text modes
+    for mode, expected_route in [("bm25_only", "bm25_only"), ("dense_only", "dense_only"), ("text_hybrid", "text_hybrid")]:
+        res_m = eng.search(SearchQuery(query="山藥 塊莖 延遲收穫", search_mode=mode, top_n=3, dense_threshold=0.0))
+        assert res_m.returned_count > 0
+        assert res_m.results[0].image_id == "doc_001_img_0"
+        assert res_m.results[0].scores.matched_route == expected_route
+
+    res_to = eng.search(SearchQuery(query="山藥 塊莖", search_mode="text_only", top_n=3, score_threshold=0.5))
+    assert res_to.returned_count > 0
+    assert res_to.results[0].scores.vision_score is None

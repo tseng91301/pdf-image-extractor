@@ -4,7 +4,7 @@
 
 一套專為複雜 PDF 文件打造的**高解析度圖表抽取**與**多模態混合語意搜尋系統**。
 
-本專案整合了深度學習版面偵測（Layout Detection）、智慧圖文關聯配對、雙軌文字抽取與 OCR 容錯機制，並提供具備 **BM25 關鍵字檢索 + Dense 稠密向量檢索 + RRF 排名融合 + Cross-Encoder 精準神經重排序** 的兩階段搜尋引擎與直覺流暢的 Web 視覺化互動介面。
+本專案整合了深度學習版面偵測（Layout Detection）、智慧圖文關聯配對、雙軌文字抽取與 OCR 容錯機制，並提供結合 **路線一（BM25 + Dense + RRF 文字混合檢索 → 嚴格標題驗證 / 視覺向量輔助驗證）** 與 **路線二（`Qwen3-VL-Embedding-2B` 視覺直接召回 → 文章主題、圖題與周圍脈絡交叉驗證）** 的雙軌雙向交叉驗證搜尋引擎與直覺流暢的 Web 視覺化互動介面。
 
 ---
 
@@ -19,7 +19,7 @@
   - [3.2 關鍵技術剖析](#32-關鍵技術剖析)
   - [3.3 產出資料庫與中繼資料結構](#33-產出資料庫與中繼資料結構)
 - [四、多模態混合搜尋機制](#四多模態混合搜尋機制)
-  - [4.1 兩階段檢索架構圖](#41-兩階段檢索架構圖)
+  - [4.1 雙軌雙向交叉驗證檢索架構圖](#41-雙軌雙向交叉驗證檢索架構圖)
   - [4.2 檢索管線原理](#42-檢索管線原理)
   - [4.3 獨立診斷與除錯 API](#43-獨立診斷與除錯-api)
 - [五、環境建置與佈署指南](#五環境建置與佈署指南)
@@ -38,9 +38,10 @@
 - 🖼️ **高保真圖片抽取**：支援直接從 PDF 物件流（`xref`）抽取原始點陣圖，若無內嵌物件則無縫切換為 400+ DPI 高解析度渲染裁切，杜絕二次失真。
 - 🔗 **智慧幾何圖文配對**：動態依據圖片對角線比例與歐氏幾何距離，自動鎖定周圍最相關的圖題與鄰近 3 個內文段落，建立豐富的圖文多模態關聯。
 - 🛡️ **雙軌文字提取與亂碼自動降級**：優先以 PyMuPDF 向量層抽取內文（高速度且字形無損）；當遭遇特殊字型或亂碼（CID 字型）時，自動調用 PaddleOCR 進行影像光學辨識補全。
-- ⚡ **兩階段混合檢索管線**：
-  - **第一階段（雙路召回與融合）**：Jieba + Okapi BM25 關鍵字召回與 BGE 語意向量召回，透過 Reciprocal Rank Fusion (RRF) 進行動態排名融合。
-  - **第二階段（交叉注意力精準重排）**：調用 Cross-Encoder 神經模型（`BAAI/bge-reranker-base`）對候選圖文進行深層交叉評分。
+- ⚡ **雙軌雙向交叉驗證檢索管線（Two-Route Bidirectional Cross-Verification）**：
+  - **路線一（文對文混合檢索 → 標題 / 視覺向量驗證）**：Jieba + Okapi BM25 結合 BGE 稠密向量透過 RRF 融合；先由 Cross-Encoder 嚴格比對「圖題與內文交叉引用」（確認無主題矛盾即輸出）；若缺乏圖題或圖題未命中，改用 `Qwen3-VL` 視覺向量相似度把關，杜絕純內文誤中。
+  - **路線二（以文搜圖視覺檢索 → 脈絡交叉驗證）**：離線透過 `Qwen/Qwen3-VL-Embedding-2B` 對實際圖片像素與圖內嵌中文字建立視覺向量（不耗用線上 LLM 讀圖 Token），召回視覺最相近圖片後，再回頭檢驗該圖片所屬文獻主題、圖題與周圍內文的語意關聯性，通過才輸出。
+- 🧹 **通用版面雜訊過濾**：自動剔除 `< 150px` 小圖示/分隔線與無標題版權宣告頁（`ISBN`、`著作人姓名`、`創用CC`），並防範跨模態誤判（「表X」數據查詢誤中圖片）與邊緣主題衝突。
 - 🧩 **雙虛擬環境隔離（Zero GPU Conflict）**：將 PaddleOCR 與 PyTorch/Transformers 執行時完全切開為獨立行程與虛擬環境，徹底杜絕 CUDA 上下文衝突與記憶體洩漏。
 - 🖥️ **一體化 Web 介面與 RESTful API**：內建 FastAPI 伺服器與現代化 Web UI，支援即時關鍵字搜尋、分數診斷分解、縮圖預覽與圖片串流。
 
@@ -61,7 +62,7 @@ flowchart TD
         D --> E["儲存圖檔與結構化中繼資料<br/>(image_data/*/image_datas/metadata.json)"]
         
         E --> F["【階段 2】建立多模態搜尋索引<br/>(執行環境: venv)"]
-        F --> G["BM25 關鍵字索引 (Jieba)<br/>+ 稠密語意向量矩陣 (BGE Embedding)"]
+        F --> G["BM25 關鍵字索引 (Jieba)<br/>+ BGE 文字語意向量矩陣<br/>+ Qwen3-VL 視覺向量矩陣 (零線上 LLM Token)"]
         G --> H["序列化磁碟快取<br/>(index_cache/*.pkl, *.npz)"]
     end
 
@@ -79,7 +80,7 @@ flowchart TD
 
 為此，本專案在架構層面採用**完全隔離策略**：
 1. **`venv_paddle`**（擷取專用環境）：包含 `paddlepaddle-gpu`、`paddleocr`、`paddlex`、`PyMuPDF`、`opencv-python`。專責處理版面分析、圖片裁切、xref 讀取與 OCR。工作完成後行程自動退出，徹底釋放 GPU CUDA 資源。
-2. **`venv`**（檢索與伺服器專用環境）：包含 `torch`、`sentence-transformers` (`BAAI/bge-small-zh-v1.5`、`BAAI/bge-reranker-base`)、`rank-bm25`、`jieba`、`fastapi`、`uvicorn`。專責建立混合檢索索引與伺服器長期運行。
+2. **`venv`**（檢索與伺服器專用環境）：包含 `torch`、`transformers`、`sentence-transformers`（`BAAI/bge-small-zh-v1.5`、`BAAI/bge-reranker-base` 與多模態視覺編碼器 `Qwen/Qwen3-VL-Embedding-2B`）、`rank-bm25`、`jieba`、`fastapi`、`uvicorn`。專責建立文字與視覺混合索引與伺服器長期運行。
 
 ---
 
@@ -183,59 +184,48 @@ image_data/
 
 搜尋核心由 [core/engine.py](core/engine.py) 的 `HybridSearchEngine` 主導，整合稀疏檢索、語意向量與交叉注意力重排序。
 
-### 4.1 兩階段檢索架構圖
+### 4.1 雙軌雙向交叉驗證檢索架構圖
 
 ```mermaid
 flowchart TD
-    UserQuery["使用者輸入查詢語句 (Query)"] --> Dispatch["分發至第一階段雙路召回"]
-    
-    subgraph Stage1["【第一階段】雙路粗排召回與 RRF 排名融合 (Recall & Fusion)"]
-        Dispatch --> BM25Path["BM25 關鍵字檢索 (core/bm25.py)<br/>- Jieba 中文精準斷詞<br/>- 停用詞過濾<br/>- 圖題文字加權倍數 (2x)"]
-        Dispatch --> DensePath["Dense 稠密語意向量檢索 (core/dense.py)<br/>- 模型: BAAI/bge-small-zh-v1.5<br/>- 圖題向量與上下文向量加權餘弦相似度"]
-        
-        BM25Path --> BM25Rank["BM25 候選排名清單"]
-        DensePath --> DenseRank["Dense 向量候選排名清單"]
-        
-        BM25Rank --> RRF["Reciprocal Rank Fusion (RRF)<br/>(core/fusion.py)<br/>Score = Σ (weight / (k + rank))"]
-        DenseRank --> RRF
-        RRF --> TopRecalled["融合選出 Top-K 候選結果 (預設 recall_k = 30)"]
+    UserQuery["使用者輸入查詢語句 (Query)"] --> RouteDispatch["平行進入雙軌檢索路線"]
+
+    subgraph Route1["【路線一】文對文混合檢索 → 嚴格標題 / 視覺向量驗證"]
+        RouteDispatch --> BM25Path["BM25 關鍵字檢索 (core/bm25.py)<br/>- Jieba 斷詞與停用詞過濾"]
+        RouteDispatch --> DensePath["Dense 語意向量檢索 (core/dense.py)<br/>- BAAI/bge-small-zh-v1.5"]
+        BM25Path & DensePath --> RRF["Reciprocal Rank Fusion (RRF)<br/>(core/fusion.py, 預設 recall_k = 30)"]
+        RRF --> TitleCheck{"Cross-Encoder 比對<br/>圖題與內文交叉引用？<br/>(t_prob >= 0.72 且主題相容)"}
+        TitleCheck -- 標題吻合 --> R1TitleAccept["輸出: route1_title"]
+        TitleCheck -- 無標題或未對上 --> R1VisCheck{"改用視覺向量比對<br/>(v_score >= 0.34 且內文相容)"}
+        R1VisCheck -- 視覺相似 --> R1VisAccept["輸出: route1_vision_verified"]
+        R1VisCheck -- 視覺不相似 --> R1Reject["擋掉（避免純內文誤中）"]
     end
-    
-    subgraph Stage2["【第二階段】Cross-Encoder 精準神經重排序 (Precision Rerank)"]
-        TopRecalled --> CheckRerank{"是否啟用重排序？<br/>(enable_rerank)"}
-        CheckRerank -- 是 --> CrossEncoder["Cross-Encoder 交叉注意力評分 (core/reranker.py)<br/>- 模型: BAAI/bge-reranker-base<br/>- 輸入: (Query, 文獻/圖題/內文拼接文字)"]
-        CheckRerank -- 否 --> OutputDirect["直接依 RRF 得分排序"]
-        CrossEncoder --> FinalRank["按 Cross-Attention 得分降冪排序<br/>選出 Top-N 結果 (預設 top_n = 10)"]
+
+    subgraph Route2["【路線二】以文搜圖視覺檢索 → 周圍文字與標題關聯驗證"]
+        RouteDispatch --> VisionPath["Qwen3-VL 視覺直接召回 (core/vision.py)<br/>- Qwen/Qwen3-VL-Embedding-2B (2048維)<br/>- 直接匹配影像像素與圖中文字 (預設 visual_k = 20)"]
+        VisionPath --> ContextCheck{"回查該圖文記錄的<br/>文獻主題 + 圖題 + 周圍內文<br/>是否與 Query 具關聯性？"}
+        ContextCheck -- 脈絡吻合 (f_prob >= 0.68) --> R2Accept["輸出: route2_visual_text_verified"]
+        ContextCheck -- 脈絡不符或標題明顯矛盾 --> R2Reject["擋掉（防止有形無義的跨文章誤中）"]
     end
-    
-    FinalRank --> Result["回傳結構化搜尋結果 (含詳細分數分解)"]
-    OutputDirect --> Result
+
+    R1TitleAccept & R1VisAccept & R2Accept --> MergeGuard["去重彙整 + 雙軌確認加權 (dual_confirmed)<br/>+ 表格模態防護 + 邊緣主題防護"]
+    MergeGuard --> Result["依綜合信心度降冪排序<br/>回傳 Top-N 結果與完整分數分解"]
 ```
 
 ### 4.2 檢索管線原理
 
-1. **Stage 1A: 稀疏關鍵字召回（BM25）**
-   - 模組：[core/bm25.py](core/bm25.py) 與 [core/tokenizer.py](core/tokenizer.py)。
-   - 使用 Jieba 進行中文斷詞，去除標點與停用詞。
-   - 建立索引時，圖題文字會以雙倍頻率加權（`caption_repeat=2`），確保命中標題關鍵字的文件獲得更高的相關性權重。
+1. **路線一（Text Hybrid：BM25 + Dense + RRF → 標題與視覺雙層過關）**
+   - **雙路粗排與融合**：結合 [core/bm25.py](core/bm25.py)（Jieba 斷詞與 `caption_repeat=2`）與 [core/dense.py](core/dense.py)（`BAAI/bge-small-zh-v1.5`），透過 [core/fusion.py](core/fusion.py) 依 $k = 60$ 執行 Reciprocal Rank Fusion（RRF）召回候選集。
+   - **標題優先嚴格驗證（Route 1A）**：`core/models.py` 將「乾淨圖題與文中交叉引用」獨立構築為 `title_only_text`（刻意隔離原始長段周圍內文），由 `BAAI/bge-reranker-base` 評分；確認標題對上且完整脈絡未矛盾（`full_prob >= 0.55`）即放行。
+   - **視覺向量二道驗證（Route 1B）**：若圖片無圖題或圖題未直接命中，絕不單靠周圍內文盲目放行，而是改查路線二的 `Qwen3-VL` 視覺向量相似度（`vision_verify_threshold = 0.34`）與全文關聯度；視覺不相似直接擋掉，徹底根治純文字段落誘發的假陽性。
 
-2. **Stage 1B: 稠密向量召回（Dense Embedding）**
-   - 模組：[core/dense.py](core/dense.py) 與 [core/model_manager.py](core/model_manager.py)。
-   - 使用輕量且強大的中英雙語模型 `BAAI/bge-small-zh-v1.5`（512 維度）。
-   - 分別對「圖題文字」與「多個周圍上下文文字」預先計算向量嵌入。
-   - 查詢時分別計算相似度並進行動態加權（預設 `caption_weight=2.0, context_weight=1.0`），彌補單純關鍵字字面匹配無法涵蓋同義詞的不足。
+2. **路線二（Visual Embedding：Qwen3-VL-Embedding-2B → 主題與上下文脈絡驗證）**
+   - **零線上 Token 視覺編碼**：透過 [core/vision.py](core/vision.py) 離線以 `Qwen/Qwen3-VL-Embedding-2B` 對圖片像素與內嵌中文字/統計圖預先算好 2048 維歸一化向量矩陣，線上查詢完全不消耗多模態 LLM 讀圖 Token，單次視覺召回僅數毫秒。
+   - **周圍文字與標題雙向驗證**：路線二召回視覺候選圖（Top `visual_k=20`）後，回頭送入 Cross-Encoder 驗證該圖記錄的**文獻主題（`doc_topic`）+ 圖題 + 鄰近內文段落（`full_text`）**與 Query 的關聯性（`vision_context_threshold = 0.68`），並防止明顯標題互斥的候選借內文繞道放行。
 
-3. **Stage 1C: Reciprocal Rank Fusion (RRF 排名融合)**
-   - 模組：[core/fusion.py](core/fusion.py)。
-   - 公式：
-     $$	ext{RRF Score}(d) = rac{w_{	ext{bm25}}}{k + 	ext{rank}_{	ext{bm25}}(d)} + rac{w_{	ext{dense}}}{k + 	ext{rank}_{	ext{dense}}(d)}$$
-   - 預設常數 $k = 60$。RRF 避免了不同打分算法量綱不一致的問題，兼具關鍵字精準命中與語意泛化召回能力。
-
-4. **Stage 2: 交叉注意力精準重排序（Cross-Encoder Reranker）**
-   - 模組：[core/reranker.py](core/reranker.py)。
-   - 使用神經重排模型 `BAAI/bge-reranker-base`。
-   - 針對第一階段召回的候選文檔（例如 Top-30），將查詢語句與組合文本（`文獻: {doc_name} | 圖題: {figure_title} | 內文: {surrounding_text}`）一同輸入模型中計算 Cross-Attention。
-   - 提供細粒度的語意對齊評分，將真正最吻合使用者意圖的圖表推至最前方。
+3. **通用領域無關防護與排序校準**
+   - **表格模態衝突過濾（Modality Guard）**：當查詢明確指定 `表X` / `Table X` 等純數字彙整表，而候選圖題為非表格圖片時自動攔截。
+   - **Raw Logit 平手微調排序**：結合機率與未飽和原始 Logit 微調權重，確保高精度直接命中標題（`route1_title`）穩居首位，同時讓雙路線共同確認（`dual_confirmed`）與無標題視覺召回結果合理排序。
 
 ### 4.3 獨立診斷與除錯 API
 
@@ -375,16 +365,17 @@ pdf-image-extractor-2/
 │
 ├── core/                               # 核心演算法與模型模組
 │   ├── __init__.py                     # 模組導出
-│   ├── models.py                       # Pydantic 資料模型結構定義
-│   ├── model_manager.py                # 深度學習模型單例管理 (BGE & Reranker)
+│   ├── models.py                       # Pydantic 資料模型與嚴格圖題/全文分離邏輯
+│   ├── model_manager.py                # 深度學習模型單例管理 (BGE + Qwen3-VL)
 │   ├── tokenizer.py                    # Jieba 斷詞器與停用詞過濾
-│   ├── data_loader.py                  # 結構化資料集與 metadata.json 讀取器
+│   ├── data_loader.py                  # metadata.json 讀取與雜訊/版權圖過濾器
 │   ├── bm25.py                         # BM25 稀疏檢索器與序列化快取
 │   ├── dense.py                        # Dense 語意向量檢索器 (BGE Bi-Encoder)
+│   ├── vision.py                       # 視覺多模態檢索器 (Qwen/Qwen3-VL-Embedding-2B)
 │   ├── reranker.py                     # Cross-Encoder 神經重排序器
 │   ├── fusion.py                       # Reciprocal Rank Fusion (RRF) 算法
-│   ├── engine.py                       # 兩階段混合檢索排程引擎 (HybridSearchEngine)
-│   ├── index_builder.py                # 離線搜尋索引建立 CLI 工具
+│   ├── engine.py                       # 雙軌交叉驗證檢索排程引擎 (HybridSearchEngine)
+│   ├── index_builder.py                # 離線搜尋索引建立 CLI 工具 (含視覺向量建置)
 │   │
 │   └── converter/                      # PDF 解析與影像抽取核心
 │       ├── __init__.py                 # PdfInfo: 版面偵測、頁面渲染與匯出
@@ -407,7 +398,7 @@ pdf-image-extractor-2/
 │
 ├── test_pdfs/                          # 測試用原始 PDF 文檔存放目錄
 ├── image_data/                         # 抽取結果儲存目錄 (圖檔與 metadata.json)
-└── index_cache/                        # 搜尋索引持久化快取目錄 (.pkl, .npz)
+└── index_cache/                        # 搜尋索引持久化快取目錄 (.pkl, dense/vision .npz)
 ```
 
 ---
@@ -415,8 +406,8 @@ pdf-image-extractor-2/
 ## 七、常見問題與疑難排解
 
 ### Q1: 啟動第一次查詢時耗時較長？
-**原因**：神經模型權重（`BAAI/bge-small-zh-v1.5` 與 `BAAI/bge-reranker-base`）在初次被呼叫時需從 HuggingFace 快取載入至顯存。  
-**解決方式**：[server/app.py](server/app.py) 已在伺服器啟動生命週期（`lifespan`）中配置 `default_model_manager.preload_all()` 進行預先載入，服務啟動完成後的查詢均可在毫秒級至數十毫秒內完成。
+**原因**：神經模型權重（`BAAI/bge-small-zh-v1.5`、`BAAI/bge-reranker-base` 與 `Qwen/Qwen3-VL-Embedding-2B`）在初次被呼叫時需從 HuggingFace 快取載入至顯存。  
+**解決方式**：[server/app.py](server/app.py) 已在伺服器啟動生命週期（`lifespan`）中配置 `default_model_manager.preload_all(include_vision=True)` 進行預先載入，服務啟動完成後的文字查詢與視覺編碼均可在毫秒至數十毫秒內完成。
 
 ### Q2: 執行 PDF 擷取時出現 CUDA 顯存不足（OOM）？
 **原因**：大型文檔高解析度渲染或並行處理佔用過多顯存。  

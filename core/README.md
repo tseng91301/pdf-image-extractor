@@ -1,46 +1,46 @@
 # Hybrid Multimodal Search Core (`core/`)
 
-A modular, high-performance hybrid information retrieval engine designed for indexing and searching document images and multimodal scientific/agricultural articles.
+A modular, high-performance **Two-Route Bidirectional Cross-Verification** information retrieval engine designed for indexing and searching document images and multimodal scientific/agricultural articles without burning online LLM vision tokens.
 
-Combines **BM25 Lexical Search**, **Dense Semantic Vector Retrieval** (`BAAI/bge-small-zh-v1.5`), **Reciprocal Rank Fusion (RRF)**, and **Neural Cross-Encoder Precision Reranking** (`BAAI/bge-reranker-base`).
+Combines **Route 1 (BM25 + Dense Semantic Vector Retrieval `BAAI/bge-small-zh-v1.5` + RRF + Title Cross-Encoder `BAAI/bge-reranker-base` with Visual Fallback)** and **Route 2 (`Qwen/Qwen3-VL-Embedding-2B` Visual Recall verified by recorded Document Topic, Figure Title & Surrounding Context)**.
 
 ---
 
 ## Key Features
 
-1. **Persistent Zero-Reload Model Lifecycle**: Heavy transformer models are loaded once via thread-safe singleton `ModelManager` and retained in memory across queries.
-2. **Multi-Surrounding-Text Aggregation**: Ingests multiple surrounding text paragraphs extracted per image, building unified representations without data loss.
-3. **Two-Stage Retrieval Pipeline**:
-   - **Stage 1 (Dual Recall & Fusion)**: High-speed recall combining BM25 keyword matching and Dense embedding dot products fused via Reciprocal Rank Fusion (RRF).
-   - **Stage 2 (Cross-Attention Rerank)**: Precision reranking of top candidates using Cross-Encoder cross-attention.
-4. **Isolated & Modular Components**: Every module (`BM25Retriever`, `DenseRetriever`, `CrossEncoderReranker`, `JiebaTokenizer`, `DataLoader`) can be instantiated, tested, and debugged independently.
-5. **Disk Index Caching**: Serializes token indices and embedding matrices to disk for instant engine startup.
+1. **Persistent Zero-Reload Model Lifecycle**: Heavy models (`BAAI/bge-small-zh-v1.5`, `BAAI/bge-reranker-base`, and `Qwen/Qwen3-VL-Embedding-2B`) are loaded once via thread-safe singleton `ModelManager` and retained in memory across queries.
+2. **Noise-Filtered Multimodal Ingestion**: Filters tiny icons/decorations (`< 150px` width or height) and empty-caption boilerplate (`ISBN`, `著作人姓名`, `創用CC`), extracts clean `doc_topic`, and ingests `cross_references` + `surrounding_texts` with strict separation between `title_only_text` (title + cross-references) and `full_text` (topic + title + context).
+3. **Two-Route Bidirectional Cross-Verification Pipeline**:
+   - **Route 1 (Text Hybrid -> Title Match -> Visual Verification)**: Combines Jieba + Okapi BM25 and Dense Bi-Encoder via Reciprocal Rank Fusion (RRF). Verifies `title_only_text` via Cross-Encoder (with full-context consistency guard); if the figure has no title or title does not match, verifies using visual vector similarity instead of accepting spurious surrounding-text prose.
+   - **Route 2 (Visual Embedding -> Context/Topic Verification)**: Retrieves visually aligned images directly via `Qwen/Qwen3-VL-Embedding-2B` (handling embedded Chinese OCR, charts, and captionless photos), then verifies relevance against the candidate's recorded document topic, title, and surrounding text.
+   - **Universal Modality & Marginal Subject Guards**: Automatically blocks explicit table-vs-figure modality mismatches and cross-topic marginal hits.
+4. **Isolated & Modular Components**: Every module (`BM25Retriever`, `DenseRetriever`, `VisionRetriever`, `CrossEncoderReranker`, `JiebaTokenizer`, `DataLoader`) can be instantiated, tested, and debugged independently.
+5. **Disk Index Caching**: Serializes token indices, dense matrices, and 2048-dim `Qwen3-VL` visual embedding matrices (`vision_embeddings.npz`) to disk for instant engine startup.
 
 ---
 
 ## System Architecture
 
 ```
-                                [ User Query ]
-                                      │
-               ┌──────────────────────┴──────────────────────┐
-               ▼                                             ▼
-     [ BM25 Lexical Recall ]                      [ Dense Vector Recall ]
-     - Jieba tokenization                         - BGE Bi-Encoder embedding
-     - Okapi BM25 scoring                         - Weighted Caption & Context
-               │                                             │
-               └──────────────────────┬──────────────────────┘
-                                      ▼
-                        [ Reciprocal Rank Fusion ]
-                        - Combines Top-K candidates
-                                      │
-                                      ▼
-                       [ Cross-Encoder Reranker ]
-                       - BGE Cross-Attention scoring
-                       - Fine-grained relevance
-                                      │
-                                      ▼
-                          [ Final Ranked Results ]
+                                   [ User Query ]
+                                         │
+            ┌────────────────────────────┴────────────────────────────┐
+            ▼                                                         ▼
+[ Route 1: Text Hybrid Recall ]                         [ Route 2: Visual Vector Recall ]
+- BM25 (Jieba) + BGE Dense -> RRF                       - core/vision.py (Qwen3-VL-Embedding-2B)
+            │                                           - Direct pixel + embedded Chinese OCR
+            ▼                                                         │
+{ Strict Title / Cross-Ref Match? }                                   ▼
+  ├─ YES (t_prob >= 0.72 & topic consistent) ──► Accept     { Verify Topic + Title + Surrounding Text }
+  └─ NO / Missing Title                                       ├─ Context agrees (f_prob >= 0.68) ──► Accept
+       └─► Verify via Visual Vector Similarity                └─ Context unrelated / title mismatch ─► Block
+            ├─ v_score >= 0.34 & context agrees ─► Accept
+            └─ Visually dissimilar               ─► Block
+            │                                                         │
+            └────────────────────────────┬────────────────────────────┘
+                                         ▼
+                [ Deduplicate, Modality Guard & Final Ranking ]
+                  (Exact Title Match > Dual Confirmed > Verified)
 ```
 
 ---
@@ -52,14 +52,15 @@ core/
 ├── __init__.py           # Package exports
 ├── models.py             # Pydantic schemas (ImageDocument, SearchQuery, SearchResponse)
 ├── tokenizer.py          # JiebaTokenizer with stopwords & punctuation filtering
-├── model_manager.py      # Thread-safe Singleton model loader & persistent cache
-├── data_loader.py        # Metadata scanner & multi-surrounding text parser
+├── model_manager.py      # Thread-safe Singleton model loader & persistent cache (BGE + Qwen3-VL)
+├── data_loader.py        # Metadata scanner, layout/noise filter & cross-reference parser
 ├── bm25.py               # Standalone BM25 retriever & index serializer
 ├── dense.py              # Standalone Dense vector retriever & embeddings cache
+├── vision.py             # Standalone Qwen3-VL multimodal visual retriever & matrix serializer
 ├── reranker.py           # Standalone Cross-Encoder neural reranker
 ├── fusion.py             # Reciprocal Rank Fusion (RRF) algorithm
-├── engine.py             # HybridSearchEngine orchestrating the full pipeline
-├── index_builder.py      # CLI script for building & serializing indices
+├── engine.py             # HybridSearchEngine orchestrating Two-Route Cross-Verification
+├── index_builder.py      # CLI script for building & serializing indices (--skip-vision supported)
 └── README.md             # This documentation
 ```
 
@@ -172,6 +173,25 @@ for doc_idx, score in results:
 
 ---
 
+### 5B. Multimodal Visual Retriever (`core.vision`)
+
+Encodes actual image pixels and embedded text/charts offline using `Qwen/Qwen3-VL-Embedding-2B` (2048-dim L2-normalized vectors), enabling zero-LLM-token visual retrieval and cross-verification.
+
+```python
+from core.vision import VisionRetriever
+from core.data_loader import DataLoader
+
+docs = DataLoader().load_documents(max_documents=10)
+vision = VisionRetriever()
+vision.fit(docs)
+
+results = vision.search("長條統計圖 葉片枯黃病徵", top_k=5)
+for doc_idx, score in results:
+    print(f"Doc #{doc_idx}: {docs[doc_idx].image_id} (Visual Sim: {score:.3f})")
+```
+
+---
+
 ### 6. Cross-Encoder Reranker (`core.reranker`)
 
 ```bash
@@ -207,18 +227,24 @@ engine.build_or_load_index(max_documents=10)
 query = SearchQuery(
     query="山藥 晚熟 避開盛產期",
     top_n=5,
-    recall_k=20,
+    recall_k=30,
+    visual_k=20,
     bm25_weight=1.0,
     dense_weight=1.0,
     caption_weight=2.0,
     context_weight=1.0,
-    enable_rerank=True
+    enable_rerank=True,
+    enable_vision=True,
+    score_threshold=0.72,
+    vision_verify_threshold=0.34,
+    vision_recall_threshold=0.37,
+    vision_context_threshold=0.68,
 )
 
 response = engine.search(query)
 print(f"Latency: {response.latency_ms} ms, Results: {response.returned_count}")
 for res in response.results:
-    print(f"[{res.rank}] {res.figure_title} (Score: {res.scores.final_score:.4f})")
+    print(f"[{res.rank}] {res.figure_title} (Route: {res.scores.matched_route}, Score: {res.scores.final_score:.4f})")
     print(f"     Doc: {res.doc_name}")
     print(f"     Snippet: {res.matched_snippet}")
 ```
@@ -230,17 +256,21 @@ for res in response.results:
 To pre-build and cache the search index on the dataset:
 
 ```bash
-# Full index build saved to index_cache/
+# Full index build (BM25 + BGE Dense + Qwen3-VL Vision) saved to index_cache/
 python3 -m core.index_builder --data-dir image_data --cache-dir index_cache --force
+
+# Fast text-only index build (skip Qwen3-VL image encoding)
+python3 -m core.index_builder --data-dir image_data --cache-dir index_cache --skip-vision --force
 
 # Fast subset indexing for testing
 python3 -m core.index_builder --max-docs 50 --cache-dir index_cache_subset
 ```
 
 Cached files produced in `cache_dir`:
-1. `documents.pkl` - Fast serialized `ImageDocument` list.
+1. `documents.pkl` - Fast serialized `ImageDocument` list (with noise/icon filtering applied).
 2. `bm25_index.pkl` - Tokenized corpus and BM25Okapi pre-built index.
-3. `dense_embeddings.npz` - Pre-computed NumPy embedding matrices.
+3. `dense_embeddings.npz` - Pre-computed BGE caption & context embedding matrices.
+4. `vision_embeddings.npz` - Pre-computed `Qwen/Qwen3-VL-Embedding-2B` 2048-dim L2-normalized image embedding matrix.
 
 ---
 

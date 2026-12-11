@@ -37,6 +37,7 @@ class ModelManager:
         self,
         bi_encoder_model: str = "BAAI/bge-small-zh-v1.5",
         cross_encoder_model: str = "BAAI/bge-reranker-base",
+        visual_encoder_model: str = "Qwen/Qwen3-VL-Embedding-2B",
         device: Optional[str] = None
     ):
         if getattr(self, "_initialized", False):
@@ -47,6 +48,7 @@ class ModelManager:
                 return
             self.bi_encoder_name = bi_encoder_model
             self.cross_encoder_name = cross_encoder_model
+            self.visual_encoder_name = visual_encoder_model
             
             # Determine execution device
             if device:
@@ -56,6 +58,7 @@ class ModelManager:
             
             self._bi_encoder: Optional[Any] = None
             self._cross_encoder: Optional[Any] = None
+            self._visual_encoder: Optional[Any] = None
             self._model_lock = threading.Lock()
             self._initialized = True
             logger.info(f"ModelManager initialized for device '{self.device}'")
@@ -84,12 +87,51 @@ class ModelManager:
                     logger.info("Cross-Encoder model loaded successfully.")
         return self._cross_encoder
 
-    def preload_all(self) -> None:
+    def get_visual_encoder(self) -> Any:
+        """Retrieves or lazily loads the multimodal visual embedding model (zero LLM tokens)."""
+        if self._visual_encoder is None:
+            with self._model_lock:
+                if self._visual_encoder is None:
+                    if SentenceTransformer is None:
+                        raise ImportError("sentence-transformers is not installed.")
+                    logger.info(f"Loading Visual Embedding model '{self.visual_encoder_name}' on {self.device}...")
+                    kwargs = {"dtype": torch.bfloat16} if "cuda" in self.device else {}
+                    self._visual_encoder = SentenceTransformer(
+                        self.visual_encoder_name,
+                        device=self.device,
+                        model_kwargs=kwargs
+                    )
+                    logger.info("Visual Embedding model loaded successfully.")
+        return self._visual_encoder
+
+    def preload_all(self, include_vision: bool = True) -> None:
         """Explicitly pre-loads all models into memory/VRAM."""
         logger.info("Pre-loading all search models...")
         self.get_bi_encoder()
         self.get_cross_encoder()
+        if include_vision:
+            self.get_visual_encoder()
         logger.info("All search models ready in memory.")
+
+    def encode_visual(
+        self,
+        inputs: List[Any],
+        batch_size: int = 8,
+        show_progress_bar: bool = False
+    ) -> np.ndarray:
+        """Encodes text queries or PIL images into L2-normalized multimodal embeddings."""
+        if not inputs:
+            return np.empty((0, 0), dtype=np.float32)
+        model = self.get_visual_encoder()
+        emb = model.encode(
+            inputs,
+            batch_size=batch_size,
+            show_progress_bar=show_progress_bar,
+            convert_to_numpy=True
+        )
+        arr = np.asarray(emb, dtype=np.float32)
+        norms = np.maximum(np.linalg.norm(arr, axis=1, keepdims=True), 1e-12)
+        return arr / norms
 
     def encode(
         self,
@@ -131,32 +173,10 @@ class ModelManager:
     def is_cross_encoder_probability(self) -> bool:
         """Returns True if the Cross-Encoder model already applies Sigmoid internally."""
         model = self.get_cross_encoder()
-        act_fn = getattr(model, "activation_fn", None)
-        if act_fn is None:
-            act_fn = getattr(model, "default_activation_function", None)
-        if act_fn is None:
-            return False
-        if isinstance(act_fn, torch.nn.Sigmoid) or act_fn is torch.sigmoid:
-            return True
-        fn_name = getattr(act_fn, "__name__", "").lower()
-        cls_name = type(act_fn).__name__.lower()
-        return "sigmoid" in fn_name or "sigmoid" in cls_name
-
-    def is_cross_encoder_probability(self) -> bool:
-        """Returns True when the Cross-Encoder model already applies Sigmoid activation."""
-        model = self.get_cross_encoder()
-        act_fn = getattr(model, "default_activation_function", None)
-        if act_fn is None:
-            act_fn = getattr(model, "activation_fn", None)
-        return isinstance(act_fn, torch.nn.Sigmoid) or act_fn is torch.sigmoid
-
-    def is_cross_encoder_probability(self) -> bool:
-        """Returns True if the Cross-Encoder model applies Sigmoid internally."""
-        model = self.get_cross_encoder()
         act_fn = getattr(model, "activation_fn", None) or getattr(model, "default_activation_function", None)
         if act_fn is None:
             return False
-        if isinstance(act_fn, torch.nn.Sigmoid):
+        if isinstance(act_fn, torch.nn.Sigmoid) or act_fn is torch.sigmoid:
             return True
         fn_name = getattr(act_fn, "__name__", "").lower()
         cls_name = type(act_fn).__name__.lower()
@@ -170,7 +190,9 @@ class ModelManager:
             "bi_encoder_name": self.bi_encoder_name,
             "bi_encoder_loaded": self._bi_encoder is not None,
             "cross_encoder_name": self.cross_encoder_name,
-            "cross_encoder_loaded": self._cross_encoder is not None
+            "cross_encoder_loaded": self._cross_encoder is not None,
+            "visual_encoder_name": self.visual_encoder_name,
+            "visual_encoder_loaded": self._visual_encoder is not None
         }
 
 

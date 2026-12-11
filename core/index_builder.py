@@ -21,6 +21,7 @@ def main():
     parser.add_argument("--max-docs", type=int, default=None, help="Maximum number of document folders to index.")
     parser.add_argument("--max-images", type=int, default=None, help="Maximum number of images to index.")
     parser.add_argument("--force", action="store_true", help="Force rebuild index even if cache exists.")
+    parser.add_argument("--skip-vision", action="store_true", help="Skip building visual embeddings (Qwen3-VL-Embedding).")
     
     args = parser.parse_args()
     
@@ -28,14 +29,15 @@ def main():
     logger.info("Starting index building process...")
     logger.info(f"Data Directory: {args.data_dir}")
     logger.info(f"Cache Directory: {args.cache_dir}")
-    logger.info(f"Max Docs: {args.max_docs}, Max Images: {args.max_images}, Force: {args.force}")
+    logger.info(f"Max Docs: {args.max_docs}, Max Images: {args.max_images}, Force: {args.force}, Vision: {not args.skip_vision}")
     
     engine = HybridSearchEngine(data_dir=args.data_dir, cache_dir=args.cache_dir)
     engine.build_or_load_index(
         max_documents=args.max_docs,
         max_images=args.max_images,
         force_rebuild=args.force,
-        save_to_cache=True
+        save_to_cache=True,
+        build_vision=not args.skip_vision
     )
     
     status = engine.get_status()
@@ -47,6 +49,7 @@ def main():
     logger.info(f"Device: {status.device}")
     logger.info(f"Dense Model: {status.dense_model_name}")
     logger.info(f"Reranker Model: {status.reranker_model_name}")
+    logger.info(f"Vision Model: {status.vision_model_name} (ready={status.vision_loaded})")
     logger.info("=" * 60)
 
 

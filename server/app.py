@@ -17,6 +17,7 @@ from fastapi.staticfiles import StaticFiles
 
 from core.models import (
     SearchQuery,
+    SearchMode,
     SearchResponse,
     EngineStatus,
     TokenizeResponse,
@@ -138,14 +139,16 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title="Multimodal Image Document Hybrid Search API",
     description="""
-## High-Performance Hybrid Image Document Search API
+## High-Performance Two-Route Multimodal Image Search API
 
-Combines **BM25 Lexical Search**, **Dense Semantic Embeddings** (`BAAI/bge-small-zh-v1.5`),
-**Reciprocal Rank Fusion (RRF)**, and **Neural Cross-Encoder Precision Reranking** (`BAAI/bge-reranker-base`).
+Executes a **Two-Route Bidirectional Cross-Verification** pipeline:
+- **Route 1 (Text Hybrid)**: BM25 + BGE Dense (`BAAI/bge-small-zh-v1.5`) + RRF -> strict title Cross-Encoder (`BAAI/bge-reranker-base`) with visual similarity fallback (`Qwen/Qwen3-VL-Embedding-2B`).
+- **Route 2 (Visual Search)**: `Qwen/Qwen3-VL-Embedding-2B` direct pixel & Chinese OCR retrieval verified against recorded document topic, figure title, and surrounding context.
 
 ### Architecture Highlights:
+- **Zero Online LLM Vision Tokens**: Visual understanding is handled offline via `Qwen/Qwen3-VL-Embedding-2B`.
 - **Persistent Zero-Reload Models**: Neural models persist across all queries.
-- **Multi-Surrounding-Text Integration**: Ingests multiple surrounding text entries per image.
+- **Multi-Surrounding-Text & Cross-Reference Integration**: Separates strict captions (`title_only_text`) from body prose (`full_text`).
 - **Independent Diagnostic Endpoints**: Debug tokenizer, BM25, dense similarity, and reranking standalone.
     """,
     version="2.0.0",
@@ -190,29 +193,41 @@ async def search_images(query: SearchQuery):
 )
 async def quick_search(
     q: str = Query(..., min_length=1, description="Query string"),
+    search_mode: SearchMode = Query(default="two_route", description="Search mode"),
     top_n: int = Query(default=10, ge=1, le=100, description="Top N results to return"),
     recall_k: int = Query(default=30, ge=1, le=500, description="Phase 1 candidate recall count"),
+    visual_k: int = Query(default=20, ge=1, le=200, description="Route 2 visual candidate recall count"),
     rerank: bool = Query(default=True, description="Enable Cross-Encoder reranking"),
+    vision: bool = Query(default=True, description="Enable Route 2 visual search & verification"),
     score_threshold: Optional[float] = Query(
-        default=0.25,
+        default=0.72,
         ge=0.0,
         le=1.0,
-        description="Minimum Cross-Encoder sigmoid probability (0.0 to disable)"
+        description="Minimum title Cross-Encoder probability (0.0 to disable)"
     ),
     dense_threshold: Optional[float] = Query(
         default=0.45,
         ge=0.0,
         le=1.0,
         description="Fallback minimum semantic similarity when rerank is disabled (0.0 to disable)"
-    )
+    ),
+    vision_verify_threshold: float = Query(default=0.34, ge=0.0, le=1.0),
+    vision_recall_threshold: float = Query(default=0.37, ge=0.0, le=1.0),
+    vision_context_threshold: float = Query(default=0.68, ge=0.0, le=1.0),
 ):
     query_obj = SearchQuery(
         query=q,
+        search_mode=search_mode,
         top_n=top_n,
         recall_k=recall_k,
+        visual_k=visual_k,
         enable_rerank=rerank,
+        enable_vision=vision,
         score_threshold=score_threshold,
-        dense_threshold=dense_threshold
+        dense_threshold=dense_threshold,
+        vision_verify_threshold=vision_verify_threshold,
+        vision_recall_threshold=vision_recall_threshold,
+        vision_context_threshold=vision_context_threshold,
     )
     return engine.search(query_obj)
 

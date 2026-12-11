@@ -4,7 +4,9 @@ import glob
 import json
 import logging
 import os
+import re
 from typing import List, Optional, Dict, Any
+from PIL import Image
 from core.models import ImageDocument
 
 logger = logging.getLogger(__name__)
@@ -30,14 +32,17 @@ class DataLoader:
         self,
         max_documents: Optional[int] = None,
         max_images: Optional[int] = None,
-        require_image_exists: bool = False
+        require_image_exists: bool = False,
+        filter_noise: bool = True,
+        min_image_dim: int = 150
     ) -> List[ImageDocument]:
-        """Parses metadata.json files into ImageDocument records with aggregated surrounding texts."""
+        """Parses metadata.json files into ImageDocument records, filtering icons and ISBN noise."""
         metadata_files = self.scan_metadata_files()
         if max_documents is not None:
             metadata_files = metadata_files[:max_documents]
 
         documents: List[ImageDocument] = []
+        filtered_noise_count = 0
         total_files = len(metadata_files)
         logger.info(f"Loading image records from {total_files} metadata files...")
 
@@ -66,10 +71,21 @@ class DataLoader:
                     if os.path.exists(alt_path):
                         rel_img_path = alt_path
 
-                if require_image_exists and not os.path.exists(rel_img_path):
+                img_exists = os.path.exists(rel_img_path)
+                if require_image_exists and not img_exists:
                     continue
 
-                # Process surrounding_texts (ensuring all list items are captured)
+                width, height = None, None
+                if img_exists:
+                    try:
+                        with Image.open(rel_img_path) as pim:
+                            width, height = pim.size
+                    except Exception:
+                        pass
+
+                fig_title = str(img_dict.get("figure_title", "")).strip()
+
+                # Process surrounding_texts
                 raw_surroundings = img_dict.get("surrounding_texts", [])
                 surrounding_texts: List[str] = []
                 if isinstance(raw_surroundings, list):
@@ -78,6 +94,25 @@ class DataLoader:
                             surrounding_texts.append(st.strip())
                 elif isinstance(raw_surroundings, str) and raw_surroundings.strip():
                     surrounding_texts.append(raw_surroundings.strip())
+
+                # Process cross_references (inline body citations to this figure)
+                raw_refs = img_dict.get("cross_references", [])
+                cross_references: List[str] = []
+                if isinstance(raw_refs, list):
+                    for cr in raw_refs:
+                        if isinstance(cr, str) and cr.strip():
+                            cross_references.append(cr.strip())
+                elif isinstance(raw_refs, str) and raw_refs.strip():
+                    cross_references.append(raw_refs.strip())
+
+                if filter_noise:
+                    if width is not None and height is not None and min(width, height) < min_image_dim:
+                        filtered_noise_count += 1
+                        continue
+                    joined_sur = " ".join(surrounding_texts)
+                    if not fig_title and re.search(r"I\s*S\s*B\s*N?|著作人姓名|創用CC", joined_sur):
+                        filtered_noise_count += 1
+                        continue
 
                 image_id = f"{uid}_{img_name}"
                 doc = ImageDocument(
@@ -88,8 +123,11 @@ class DataLoader:
                     file_path=rel_img_path,
                     page=int(img_dict.get("page", 1)),
                     coordinate=img_dict.get("coordinate"),
-                    figure_title=str(img_dict.get("figure_title", "")).strip(),
-                    surrounding_texts=surrounding_texts
+                    width=width,
+                    height=height,
+                    figure_title=fig_title,
+                    surrounding_texts=surrounding_texts,
+                    cross_references=cross_references
                 )
                 doc.build_text_representations()
                 documents.append(doc)
@@ -100,7 +138,10 @@ class DataLoader:
             if max_images is not None and len(documents) >= max_images:
                 break
 
-        logger.info(f"Successfully loaded {len(documents)} ImageDocument records from {total_files} files.")
+        logger.info(
+            f"Successfully loaded {len(documents)} ImageDocument records from {total_files} files "
+            f"(filtered {filtered_noise_count} noise/icon records)."
+        )
         return documents
 
     def get_dataset_stats(self) -> Dict[str, Any]:

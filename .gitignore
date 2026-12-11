@@ -3,8 +3,11 @@ venv_paddle/
 agriculture_tech_docs
 image_data
 image_data_test/
+image_data_test_2/
 index_cache
 index_cache_test/
+index_cache_test_2/
 test_pdfs/
+test_pdfs_2/
 __pycache__
 tmp/

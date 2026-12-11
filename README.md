@@ -4,7 +4,7 @@
 
 A high-performance system for **high-resolution figure extraction** and **multimodal hybrid semantic search** across complex scientific and technical PDF documents.
 
-This project integrates deep learning layout detection, intelligent geometric figure-context binding, dual-path text extraction with automatic OCR fallback, and a two-stage search engine combining **BM25 Lexical Recall + Dense Semantic Vector Retrieval + Reciprocal Rank Fusion (RRF) + Cross-Encoder Precision Neural Reranking**, complete with an intuitive and responsive Web UI.
+This project integrates deep learning layout detection, intelligent geometric figure-context binding, dual-path text extraction with automatic OCR fallback, and a **Two-Route Bidirectional Cross-Verification** engine combining **Route 1 (BM25 + BGE Dense + RRF -> Strict Title Match / Visual Similarity Verification)** and **Route 2 (`Qwen/Qwen3-VL-Embedding-2B` Visual Search -> Document Topic, Title & Surrounding Text Verification)**, complete with an intuitive Web UI.
 
 ---
 
@@ -19,7 +19,7 @@ This project integrates deep learning layout detection, intelligent geometric fi
   - [3.2 Core Technological Capabilities](#32-core-technological-capabilities)
   - [3.3 Extracted Database & Metadata Schema](#33-extracted-database--metadata-schema)
 - [4. Multimodal Hybrid Search Engine](#4-multimodal-hybrid-search-engine)
-  - [4.1 Two-Stage Retrieval Architecture](#41-two-stage-retrieval-architecture)
+  - [4.1 Two-Route Bidirectional Cross-Verification Architecture](#41-two-route-bidirectional-cross-verification-architecture)
   - [4.2 Search Pipeline Principles](#42-search-pipeline-principles)
   - [4.3 Standalone Diagnostic & Debug APIs](#43-standalone-diagnostic--debug-apis)
 - [5. Installation & Deployment Guide](#5-installation--deployment-guide)
@@ -38,9 +38,10 @@ This project integrates deep learning layout detection, intelligent geometric fi
 - 🖼️ **High-Fidelity Figure Extraction**: Direct extraction of native raster bitmaps via PDF object streams (`xref`), with seamless fallback to 400+ DPI high-resolution rendering crops to eliminate compression artifacts.
 - 🔗 **Intelligent Figure-Context Association**: Automatically associates each figure with its underlying caption (`figure_title`) and the top 3 nearest explanatory body paragraphs using geometric distance heuristics.
 - 🛡️ **Dual-Path Text Extraction & OCR Fallback**: Extracts text cleanly from native PDF vector font layers; automatically falls back to PaddleOCR when encountering garbled characters, CID fonts, or corrupt encodings.
-- ⚡ **Two-Stage Hybrid Retrieval Pipeline**:
-  - **Stage 1 (Dual Recall & Fusion)**: Jieba + Okapi BM25 keyword recall combined with BGE dense semantic vectors, fused via Reciprocal Rank Fusion (RRF).
-  - **Stage 2 (Cross-Attention Reranking)**: Precision neural reranking using `BAAI/bge-reranker-base` to cross-examine top candidate documents.
+- ⚡ **Two-Route Bidirectional Cross-Verification Pipeline**:
+  - **Route 1 (Text Hybrid -> Title / Visual Verification)**: Jieba + Okapi BM25 combined with BGE dense semantic vectors via Reciprocal Rank Fusion (RRF). Verifies `title_only_text` (caption + cross-references) via `BAAI/bge-reranker-base`; when a title is absent or unmatched, verifies using `Qwen3-VL` visual similarity rather than blindly trusting surrounding prose.
+  - **Route 2 (Visual Search -> Context/Topic Verification)**: Precomputes visual + embedded Chinese OCR vectors offline via `Qwen/Qwen3-VL-Embedding-2B` (zero online LLM vision tokens), retrieves top visual candidates, and verifies relevance against recorded document topic, caption, and surrounding context.
+- 🧹 **Domain-Agnostic Noise & Modality Guards**: Automatically filters icons/borders (`< 150px`), empty-caption copyright boilerplate (`ISBN`, `著作人姓名`, `創用CC`), table-vs-figure modality mismatches, and marginal cross-topic collisions.
 - 🧩 **Dual Virtual Environment Isolation**: Separate Python virtual environments (`venv_paddle` vs `venv`) guarantee zero GPU CUDA context collisions between PaddlePaddle and PyTorch.
 - 🖥️ **Integrated Web UI & RESTful API**: Production-ready FastAPI service featuring a responsive web dashboard, real-time search scoring breakdowns, thumbnail previews, and image streaming.
 
@@ -61,7 +62,7 @@ flowchart TD
         D --> E["Store Images & Structured Metadata<br/>(image_data/*/image_datas/metadata.json)"]
         
         E --> F["[Phase 2] Build Multimodal Search Index<br/>(Environment: venv)"]
-        F --> G["BM25 Lexical Index (Jieba)<br/>+ Dense Semantic Matrix (BGE Embedding)"]
+        F --> G["BM25 Lexical Index (Jieba)<br/>+ BGE Dense Text Matrix<br/>+ Qwen3-VL Visual Matrix (Zero Online LLM Tokens)"]
         G --> H["Serialize to Disk Cache<br/>(index_cache/*.pkl, *.npz)"]
     end
 
@@ -79,7 +80,7 @@ When running complex AI pipelines, loading PaddlePaddle (Baidu Paddle) and PyTor
 
 This repository enforces **complete architectural isolation**:
 1. **`venv_paddle`** (Extraction Environment): Packages `paddlepaddle-gpu`, `paddleocr`, `paddlex`, `PyMuPDF`, and `opencv-python`. Dedicated to layout detection, image cropping, xref decoding, and OCR. The process terminates immediately upon completion, releasing all GPU resources cleanly.
-2. **`venv`** (Search & Server Environment): Packages `torch`, `sentence-transformers` (`BAAI/bge-small-zh-v1.5`, `BAAI/bge-reranker-base`), `rank-bm25`, `jieba`, `fastapi`, and `uvicorn`. Dedicated to vector matrix indexing and low-latency server operations.
+2. **`venv`** (Search & Server Environment): Packages `torch`, `transformers`, `sentence-transformers` (`BAAI/bge-small-zh-v1.5`, `BAAI/bge-reranker-base`, and `Qwen/Qwen3-VL-Embedding-2B`), `rank-bm25`, `jieba`, `fastapi`, and `uvicorn`. Dedicated to hybrid text/visual matrix indexing and low-latency server operations.
 
 ---
 
@@ -183,58 +184,48 @@ image_data/
 
 The retrieval engine is implemented in [core/engine.py](core/engine.py) (`HybridSearchEngine`), unifying lexical matching, semantic vector similarity, and deep cross-attention reranking.
 
-### 4.1 Two-Stage Retrieval Architecture
+### 4.1 Two-Route Bidirectional Cross-Verification Architecture
 
 ```mermaid
 flowchart TD
-    UserQuery["User Search Query"] --> Dispatch["Dispatch to Stage 1 Recall Channels"]
-    
-    subgraph Stage1["[Stage 1] Dual Recall & RRF Fusion"]
-        Dispatch --> BM25Path["BM25 Lexical Recall (core/bm25.py)<br/>- Jieba Chinese Tokenization<br/>- Stopword Filtering<br/>- Caption Weight (2x repetition)"]
-        Dispatch --> DensePath["Dense Semantic Recall (core/dense.py)<br/>- Model: BAAI/bge-small-zh-v1.5<br/>- Caption & Context Weighted Cosine Sim"]
-        
-        BM25Path --> BM25Rank["BM25 Candidate Ranking"]
-        DensePath --> DenseRank["Dense Candidate Ranking"]
-        
-        BM25Rank --> RRF["Reciprocal Rank Fusion (RRF)<br/>(core/fusion.py)<br/>Score = Σ (weight / (k + rank))"]
-        DenseRank --> RRF
-        RRF --> TopRecalled["Fused Top-K Candidate Pool (default recall_k = 30)"]
+    UserQuery["User Search Query"] --> RouteDispatch["Parallel Dispatch to Both Routes"]
+
+    subgraph Route1["[Route 1] Text Hybrid Recall -> Strict Title / Visual Verification"]
+        RouteDispatch --> BM25Path["BM25 Lexical Recall (core/bm25.py)<br/>- Jieba tokenization & stopword removal"]
+        RouteDispatch --> DensePath["Dense Semantic Recall (core/dense.py)<br/>- BAAI/bge-small-zh-v1.5"]
+        BM25Path & DensePath --> RRF["Reciprocal Rank Fusion (RRF)<br/>(core/fusion.py, default recall_k = 30)"]
+        RRF --> TitleCheck{"Cross-Encoder Match on<br/>Caption + Cross-Refs?<br/>(t_prob >= 0.72 & topic consistent)"}
+        TitleCheck -- Matched --> R1TitleAccept["Output: route1_title"]
+        TitleCheck -- Missing or Unmatched --> R1VisCheck{"Verify via Visual Similarity<br/>(v_score >= 0.34 & context agrees)"}
+        R1VisCheck -- Visually Aligned --> R1VisAccept["Output: route1_vision_verified"]
+        R1VisCheck -- Dissimilar --> R1Reject["Block (Prevents Prose-Only FPs)"]
     end
-    
-    subgraph Stage2["[Stage 2] Cross-Encoder Precision Reranking"]
-        TopRecalled --> CheckRerank{"Enable Reranking?<br/>(enable_rerank)"}
-        CheckRerank -- Yes --> CrossEncoder["Cross-Encoder Neural Scoring (core/reranker.py)<br/>- Model: BAAI/bge-reranker-base<br/>- Input: (Query, Doc/Caption/Context text)"]
-        CheckRerank -- No --> OutputDirect["Output based directly on RRF scores"]
-        CrossEncoder --> FinalRank["Sort descending by Cross-Attention logits<br/>Return Top-N Results (default top_n = 10)"]
+
+    subgraph Route2["[Route 2] Visual Search -> Document Topic & Context Verification"]
+        RouteDispatch --> VisionPath["Qwen3-VL Visual Recall (core/vision.py)<br/>- Qwen/Qwen3-VL-Embedding-2B (2048-dim)<br/>- Pixel + Embedded Chinese OCR (default visual_k = 20)"]
+        VisionPath --> ContextCheck{"Verify Recorded Topic,<br/>Title & Surrounding Texts<br/>Against Query"}
+        ContextCheck -- Context Agrees (f_prob >= 0.68) --> R2Accept["Output: route2_visual_text_verified"]
+        ContextCheck -- Unrelated Context / Explicit Title Mismatch --> R2Reject["Block (Prevents Out-of-Topic Visual Hits)"]
     end
-    
-    FinalRank --> Result["Structured Search Response with Score Breakdowns"]
-    OutputDirect --> Result
+
+    R1TitleAccept & R1VisAccept & R2Accept --> MergeGuard["Deduplicate + Dual Confirmation Boost (dual_confirmed)<br/>+ Table Modality Guard + Marginal Subject Guard"]
+    MergeGuard --> Result["Final Ranked Results with Full Score Breakdowns"]
 ```
 
 ### 4.2 Search Pipeline Principles
 
-1. **Stage 1A: Sparse Lexical Recall (BM25)**
-   - Modules: [core/bm25.py](core/bm25.py) and [core/tokenizer.py](core/tokenizer.py).
-   - Jieba tokenizer segments Chinese terms while filtering punctuation and noise.
-   - During index fitting, captions are repeated (`caption_repeat=2`) to boost lexical hits in titles.
+1. **Route 1 (Text Hybrid: BM25 + Dense + RRF -> Title / Visual Verification)**
+   - **Dual Recall & RRF Fusion**: Combines [core/bm25.py](core/bm25.py) (`caption_repeat=2`) and [core/dense.py](core/dense.py) (`BAAI/bge-small-zh-v1.5`) via [core/fusion.py](core/fusion.py) ($k = 60$).
+   - **Strict Title Verification (`Route 1A`)**: `core/models.py` isolates clean captions and cross-references into `title_only_text` (excluding raw body prose). `BAAI/bge-reranker-base` scores `title_only_text` and checks topic consistency (`full_prob >= 0.55`); verified hits are emitted immediately.
+   - **Visual Verification Fallback (`Route 1B`)**: When a figure lacks a caption or its caption does not match the query, Route 1 does not blindly trust surrounding text prose. Instead, it cross-checks `Qwen3-VL` visual similarity (`vision_verify_threshold = 0.34`) and context agreement (`full_prob >= 0.70`), blocking visually unrelated prose hits.
 
-2. **Stage 1B: Dense Semantic Vector Recall (BGE Embeddings)**
-   - Modules: [core/dense.py](core/dense.py) and [core/model_manager.py](core/model_manager.py).
-   - Utilizes `BAAI/bge-small-zh-v1.5` (512 dimensions).
-   - Precomputes separate embedding matrices for captions and surrounding context, scoring candidates dynamically (`caption_weight=2.0, context_weight=1.0`).
+2. **Route 2 (Visual Embedding: Qwen3-VL-Embedding-2B -> Context/Topic Verification)**
+   - **Zero Online LLM Vision Tokens**: [core/vision.py](core/vision.py) precomputes 2048-dim L2-normalized image embeddings offline using `Qwen/Qwen3-VL-Embedding-2B`, enabling fast visual/OCR retrieval in milliseconds without online VLM token consumption.
+   - **Recorded Metadata Verification**: Visual candidates (`visual_k=20`) are cross-checked against recorded `doc_topic`, `figure_title`, `cross_references`, and `surrounding_texts` via Cross-Encoder (`vision_context_threshold = 0.68`), while blocking candidates with explicitly mismatched descriptive captions.
 
-3. **Stage 1C: Reciprocal Rank Fusion (RRF)**
-   - Module: [core/fusion.py](core/fusion.py).
-   - Formula:
-     $$	ext{RRF Score}(d) = rac{w_{	ext{bm25}}}{k + 	ext{rank}_{	ext{bm25}}(d)} + rac{w_{	ext{dense}}}{k + 	ext{rank}_{	ext{dense}}(d)}$$
-   - Default constant $k = 60$. RRF eliminates scale variance between lexical and embedding score ranges, producing a high-recall candidate pool.
-
-4. **Stage 2: Cross-Encoder Precision Neural Reranking**
-   - Module: [core/reranker.py](core/reranker.py).
-   - Uses `BAAI/bge-reranker-base`.
-   - Computes full cross-attention between `(Query, "Document: {doc_name} | Caption: {figure_title} | Context: {surrounding_text}")`.
-   - Produces fine-grained relevance logits to promote the most contextually relevant figures to the top.
+3. **Domain-Agnostic Guards & Logit-Calibrated Ranking**
+   - **Modality Conflict Guard**: Blocks explicit table queries (`表X` / `Table X`) when matched to non-table figures.
+   - **Logit Tie-Breaking Ranking**: Adds raw Cross-Encoder logit tie-breaking (`0.008 * raw_logit`) alongside probability scores and `dual_confirmed` confirmation boosts so exact caption matches rank cleanly above secondary images.
 
 ### 4.3 Standalone Diagnostic & Debug APIs
 
@@ -371,16 +362,17 @@ pdf-image-extractor-2/
 │
 ├── core/                               # Core algorithms and neural models
 │   ├── __init__.py                     # Package exports
-│   ├── models.py                       # Pydantic schemas (ImageDocument, SearchQuery, etc.)
-│   ├── model_manager.py                # Thread-safe Singleton model loader (BGE & Reranker)
+│   ├── models.py                       # Pydantic schemas & strict title/full_text builders
+│   ├── model_manager.py                # Thread-safe Singleton model loader (BGE + Qwen3-VL)
 │   ├── tokenizer.py                    # Jieba Chinese tokenizer & stopword filtering
-│   ├── data_loader.py                  # Dataset scanner & metadata.json parser
+│   ├── data_loader.py                  # metadata.json parser, cross-refs & noise/copyright filter
 │   ├── bm25.py                         # BM25 sparse retriever & cache serializer
 │   ├── dense.py                        # Dense vector retriever (BGE Bi-Encoder)
+│   ├── vision.py                       # Multimodal visual retriever (Qwen/Qwen3-VL-Embedding-2B)
 │   ├── reranker.py                     # Cross-Encoder neural reranker
 │   ├── fusion.py                       # Reciprocal Rank Fusion (RRF) algorithm
-│   ├── engine.py                       # HybridSearchEngine orchestrating the pipeline
-│   ├── index_builder.py                # Standalone CLI index builder
+│   ├── engine.py                       # HybridSearchEngine (Two-Route Cross-Verification)
+│   ├── index_builder.py                # Standalone CLI index builder (incl. vision cache)
 │   │
 │   └── converter/                      # PDF document parsing & vision extraction
 │       ├── __init__.py                 # PdfInfo: Page rendering, layout discovery & export
@@ -403,7 +395,7 @@ pdf-image-extractor-2/
 │
 ├── test_pdfs/                          # Sample PDF documents directory
 ├── image_data/                         # Extracted images and metadata directory
-└── index_cache/                        # Serialized search index cache (.pkl, .npz)
+└── index_cache/                        # Serialized search index cache (.pkl, dense/vision .npz)
 ```
 
 ---
@@ -411,8 +403,8 @@ pdf-image-extractor-2/
 ## 7. FAQ & Troubleshooting
 
 ### Q1: Why is the first query slightly slower?
-**Cause**: Neural weights (`BAAI/bge-small-zh-v1.5` and `BAAI/bge-reranker-base`) need to be loaded into GPU memory.  
-**Solution**: [server/app.py](server/app.py) preloads models in the application `lifespan` handler via `default_model_manager.preload_all()`. Once ready, queries run in milliseconds.
+**Cause**: Neural weights (`BAAI/bge-small-zh-v1.5`, `BAAI/bge-reranker-base`, and `Qwen/Qwen3-VL-Embedding-2B`) need to be loaded into GPU memory.  
+**Solution**: [server/app.py](server/app.py) preloads models in the application `lifespan` handler via `default_model_manager.preload_all(include_vision=True)`. Once ready, both text search and visual query encoding run in milliseconds.
 
 ### Q2: CUDA Out-of-Memory (OOM) during PDF extraction?
 **Cause**: High rendering resolution combined with deep neural layout models on large documents.  

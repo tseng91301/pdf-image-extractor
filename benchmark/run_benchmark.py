@@ -120,7 +120,7 @@ def run_benchmark(
     score_threshold: Optional[float] = None,
     dense_threshold: Optional[float] = None
 ) -> Dict[str, Any]:
-    """Runs full 4-arm ablation benchmark and produces comprehensive report."""
+    """Runs full 5-arm ablation benchmark and produces comprehensive report."""
     os.makedirs(REPORTS_DIR, exist_ok=True)
     os.makedirs(DATASETS_DIR, exist_ok=True)
 
@@ -138,31 +138,43 @@ def run_benchmark(
     queries = dataset.get("queries", [])
     print(f"Loaded {len(queries)} benchmark queries from {dataset_path}.\n")
 
-    # 4 Ablation Arms
+    # 5 Ablation Arms
     ablation_arms = {
         "BM25_Only": {
             "bm25_weight": 1.0,
             "dense_weight": 0.0,
             "enable_rerank": False,
+            "enable_vision": False,
             "description": "純關鍵字檢索 (Jieba + BM25, 無向量, 無重排)"
         },
         "Dense_Only": {
             "bm25_weight": 0.0,
             "dense_weight": 1.0,
             "enable_rerank": False,
+            "enable_vision": False,
             "description": "純稠密語意檢索 (BGE Embedding, 無 BM25, 無重排)"
         },
         "RRF_Hybrid": {
             "bm25_weight": 1.0,
             "dense_weight": 1.0,
             "enable_rerank": False,
+            "enable_vision": False,
             "description": "雙路融合粗排 (BM25 + BGE Dense, RRF 融合, 無重排)"
+        },
+        "Vision_Only": {
+            "search_mode": "vision_only",
+            "bm25_weight": 0.0,
+            "dense_weight": 0.0,
+            "enable_rerank": False,
+            "enable_vision": True,
+            "description": "純視覺向量檢索 (Qwen3-VL-Embedding, 無文字索引, 無交叉驗證)"
         },
         "Full_Pipeline": {
             "bm25_weight": 1.0,
             "dense_weight": 1.0,
             "enable_rerank": True,
-            "description": "完整兩階段管線 (BM25 + Dense + RRF + Cross-Encoder 重排)"
+            "enable_vision": True,
+            "description": "雙軌交叉驗證管線 (路線一文字Hybrid+標題驗證 vs 路線二Qwen3-VL視覺+內文驗證)"
         }
     }
 
@@ -212,8 +224,11 @@ def run_benchmark(
                 "recall_k": 30,
                 "bm25_weight": arm_cfg["bm25_weight"],
                 "dense_weight": arm_cfg["dense_weight"],
-                "enable_rerank": arm_cfg["enable_rerank"]
+                "enable_rerank": arm_cfg["enable_rerank"],
+                "enable_vision": arm_cfg.get("enable_vision", False)
             }
+            if "search_mode" in arm_cfg:
+                payload["search_mode"] = arm_cfg["search_mode"]
             if score_threshold is not None:
                 payload["score_threshold"] = score_threshold
             if dense_threshold is not None:
