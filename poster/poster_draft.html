@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multimodal Hybrid Search for Agricultural Image Retrieval — Poster</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: #e9edf2;
+      font-family: "Times New Roman", "DFKai-SB", "BiauKai", serif;
+      color: #000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 14px 0 32px;
+    }
+
+    .toolbar {
+      width: 210mm;
+      background: #1e293b;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif;
+      font-size: 12px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .toolbar button {
+      background: #f47b20;
+      color: #fff;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .toolbar button:hover {
+      background: #dd6b16;
+    }
+
+    .poster {
+      width: 210mm;
+      height: 297mm;
+      background: #ffffff;
+      padding: 7mm 5mm 6mm 5mm;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.18);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .header {
+      position: relative;
+      height: 27mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      text-align: center;
+      padding-top: 2mm;
+    }
+
+    .poster-title {
+      font-size: 16.5pt;
+      font-weight: bold;
+      line-height: 1.2;
+      max-width: 196mm;
+      margin-bottom: 3.2mm;
+      letter-spacing: -0.1px;
+    }
+
+    .authors {
+      font-size: 10.5pt;
+      margin-bottom: 1.3mm;
+    }
+
+    .affiliation {
+      font-size: 9.8pt;
+      font-style: italic;
+    }
+
+    .logo-left {
+      position: absolute;
+      left: 0;
+      top: 10mm;
+      width: 15.5mm;
+      height: 15.5mm;
+      background: #8ec5e8;
+      border: 0.6pt solid #5f9ec7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 6pt;
+      color: #1e3a5f;
+      line-height: 1.15;
+    }
+
+    .logo-right {
+      position: absolute;
+      right: 0;
+      top: 10mm;
+      width: 15.5mm;
+      height: 15.5mm;
+      border: 0.7pt dashed #cbd5e1;
+      border-radius: 2mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 5.5pt;
+      color: #94a3b8;
+      line-height: 1.2;
+    }
+
+    .section-box {
+      position: relative;
+      border-radius: 4.5mm;
+      padding: 5.8mm 3.2mm 2.6mm 3.2mm;
+    }
+
+    .section-tab {
+      position: absolute;
+      top: -3.4mm;
+      left: 50%;
+      transform: translateX(-50%);
+      height: 6.8mm;
+      min-width: 48mm;
+      padding: 0 4mm;
+      border-radius: 1.6mm;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10.5pt;
+      font-weight: bold;
+      color: #000;
+      white-space: nowrap;
+    }
+
+    .abstract-box {
+      border: 1.35pt solid #ff7a00;
+      height: 31mm;
+      margin-top: 2mm;
+      display: flex;
+      align-items: center;
+    }
+
+    .abstract-tab {
+      background: #ff7a00;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 4.5mm;
+      margin-top: 5mm;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .methods-box {
+      border: 1.35pt solid #9fc5e8;
+      display: flex;
+      flex-direction: column;
+      gap: 2mm;
+    }
+
+    .methods-tab {
+      background: #bdd7ee;
+      left: 46%;
+      min-width: 50mm;
+    }
+
+    .results-box {
+      border: 1.35pt solid #b6d7a8;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8mm;
+    }
+
+    .results-tab {
+      background: #c6e0b4;
+      left: 50%;
+      min-width: 48mm;
+    }
+
+    .conclusion-box {
+      border: 1.35pt solid #bfbfbf;
+      height: 35mm;
+      margin-top: 5mm;
+      display: flex;
+      align-items: center;
+    }
+
+    .conclusion-tab {
+      background: #bfbfbf;
+      min-width: 50mm;
+    }
+
+    .body-text {
+      font-size: 9.8pt;
+      line-height: 1.24;
+      text-align: justify;
+      color: #000;
+    }
+
+    .body-text-sm {
+      font-size: 9pt;
+      line-height: 1.2;
+      text-align: justify;
+      color: #000;
+    }
+
+    .caption {
+      font-size: 7.9pt;
+      line-height: 1.15;
+      color: #000;
+      text-align: center;
+      margin-top: 0.8mm;
+    }
+
+    .caption-left {
+      font-size: 7.8pt;
+      line-height: 1.16;
+      color: #000;
+      text-align: left;
+    }
+
+    .table-caption {
+      font-size: 7.9pt;
+      line-height: 1.15;
+      color: #000;
+      text-align: left;
+      margin-bottom: 0.9mm;
+    }
+
+    .mm-top-grid {
+      display: grid;
+      grid-template-columns: 44.5mm 1fr;
+      column-gap: 2.3mm;
+      align-items: start;
+    }
+
+    .mm-right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1.8mm;
+    }
+
+    .mm-mid-row {
+      display: grid;
+      grid-template-columns: 56mm 1fr;
+      column-gap: 2.2mm;
+      align-items: center;
+    }
+
+    /* Smart image slot: auto-shows PNG from poster_assets/, falls back to clean placeholder */
+    .asset-slot {
+      width: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 1.2mm;
+    }
+
+    .asset-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #fff;
+      border: 0.4pt solid #e2e8f0;
+      border-radius: 1mm;
+    }
+
+    .asset-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      border: 0.9pt dashed #64748b;
+      background: #f8fafc;
+      border-radius: 1.2mm;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.6mm;
+      color: #334155;
+      font-size: 6.6pt;
+      line-height: 1.2;
+    }
+
+    .asset-fallback .ph-tag {
+      font-weight: bold;
+      color: #0f172a;
+      font-size: 6.9pt;
+      margin-bottom: 0.5mm;
+    }
+
+    .svg-frame {
+      width: 100%;
+      border: 0.6pt solid #cbd5e1;
+      background: #ffffff;
+      border-radius: 1.2mm;
+      padding: 1mm;
+    }
+
+    .two-up {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 1.8mm;
+      width: 100%;
+    }
+
+    table.acad-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 7pt;
+      line-height: 1.18;
+      color: #000;
+    }
+
+    table.acad-table thead th {
+      border-top: 1.3pt solid #000;
+      border-bottom: 0.8pt solid #000;
+      padding: 1.1mm 0.8mm;
+      font-weight: bold;
+      text-align: left;
+    }
+
+    table.acad-table thead th.num,
+    table.acad-table tbody td.num {
+      text-align: center;
+    }
+
+    table.acad-table tbody td {
+      padding: 0.95mm 0.8mm;
+      border-bottom: 0.35pt solid #d1d5db;
+      vertical-align: top;
+    }
+
+    table.acad-table tbody tr:last-child td {
+      border-bottom: 1.3pt solid #000;
+    }
+
+    table.acad-table tr.best td {
+      background: #eff6ff;
+      font-weight: bold;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .toolbar {
+        display: none;
+      }
+      .poster {
+        box-shadow: none;
+        width: 210mm;
+        height: 297mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <span>📄 <strong>A4 海報排版（已填入真實 Benchmark 數據）</strong> — 執行 <code>poster_assets/</code> 內腳本產生 PNG 後重開本頁即自動嵌入！</span>
+    <button onclick="window.print()">列印 / 儲存為 PDF</button>
+  </div>
+
+  <main class="poster">
+    <!-- ==================== HEADER ==================== -->
+    <header class="header">
+      <div class="logo-left">NTU<br />BME<br />Logo</div>
+      <div class="logo-right">Lab Logo<br />(Optional)</div>
+      <h1 class="poster-title">Multimodal Hybrid Search for Agricultural Image Retrieval</h1>
+      <div class="authors">Ching-Kai Tseng, Yan-Fu Kuo*</div>
+      <div class="affiliation">Department of Biomechatronics Engineering, National Taiwan University</div>
+    </header>
+
+    <!-- ==================== ABSTRACT ==================== -->
+    <section class="section-box abstract-box">
+      <div class="section-tab abstract-tab">Abstract</div>
+      <p class="body-text">
+        This research develops a multimodal hybrid search system for extracting and retrieving high-resolution figures from agricultural PDF documents. An isolated dual-environment pipeline combines <i>PP-DocLayout_plus-L</i>, native <i>xref</i> extraction (or 400 DPI crops), and PaddleOCR fallback to preserve visual and textual fidelity. For online retrieval, a two-route cross-verification engine integrates BM25, <i>BAAI/bge-small-zh-v1.5</i>, and <i>BAAI/bge-reranker-base</i> with offline <i>Qwen/Qwen3-VL-Embedding-2B</i> visual embeddings (2048-dim). Evaluated on 1,020 figures across 250 queries, the proposed pipeline achieves 70.44% Hit@1, 0.7745 MRR@10, and 68.09% hard-negative rejection accuracy, outperforming all single-modality baselines.
+      </p>
+    </section>
+
+    <!-- ==================== MIDDLE TWO COLUMNS ==================== -->
+    <div class="main-grid">
+      <!-- ---------- LEFT: MATERIAL AND METHODS ---------- -->
+      <section class="section-box methods-box">
+        <div class="section-tab methods-tab">Material and Methods</div>
+
+        <div class="mm-top-grid">
+          <!-- Fig 1: System Workflow (Auto-loads PNG or shows inline SVG) -->
+          <div>
+            <div class="asset-slot" style="height: 83mm;">
+              <img src="poster_assets/fig1_system_workflow.jpg" alt="Fig 1"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+              <div class="svg-frame" style="display:none; height:100%;">
+                <svg viewBox="0 0 160 296" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" font-family="Times New Roman, serif">
+                  <rect x="4" y="4" width="152" height="148" rx="6" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.2" stroke-dasharray="3 2"/>
+                  <text x="80" y="16" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#1e3a8a">Offline Pipeline (Dual-venv)</text>
+                  <rect x="14" y="23" width="132" height="24" rx="4" fill="#dbeafe" stroke="#3b82f6" stroke-width="0.9"/>
+                  <text x="80" y="34" text-anchor="middle" font-size="8" font-weight="bold">Raw Agricultural PDFs (*.pdf)</text>
+                  <text x="80" y="43" text-anchor="middle" font-size="6.8" fill="#334155">PyMuPDF render (300 DPI)</text>
+                  <line x1="80" y1="47" x2="80" y2="55" stroke="#1e40af" stroke-width="1"/>
+                  <polygon points="77,53 83,53 80,58" fill="#1e40af"/>
+                  <rect x="12" y="59" width="136" height="40" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1"/>
+                  <text x="80" y="69" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#1d4ed8">Phase 1: venv_paddle</text>
+                  <text x="80" y="79" text-anchor="middle" font-size="6.8">PP-DocLayout_plus-L detection</text>
+                  <text x="80" y="88" text-anchor="middle" font-size="6.8">xref (≥60%) / 400 DPI crop</text>
+                  <text x="80" y="96" text-anchor="middle" font-size="6.6">Context bind + OCR fallback</text>
+                  <line x1="80" y1="99" x2="80" y2="106" stroke="#1e40af" stroke-width="1"/>
+                  <polygon points="77,104 83,104 80,109" fill="#1e40af"/>
+                  <rect x="12" y="110" width="136" height="36" rx="4" fill="#ffffff" stroke="#0d9488" stroke-width="1"/>
+                  <text x="80" y="120" text-anchor="middle" font-size="7.5" font-weight="bold" fill="#0f766e">Phase 2: venv (Search)</text>
+                  <text x="80" y="130" text-anchor="middle" font-size="6.7">BM25 + BGE Dense (512-dim)</text>
+                  <text x="80" y="139" text-anchor="middle" font-size="6.7">Qwen3-VL Visual (2048-dim)</text>
+                  <line x1="80" y1="146" x2="80" y2="159" stroke="#334155" stroke-width="1"/>
+                  <polygon points="77,157 83,157 80,162" fill="#334155"/>
+                  <rect x="20" y="163" width="120" height="22" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="0.9"/>
+                  <text x="80" y="173" text-anchor="middle" font-size="7.3" font-weight="bold">Index Cache &amp; Metadata</text>
+                  <text x="80" y="181" text-anchor="middle" font-size="6.4" fill="#475569">.pkl, .npz, PNG, metadata.json</text>
+                  <line x1="80" y1="185" x2="80" y2="196" stroke="#334155" stroke-width="1"/>
+                  <polygon points="77,194 83,194 80,199" fill="#334155"/>
+                  <rect x="4" y="200" width="152" height="91" rx="6" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.2" stroke-dasharray="3 2"/>
+                  <text x="80" y="212" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#166534">Online Service (FastAPI)</text>
+                  <rect x="10" y="219" width="66" height="33" rx="3" fill="#ffffff" stroke="#16a34a" stroke-width="0.8"/>
+                  <text x="43" y="229" text-anchor="middle" font-size="6.8" font-weight="bold" fill="#15803d">Route 1: Text</text>
+                  <text x="43" y="238" text-anchor="middle" font-size="6">BM25+Dense+RRF</text>
+                  <text x="43" y="246" text-anchor="middle" font-size="6">Title / Visual gate</text>
+                  <rect x="84" y="219" width="66" height="33" rx="3" fill="#ffffff" stroke="#0284c7" stroke-width="0.8"/>
+                  <text x="117" y="229" text-anchor="middle" font-size="6.8" font-weight="bold" fill="#0369a1">Route 2: Visual</text>
+                  <text x="117" y="238" text-anchor="middle" font-size="6">Qwen3-VL recall</text>
+                  <text x="117" y="246" text-anchor="middle" font-size="6">Context verify</text>
+                  <line x1="43" y1="252" x2="66" y2="262" stroke="#166534" stroke-width="0.9"/>
+                  <line x1="117" y1="252" x2="94" y2="262" stroke="#0369a1" stroke-width="0.9"/>
+                  <rect x="18" y="262" width="124" height="23" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="0.9"/>
+                  <text x="80" y="272" text-anchor="middle" font-size="7" font-weight="bold">Cross-Verified Ranking</text>
+                  <text x="80" y="281" text-anchor="middle" font-size="6.1" fill="#334155">Dedup + Guards → Web UI / API</text>
+                </svg>
+              </div>
+            </div>
+            <div class="caption">Fig 1. The dual-environment system workflow.</div>
+          </div>
+
+          <div class="mm-right-stack">
+            <!-- Fig 2: Layout detection pages 4 & 5 -->
+            <div>
+              <div class="asset-slot" style="height: 31mm;">
+                <img src="poster_assets/fig2_layout_pages_4_5.png" alt="Fig 2"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="asset-fallback">
+                  <div class="ph-tag">[Fig 2 — fig2_layout_pages_4_5.png]</div>
+                  <div>請執行 <code>generate_fig2_layout.py</code><br/>產生苗栗區農業專訊第 75 期<br/>第 4、5 頁標框合圖</div>
+                </div>
+              </div>
+              <div class="caption-left" style="margin-top: 0.7mm;">
+                Fig 2. Layout detection on pages 4–5 of the sample agricultural bulletin (<i>xref</i> ≥ 60% / 400 DPI crop).
+              </div>
+            </div>
+
+            <!-- Fig 3: Context binding & OCR fallback -->
+            <div>
+              <div class="asset-slot" style="height: 31mm;">
+                <img src="poster_assets/fig3_context_binding.jpg" alt="Fig 3"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="asset-fallback">
+                  <div class="ph-tag">[Fig 3 — fig3_context_binding.jpg]</div>
+                  <div>圖文綁定與 OCR 容錯示意圖<br/>（同欄 3 段、±2 頁正文引用）</div>
+                </div>
+              </div>
+              <div class="caption-left" style="margin-top: 0.7mm;">
+                Fig 3. Bind captions (0.22× diag.), 3 same-column texts (3× penalty), and ±2-page citations with OCR fallback.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fig 4: Web UI -->
+        <div class="mm-mid-row" style="margin-top: 0.4mm;">
+          <div class="asset-slot" style="height: 31mm;">
+            <img src="poster_assets/fig4_web_ui.png" alt="Fig 4"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="asset-fallback">
+              <div class="ph-tag">[Fig 4 — fig4_web_ui.png]</div>
+              <div>放 <b>FastAPI Web UI</b> 截圖<br/>(<code>http://localhost:25643</code>)<br/>含雙軌切換 pill 與分數徽章</div>
+            </div>
+          </div>
+          <div class="caption-left">
+            Fig 4. Use the FastAPI Web UI and REST API for interactive multimodal search, parameter tuning, and per-route score diagnostics.
+          </div>
+        </div>
+
+        <!-- Table 1: Models & Default Parameters -->
+        <div style="margin-top: 0.6mm;">
+          <div class="table-caption">Table 1. Core models and default retrieval hyperparameters.</div>
+          <table class="acad-table">
+            <thead>
+              <tr>
+                <th style="width: 27%;">Component</th>
+                <th style="width: 34%;">Model / Method</th>
+                <th style="width: 39%;">Default Parameters</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Layout / Crop</td>
+                <td>PP-DocLayout_plus-L</td>
+                <td>300 DPI; <i>xref</i> ≥ 60% / 400 DPI</td>
+              </tr>
+              <tr>
+                <td>Text / OCR</td>
+                <td>PyMuPDF + PaddleOCR</td>
+                <td>Garbled &lt; 0.6; min 150 px</td>
+              </tr>
+              <tr>
+                <td>Sparse Recall</td>
+                <td>Jieba + Okapi BM25</td>
+                <td>caption repeat = 2; w = 1.0</td>
+              </tr>
+              <tr>
+                <td>Dense Recall</td>
+                <td>bge-small-zh-v1.5</td>
+                <td>512-dim; cap/ctx = 2.0 / 1.0</td>
+              </tr>
+              <tr>
+                <td>Fusion</td>
+                <td>RRF</td>
+                <td><i>k</i> = 60; <i>recall_k</i> = 30</td>
+              </tr>
+              <tr>
+                <td>Cross-Encoder</td>
+                <td>bge-reranker-base</td>
+                <td>Title ≥ 0.72; R1B ≥ 0.70; R2 ≥ 0.68</td>
+              </tr>
+              <tr>
+                <td>Visual Encoder</td>
+                <td>Qwen3-VL-Embedding-2B</td>
+                <td>2048-dim; <i>visual_k</i> = 20; ≥ 0.34 / 0.37</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="caption-left" style="font-size: 6.8pt; color: #334155; margin-top: 1.1mm;">
+            *Dual-confirmed hits receive a +0.01 boost with raw-logit tie-breaking (0.008×logit), table-modality guard, and IDF-based subject-conflict filtering.
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- RIGHT: RESULTS ---------- -->
+      <section class="section-box results-box">
+        <div class="section-tab results-tab">Results</div>
+
+        <p class="body-text-sm">
+          After extraction, indexing, and five-arm ablation on 1,020 indexed figures from 49 PDFs (250 queries: 62 L1, 78 L2, 63 L3, 47 L4; CUDA), the results show the overall metrics, per-level accuracy, latency, and qualitative cases.
+        </p>
+
+        <!-- Fig 5: Overall ablation chart -->
+        <div>
+          <div class="asset-slot" style="height: 36.5mm;">
+            <img src="poster_assets/fig5_ablation_overall.png" alt="Fig 5"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="asset-fallback">
+              <div class="ph-tag">[Fig 5 — fig5_ablation_overall.png]</div>
+              <div>請執行 <code>generate_charts_and_examples.py</code> 產生 5 組消融長條圖</div>
+            </div>
+          </div>
+          <div class="caption">Fig 5. Overall retrieval performance across five ablation arms.</div>
+        </div>
+
+        <!-- Fig 6: (a) Per-level + L4 & (b) Latency -->
+        <div>
+          <div class="two-up">
+            <div class="asset-slot" style="height: 34mm;">
+              <img src="poster_assets/fig6a_per_level_and_l4.png" alt="Fig 6a"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="asset-fallback">
+                <div class="ph-tag">[Fig 6(a)]</div>
+                <div><code>fig6a_per_level_and_l4.png</code></div>
+              </div>
+            </div>
+            <div class="asset-slot" style="height: 34mm;">
+              <img src="poster_assets/fig6b_latency_comparison.png" alt="Fig 6b"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="asset-fallback">
+                <div class="ph-tag">[Fig 6(b)]</div>
+                <div><code>fig6b_latency_comparison.png</code></div>
+              </div>
+            </div>
+          </div>
+          <div class="caption">Fig 6. (a) Per-level Hit@1 and L4 rejection accuracy; (b) P50/Mean/P95 query latency (ms).</div>
+        </div>
+
+        <!-- Fig 7: (a) L3 Visual Hit & (b) L4 Rejection Example -->
+        <div>
+          <div class="two-up">
+            <div class="asset-slot" style="height: 34.5mm;">
+              <img src="poster_assets/fig7a_visual_hit_example.png" alt="Fig 7a"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="asset-fallback">
+                <div class="ph-tag">[Fig 7(a)]</div>
+                <div><code>fig7a_visual_hit_example.png</code><br/>L3 視覺查詢命中案例</div>
+              </div>
+            </div>
+            <div class="asset-slot" style="height: 34.5mm;">
+              <img src="poster_assets/fig7b_false_positive_suppression.png" alt="Fig 7b"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="asset-fallback">
+                <div class="ph-tag">[Fig 7(b)]</div>
+                <div><code>fig7b_false_positive_suppression.png</code><br/>L4 誤中攔截實例</div>
+              </div>
+            </div>
+          </div>
+          <div class="caption">Fig 7. (a) L3 visual query hit vs. BM25; (b) L4 hard-negative rejection vs. RRF_Hybrid.</div>
+        </div>
+
+        <!-- Table 2: Real Benchmark Numbers from report_20261207_two_route.json -->
+        <div style="margin-top: auto;">
+          <div class="table-caption">Table 2. Five-arm ablation results (250 queries; 1,020 indexed figures; CUDA).</div>
+          <table class="acad-table">
+            <thead>
+              <tr>
+                <th>Configuration</th>
+                <th class="num">Hit@1</th>
+                <th class="num">Hit@5</th>
+                <th class="num">MRR@10</th>
+                <th class="num">nDCG@10</th>
+                <th class="num">L4 Rej.</th>
+                <th class="num">Mean (ms)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>BM25_Only</td>
+                <td class="num">61.58%</td>
+                <td class="num">83.74%</td>
+                <td class="num">0.7047</td>
+                <td class="num">0.6867</td>
+                <td class="num">0.00%</td>
+                <td class="num">80.48</td>
+              </tr>
+              <tr>
+                <td>Dense_Only</td>
+                <td class="num">64.53%</td>
+                <td class="num">84.73%</td>
+                <td class="num">0.7289</td>
+                <td class="num">0.6958</td>
+                <td class="num">0.00%</td>
+                <td class="num">83.60</td>
+              </tr>
+              <tr>
+                <td>RRF_Hybrid</td>
+                <td class="num">67.49%</td>
+                <td class="num">83.74%</td>
+                <td class="num">0.7512</td>
+                <td class="num"><b>0.7235</b></td>
+                <td class="num">0.00%</td>
+                <td class="num"><b>74.48</b></td>
+              </tr>
+              <tr>
+                <td>Vision_Only</td>
+                <td class="num">24.14%</td>
+                <td class="num">47.78%</td>
+                <td class="num">0.3386</td>
+                <td class="num">0.3364</td>
+                <td class="num">8.51%</td>
+                <td class="num">188.58</td>
+              </tr>
+              <tr class="best">
+                <td>Full_Pipeline</td>
+                <td class="num">70.44%</td>
+                <td class="num">86.21%</td>
+                <td class="num">0.7745</td>
+                <td class="num">0.7215</td>
+                <td class="num">68.09%</td>
+                <td class="num">602.80</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="caption-left" style="font-size: 6.8pt; color: #334155; margin-top: 1mm;">
+            *L3 visual Hit@1 rises from 44.44% (BM25) and 39.68% (Vision_Only) to <b>63.49%</b> (Full_Pipeline); L4 FPR drops from 100% to <b>31.91%</b>.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== CONCLUSION ==================== -->
+    <section class="section-box conclusion-box">
+      <div class="section-tab conclusion-tab">Conclusion</div>
+      <p class="body-text">
+        The research successfully achieves end-to-end figure extraction and multimodal hybrid retrieval for agricultural PDF documents. Isolating PaddlePaddle extraction from PyTorch serving prevents CUDA conflicts, while <i>xref</i> prioritization and PaddleOCR fallback preserve image and text quality. Two-route cross-verification markedly improves visual-description ranking (63.49% L3 Hit@1, +19.05 pp over BM25) and lifts hard-negative rejection from 0.00% to 68.09% without online VLM vision tokens, at a mean latency of 602.8 ms on CUDA. In future work, reducing reranking latency, expanding domain-specific Jieba terminology, and fine-tuning agricultural encoders are expected to yield further improvements.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
